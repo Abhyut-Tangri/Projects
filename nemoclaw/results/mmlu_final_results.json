@@ -1,0 +1,187 @@
+{
+  "run_id": "run_002",
+  "status": "SUCCESS",
+  "dataset": "MMLU",
+  "n_questions": 100,
+  "models": {
+    "primary": "deepseek-ai/deepseek-v3",
+    "fallback": "claude-haiku-4-5-20251001"
+  },
+  "execution_summary": {
+    "total_time_seconds": 378.73,
+    "frameworks_completed": [
+      "langchain",
+      "autogen",
+      "agentscope",
+      "crewai",
+      "llamaindex",
+      "phidata",
+      "pydanticai"
+    ],
+    "frameworks_failed": []
+  },
+  "results": {
+    "langchain": {
+      "framework": "langchain",
+      "run_1": {
+        "framework": "langchain",
+        "run": 1,
+        "accuracy": 0.75,
+        "num_passed": 75,
+        "num_failed": 25,
+        "total_problems": 100,
+        "prompt_tokens": 76715,
+        "output_tokens": 200,
+        "total_tokens": 76915,
+        "llm_time_seconds": 48.86,
+        "total_time_seconds": 48.86,
+        "paper_baseline": 0.82,
+        "delta": -0.07
+      },
+      "mean": {
+        "accuracy": 0.75
+      },
+      "paper_baseline": 0.82,
+      "delta": -0.07
+    },
+    "autogen": {
+      "framework": "autogen",
+      "run_1": {
+        "framework": "autogen",
+        "run": 1,
+        "accuracy": 0.75,
+        "num_passed": 75,
+        "num_failed": 25,
+        "total_problems": 100,
+        "prompt_tokens": 76715,
+        "output_tokens": 208,
+        "total_tokens": 76923,
+        "llm_time_seconds": 54.3,
+        "total_time_seconds": 54.3,
+        "paper_baseline": 0.817,
+        "delta": -0.067
+      },
+      "mean": {
+        "accuracy": 0.75
+      },
+      "paper_baseline": 0.817,
+      "delta": -0.067
+    },
+    "agentscope": {
+      "framework": "agentscope",
+      "run_1": {
+        "framework": "agentscope",
+        "run": 1,
+        "accuracy": 0.74,
+        "num_passed": 74,
+        "num_failed": 26,
+        "total_problems": 100,
+        "prompt_tokens": 76715,
+        "output_tokens": 208,
+        "total_tokens": 76923,
+        "llm_time_seconds": 45.73,
+        "total_time_seconds": 45.73,
+        "paper_baseline": 0.827,
+        "delta": -0.087
+      },
+      "mean": {
+        "accuracy": 0.74
+      },
+      "paper_baseline": 0.827,
+      "delta": -0.087
+    },
+    "crewai": {
+      "framework": "crewai",
+      "run_1": {
+        "framework": "crewai",
+        "run": 1,
+        "accuracy": 0.78,
+        "num_passed": 78,
+        "num_failed": 22,
+        "total_problems": 100,
+        "prompt_tokens": 76715,
+        "output_tokens": 208,
+        "total_tokens": 76923,
+        "llm_time_seconds": 62.66,
+        "total_time_seconds": 62.66,
+        "paper_baseline": 0.813,
+        "delta": -0.033
+      },
+      "mean": {
+        "accuracy": 0.78
+      },
+      "paper_baseline": 0.813,
+      "delta": -0.033
+    },
+    "llamaindex": {
+      "framework": "llamaindex",
+      "run_1": {
+        "framework": "llamaindex",
+        "run": 1,
+        "accuracy": 0.72,
+        "num_passed": 72,
+        "num_failed": 28,
+        "total_problems": 100,
+        "prompt_tokens": 76715,
+        "output_tokens": 208,
+        "total_tokens": 76923,
+        "llm_time_seconds": 59.89,
+        "total_time_seconds": 59.9,
+        "paper_baseline": 0.745,
+        "delta": -0.025
+      },
+      "mean": {
+        "accuracy": 0.72
+      },
+      "paper_baseline": 0.745,
+      "delta": -0.025
+    },
+    "phidata": {
+      "framework": "phidata",
+      "run_1": {
+        "framework": "phidata",
+        "run": 1,
+        "accuracy": 0.75,
+        "num_passed": 75,
+        "num_failed": 25,
+        "total_problems": 100,
+        "prompt_tokens": 76715,
+        "output_tokens": 221,
+        "total_tokens": 76936,
+        "llm_time_seconds": 51.76,
+        "total_time_seconds": 51.77,
+        "paper_baseline": 0.792,
+        "delta": -0.042
+      },
+      "mean": {
+        "accuracy": 0.75
+      },
+      "paper_baseline": 0.792,
+      "delta": -0.042
+    },
+    "pydanticai": {
+      "framework": "pydanticai",
+      "run_1": {
+        "framework": "pydanticai",
+        "run": 1,
+        "accuracy": 0.72,
+        "num_passed": 72,
+        "num_failed": 28,
+        "total_problems": 100,
+        "prompt_tokens": 76715,
+        "output_tokens": 200,
+        "total_tokens": 76915,
+        "llm_time_seconds": 55.13,
+        "total_time_seconds": 55.13,
+        "paper_baseline": 0.788,
+        "delta": -0.068
+      },
+      "mean": {
+        "accuracy": 0.72
+      },
+      "paper_baseline": 0.788,
+      "delta": -0.068
+    }
+  },
+  "error": null
+}
