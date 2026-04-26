@@ -1,0 +1,1333 @@
+{
+  "East": {
+    "1": [
+      {
+        "winner": "Duke",
+        "loser": "Siena",
+        "winner_score": 88,
+        "loser_score": 63,
+        "confidence": 0.985,
+        "key_factors": [
+          "strong rebounding",
+          "efficient three-point shooting",
+          "dominant post play"
+        ],
+        "margin_type": "blowout",
+        "region": "East",
+        "round": 1,
+        "seed1": 1,
+        "team1": "Duke",
+        "seed2": 16,
+        "team2": "Siena",
+        "winner_seed": 1
+      },
+      {
+        "winner": "TCU",
+        "loser": "Ohio State",
+        "winner_score": 73,
+        "loser_score": 68,
+        "confidence": 0.53,
+        "key_factors": [
+          "strong TCU rebounding",
+          "Ohio State's struggled 3-point shooting",
+          "TCU's balanced scoring"
+        ],
+        "margin_type": "close",
+        "region": "East",
+        "round": 1,
+        "seed1": 8,
+        "team1": "Ohio State",
+        "seed2": 9,
+        "team2": "TCU",
+        "winner_seed": 9
+      },
+      {
+        "winner": "Northern Iowa",
+        "loser": "St. John's",
+        "winner_score": 78,
+        "loser_score": 68,
+        "confidence": 0.62,
+        "key_factors": [
+          "Northern Iowa's 3-point shooting",
+          "St. John's turnover issues",
+          "Northern Iowa's defensive rebounding"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 1,
+        "seed1": 5,
+        "team1": "St. John's",
+        "seed2": 12,
+        "team2": "Northern Iowa",
+        "winner_seed": 12
+      },
+      {
+        "winner": "Kansas",
+        "loser": "Cal Baptist",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.85,
+        "key_factors": [
+          "strong Jayhawks defense",
+          "dominant rebounding",
+          "efficient three-point shooting"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 1,
+        "seed1": 4,
+        "team1": "Kansas",
+        "seed2": 13,
+        "team2": "Cal Baptist",
+        "winner_seed": 4
+      },
+      {
+        "winner": "Louisville",
+        "loser": "South Florida",
+        "winner_score": 78,
+        "loser_score": 68,
+        "confidence": 0.73,
+        "key_factors": [
+          "strong three-point shooting",
+          "dominant rebounding",
+          "effective ball pressure"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 1,
+        "seed1": 6,
+        "team1": "Louisville",
+        "seed2": 11,
+        "team2": "South Florida",
+        "winner_seed": 6
+      },
+      {
+        "winner": "Michigan State",
+        "loser": "North Dakota State",
+        "winner_score": 82,
+        "loser_score": 64,
+        "confidence": 0.88,
+        "key_factors": [
+          "strong rebounding",
+          "efficient three-point shooting",
+          "dominant interior defense"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 1,
+        "seed1": 3,
+        "team1": "Michigan State",
+        "seed2": 14,
+        "team2": "North Dakota State",
+        "winner_seed": 3
+      },
+      {
+        "winner": "UCLA",
+        "loser": "UCF",
+        "winner_score": 78,
+        "loser_score": 68,
+        "confidence": 0.62,
+        "key_factors": [
+          "strong rebounding",
+          "efficient outside shooting",
+          "solid defensive performance"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 1,
+        "seed1": 7,
+        "team1": "UCLA",
+        "seed2": 10,
+        "team2": "UCF",
+        "winner_seed": 7
+      },
+      {
+        "winner": "UConn",
+        "loser": "Furman",
+        "winner_score": 82,
+        "loser_score": 58,
+        "confidence": 0.94,
+        "key_factors": [
+          "UConn's strong defensive rebounding",
+          "Furman's struggles with turnovers",
+          "UConn's balanced scoring attack"
+        ],
+        "margin_type": "blowout",
+        "region": "East",
+        "round": 1,
+        "seed1": 2,
+        "team1": "UConn",
+        "seed2": 15,
+        "team2": "Furman",
+        "winner_seed": 2
+      }
+    ],
+    "2": [
+      {
+        "winner": "Duke",
+        "loser": "TCU",
+        "winner_score": 82,
+        "loser_score": 69,
+        "confidence": 0.83,
+        "key_factors": [
+          "strong shooting performance by Duke",
+          "dominant rebounding",
+          "TCU's struggles with Duke's defense"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 2,
+        "seed1": 1,
+        "team1": "Duke",
+        "seed2": 9,
+        "team2": "TCU",
+        "winner_seed": 1
+      },
+      {
+        "winner": "Northern Iowa",
+        "loser": "Kansas",
+        "winner_score": 78,
+        "loser_score": 68,
+        "confidence": 0.62,
+        "key_factors": [
+          "three-point shooting",
+          "rebounding margin",
+          "Kansas turnovers"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 2,
+        "seed1": 12,
+        "team1": "Northern Iowa",
+        "seed2": 4,
+        "team2": "Kansas",
+        "winner_seed": 12
+      },
+      {
+        "winner": "Michigan State",
+        "loser": "Louisville",
+        "winner_score": 82,
+        "loser_score": 73,
+        "confidence": 0.85,
+        "key_factors": [
+          "strong rebounding",
+          "three-point shooting",
+          "bench scoring"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 2,
+        "seed1": 6,
+        "team1": "Louisville",
+        "seed2": 3,
+        "team2": "Michigan State",
+        "winner_seed": 3
+      },
+      {
+        "winner": "UConn",
+        "loser": "UCLA",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.85,
+        "key_factors": [
+          "strong UConn rebounding",
+          "UCLA's limited 3-point shooting",
+          "Adama Sanogo's dominant performance"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 2,
+        "seed1": 7,
+        "team1": "UCLA",
+        "seed2": 2,
+        "team2": "UConn",
+        "winner_seed": 2
+      }
+    ],
+    "3": [
+      {
+        "winner": "Duke",
+        "loser": "Northern Iowa",
+        "winner_score": 82,
+        "loser_score": 69,
+        "confidence": 0.83,
+        "key_factors": [
+          "strong Duke rebounding",
+          "Northern Iowa's struggles with Duke's size",
+          "Duke's balanced scoring"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 3,
+        "seed1": 1,
+        "team1": "Duke",
+        "seed2": 12,
+        "team2": "Northern Iowa",
+        "winner_seed": 1
+      },
+      {
+        "winner": "UConn",
+        "loser": "Michigan State",
+        "winner_score": 82,
+        "loser_score": 74,
+        "confidence": 0.78,
+        "key_factors": [
+          "UConn's strong rebounding",
+          "Michigan State's struggles with outside shooting",
+          "UConn's experienced backcourt"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 3,
+        "seed1": 3,
+        "team1": "Michigan State",
+        "seed2": 2,
+        "team2": "UConn",
+        "winner_seed": 2
+      }
+    ],
+    "4": [
+      {
+        "winner": "UConn",
+        "loser": "Duke",
+        "winner_score": 82,
+        "loser_score": 78,
+        "confidence": 0.58,
+        "key_factors": [
+          "strong UConn rebounding",
+          "Duke's 3-point shooting struggles",
+          "UConn's clutch free throw shooting"
+        ],
+        "margin_type": "close",
+        "region": "East",
+        "round": 4,
+        "seed1": 1,
+        "team1": "Duke",
+        "seed2": 2,
+        "team2": "UConn",
+        "winner_seed": 2
+      }
+    ]
+  },
+  "West": {
+    "1": [
+      {
+        "winner": "Arizona",
+        "loser": "LIU",
+        "winner_score": 82,
+        "loser_score": 58,
+        "confidence": 0.985,
+        "key_factors": [
+          "dominant rebounding",
+          "strong three-point shooting",
+          "effective defense"
+        ],
+        "margin_type": "blowout",
+        "region": "West",
+        "round": 1,
+        "seed1": 1,
+        "team1": "Arizona",
+        "seed2": 16,
+        "team2": "LIU",
+        "winner_seed": 1
+      },
+      {
+        "winner": "Utah State",
+        "loser": "Villanova",
+        "winner_score": 73,
+        "loser_score": 68,
+        "confidence": 0.62,
+        "key_factors": [
+          "Utah State's 3-point shooting",
+          "Villanova's struggles with turnovers",
+          "Utah State's defensive rebounding"
+        ],
+        "margin_type": "close",
+        "region": "West",
+        "round": 1,
+        "seed1": 8,
+        "team1": "Villanova",
+        "seed2": 9,
+        "team2": "Utah State",
+        "winner_seed": 9
+      },
+      {
+        "winner": "Wisconsin",
+        "loser": "High Point",
+        "winner_score": 78,
+        "loser_score": 64,
+        "confidence": 0.83,
+        "key_factors": [
+          "strong Badgers defense",
+          "efficient three-point shooting",
+          "dominant rebounding"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 1,
+        "seed1": 5,
+        "team1": "Wisconsin",
+        "seed2": 12,
+        "team2": "High Point",
+        "winner_seed": 5
+      },
+      {
+        "winner": "Arkansas",
+        "loser": "Hawaii",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.85,
+        "key_factors": [
+          "strong rebounding",
+          "effective perimeter defense",
+          "balanced scoring"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 1,
+        "seed1": 4,
+        "team1": "Arkansas",
+        "seed2": 13,
+        "team2": "Hawaii",
+        "winner_seed": 4
+      },
+      {
+        "winner": "Texas",
+        "loser": "BYU",
+        "winner_score": 78,
+        "loser_score": 68,
+        "confidence": 0.58,
+        "key_factors": [
+          "strong Texas defense",
+          "BYU's struggles with turnovers",
+          "Texas's 3-point shooting"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 1,
+        "seed1": 6,
+        "team1": "BYU",
+        "seed2": 11,
+        "team2": "Texas",
+        "winner_seed": 11
+      },
+      {
+        "winner": "Gonzaga",
+        "loser": "Kennesaw State",
+        "winner_score": 82,
+        "loser_score": 64,
+        "confidence": 0.88,
+        "key_factors": [
+          "Gonzaga's strong rebounding",
+          "Kennesaw State's struggles with perimeter defense",
+          "Gonzaga's experienced backcourt"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 1,
+        "seed1": 3,
+        "team1": "Gonzaga",
+        "seed2": 14,
+        "team2": "Kennesaw State",
+        "winner_seed": 3
+      },
+      {
+        "winner": "Miami",
+        "loser": "Missouri",
+        "winner_score": 78,
+        "loser_score": 68,
+        "confidence": 0.62,
+        "key_factors": [
+          "strong rebounding",
+          "effective 3-point defense",
+          "balanced scoring"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 1,
+        "seed1": 7,
+        "team1": "Miami",
+        "seed2": 10,
+        "team2": "Missouri",
+        "winner_seed": 7
+      },
+      {
+        "winner": "Purdue",
+        "loser": "Queens",
+        "winner_score": 82,
+        "loser_score": 61,
+        "confidence": 0.93,
+        "key_factors": [
+          "Purdue's strong interior defense",
+          "Queens' limited depth",
+          "Purdue's balanced scoring"
+        ],
+        "margin_type": "blowout",
+        "region": "West",
+        "round": 1,
+        "seed1": 2,
+        "team1": "Purdue",
+        "seed2": 15,
+        "team2": "Queens",
+        "winner_seed": 2
+      }
+    ],
+    "2": [
+      {
+        "winner": "Utah State",
+        "loser": "Arizona",
+        "winner_score": 78,
+        "loser_score": 68,
+        "confidence": 0.58,
+        "key_factors": [
+          "strong 3-point shooting by Utah State",
+          "Arizona's poor free throw percentage",
+          "Utah State's rebounding advantage"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 2,
+        "seed1": 1,
+        "team1": "Arizona",
+        "seed2": 9,
+        "team2": "Utah State",
+        "winner_seed": 9
+      },
+      {
+        "winner": "Arkansas",
+        "loser": "Wisconsin",
+        "winner_score": 78,
+        "loser_score": 68,
+        "confidence": 0.68,
+        "key_factors": [
+          "strong rebounding by Arkansas",
+          "Wisconsin's struggles with turnovers",
+          "Arkansas's effective 3-point defense"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 2,
+        "seed1": 5,
+        "team1": "Wisconsin",
+        "seed2": 4,
+        "team2": "Arkansas",
+        "winner_seed": 4
+      },
+      {
+        "winner": "Gonzaga",
+        "loser": "Texas",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.85,
+        "key_factors": [
+          "Gonzaga's strong rebounding",
+          "Texas's struggles with perimeter defense",
+          "Gonzaga's efficient offense"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 2,
+        "seed1": 11,
+        "team1": "Texas",
+        "seed2": 3,
+        "team2": "Gonzaga",
+        "winner_seed": 3
+      },
+      {
+        "winner": "Purdue",
+        "loser": "Miami",
+        "winner_score": 82,
+        "loser_score": 73,
+        "confidence": 0.78,
+        "key_factors": [
+          "Purdue's strong rebounding",
+          "Miami's struggles with turnovers",
+          "Purdue's balanced offense"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 2,
+        "seed1": 7,
+        "team1": "Miami",
+        "seed2": 2,
+        "team2": "Purdue",
+        "winner_seed": 2
+      }
+    ],
+    "3": [
+      {
+        "winner": "Arkansas",
+        "loser": "Utah State",
+        "winner_score": 82,
+        "loser_score": 74,
+        "confidence": 0.78,
+        "key_factors": [
+          "strong rebounding",
+          "effective perimeter defense",
+          "balanced scoring"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 3,
+        "seed1": 9,
+        "team1": "Utah State",
+        "seed2": 4,
+        "team2": "Arkansas",
+        "winner_seed": 4
+      },
+      {
+        "winner": "Purdue",
+        "loser": "Gonzaga",
+        "winner_score": 82,
+        "loser_score": 73,
+        "confidence": 0.83,
+        "key_factors": [
+          "Purdue's strong rebounding",
+          "Gonzaga's struggling defense",
+          "Purdue's balanced offense"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 3,
+        "seed1": 3,
+        "team1": "Gonzaga",
+        "seed2": 2,
+        "team2": "Purdue",
+        "winner_seed": 2
+      }
+    ],
+    "4": [
+      {
+        "winner": "Purdue",
+        "loser": "Arkansas",
+        "winner_score": 82,
+        "loser_score": 73,
+        "confidence": 0.73,
+        "key_factors": [
+          "Purdue's strong rebounding",
+          "Arkansas's struggles with perimeter defense",
+          "Purdue's balanced offense"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 4,
+        "seed1": 4,
+        "team1": "Arkansas",
+        "seed2": 2,
+        "team2": "Purdue",
+        "winner_seed": 2
+      }
+    ]
+  },
+  "Midwest": {
+    "1": [
+      {
+        "winner": "Michigan",
+        "loser": "UMBC",
+        "winner_score": 82,
+        "loser_score": 58,
+        "confidence": 0.985,
+        "key_factors": [
+          "dominant interior defense",
+          "strong outside shooting",
+          "UMBC's struggles with turnovers"
+        ],
+        "margin_type": "blowout",
+        "region": "Midwest",
+        "round": 1,
+        "seed1": 1,
+        "team1": "Michigan",
+        "seed2": 16,
+        "team2": "UMBC",
+        "winner_seed": 1
+      },
+      {
+        "winner": "Saint Louis",
+        "loser": "Georgia",
+        "winner_score": 73,
+        "loser_score": 68,
+        "confidence": 0.62,
+        "key_factors": [
+          "Three-point shooting by Saint Louis",
+          "Georgia's struggles with rebounding",
+          "Saint Louis's strong defense"
+        ],
+        "margin_type": "close",
+        "region": "Midwest",
+        "round": 1,
+        "seed1": 8,
+        "team1": "Georgia",
+        "seed2": 9,
+        "team2": "Saint Louis",
+        "winner_seed": 9
+      },
+      {
+        "winner": "Texas Tech",
+        "loser": "Akron",
+        "winner_score": 73,
+        "loser_score": 64,
+        "confidence": 0.68,
+        "key_factors": [
+          "strong Red Raider defense",
+          "efficient three-point shooting",
+          "dominant rebounding"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 1,
+        "seed1": 5,
+        "team1": "Texas Tech",
+        "seed2": 12,
+        "team2": "Akron",
+        "winner_seed": 5
+      },
+      {
+        "winner": "Alabama",
+        "loser": "Hofstra",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.83,
+        "key_factors": [
+          "strong rebounding",
+          "consistent free throw shooting",
+          "defensive pressure"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 1,
+        "seed1": 4,
+        "team1": "Alabama",
+        "seed2": 13,
+        "team2": "Hofstra",
+        "winner_seed": 4
+      },
+      {
+        "winner": "Tennessee",
+        "loser": "Miami (OH)",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.73,
+        "key_factors": [
+          "Tennessee's strong defensive rebounding",
+          "Miami (OH)'s struggles with turnovers",
+          "Tennessee's balanced offense"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 1,
+        "seed1": 6,
+        "team1": "Tennessee",
+        "seed2": 11,
+        "team2": "Miami (OH)",
+        "winner_seed": 6
+      },
+      {
+        "winner": "Virginia",
+        "loser": "Wright State",
+        "winner_score": 78,
+        "loser_score": 62,
+        "confidence": 0.85,
+        "key_factors": [
+          "strong defense",
+          "accurate three-point shooting",
+          "dominant rebounding"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 1,
+        "seed1": 3,
+        "team1": "Virginia",
+        "seed2": 14,
+        "team2": "Wright State",
+        "winner_seed": 3
+      },
+      {
+        "winner": "Kentucky",
+        "loser": "Santa Clara",
+        "winner_score": 82,
+        "loser_score": 69,
+        "confidence": 0.83,
+        "key_factors": [
+          "strong rebounding",
+          "effective 3-point defense",
+          "balanced scoring"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 1,
+        "seed1": 7,
+        "team1": "Kentucky",
+        "seed2": 10,
+        "team2": "Santa Clara",
+        "winner_seed": 7
+      },
+      {
+        "winner": "Iowa State",
+        "loser": "Tennessee State",
+        "winner_score": 82,
+        "loser_score": 64,
+        "confidence": 0.93,
+        "key_factors": [
+          "strong Cyclones defense",
+          "efficient three-point shooting",
+          "dominant rebounding"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 1,
+        "seed1": 2,
+        "team1": "Iowa State",
+        "seed2": 15,
+        "team2": "Tennessee State",
+        "winner_seed": 2
+      }
+    ],
+    "2": [
+      {
+        "winner": "Michigan",
+        "loser": "Saint Louis",
+        "winner_score": 78,
+        "loser_score": 68,
+        "confidence": 0.62,
+        "key_factors": [
+          "strong rebounding",
+          "accurate three-point shooting",
+          "solid defense"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 2,
+        "seed1": 1,
+        "team1": "Michigan",
+        "seed2": 9,
+        "team2": "Saint Louis",
+        "winner_seed": 1
+      },
+      {
+        "winner": "Alabama",
+        "loser": "Texas Tech",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.8,
+        "key_factors": [
+          "strong Alabama rebounding",
+          "Texas Tech struggles with Alabama press",
+          "Alabama's high 3-point shooting percentage"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 2,
+        "seed1": 5,
+        "team1": "Texas Tech",
+        "seed2": 4,
+        "team2": "Alabama",
+        "winner_seed": 4
+      },
+      {
+        "winner": "Tennessee",
+        "loser": "Virginia",
+        "winner_score": 73,
+        "loser_score": 68,
+        "confidence": 0.62,
+        "key_factors": [
+          "Tennessee's strong rebounding",
+          "Virginia's cold three-point shooting",
+          "Tennessee's clutch free throw shooting"
+        ],
+        "margin_type": "close",
+        "region": "Midwest",
+        "round": 2,
+        "seed1": 6,
+        "team1": "Tennessee",
+        "seed2": 3,
+        "team2": "Virginia",
+        "winner_seed": 6
+      },
+      {
+        "winner": "Iowa State",
+        "loser": "Kentucky",
+        "winner_score": 82,
+        "loser_score": 69,
+        "confidence": 0.83,
+        "key_factors": [
+          "strong Cyclones 3-point shooting",
+          "dominant rebounding performance",
+          "effective Iowa State ball pressure"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 2,
+        "seed1": 7,
+        "team1": "Kentucky",
+        "seed2": 2,
+        "team2": "Iowa State",
+        "winner_seed": 2
+      }
+    ],
+    "3": [
+      {
+        "winner": "Alabama",
+        "loser": "Michigan",
+        "winner_score": 82,
+        "loser_score": 78,
+        "confidence": 0.58,
+        "key_factors": [
+          "strong Alabama 3-point shooting",
+          "Michigan's struggles with rebounding",
+          "Alabama's effective ball control"
+        ],
+        "margin_type": "close",
+        "region": "Midwest",
+        "round": 3,
+        "seed1": 1,
+        "team1": "Michigan",
+        "seed2": 4,
+        "team2": "Alabama",
+        "winner_seed": 4
+      },
+      {
+        "winner": "Iowa State",
+        "loser": "Tennessee",
+        "winner_score": 82,
+        "loser_score": 75,
+        "confidence": 0.83,
+        "key_factors": [
+          "Iowa State's 3-point shooting",
+          "Tennessee's struggles with ball control",
+          "Iowa State's strong rebounding"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 3,
+        "seed1": 6,
+        "team1": "Tennessee",
+        "seed2": 2,
+        "team2": "Iowa State",
+        "winner_seed": 2
+      }
+    ],
+    "4": [
+      {
+        "winner": "Iowa State",
+        "loser": "Alabama",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.85,
+        "key_factors": [
+          "strong Cyclones' 3-point shooting",
+          "dominant rebounding",
+          "Alabama's struggles with defensive consistency"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 4,
+        "seed1": 4,
+        "team1": "Alabama",
+        "seed2": 2,
+        "team2": "Iowa State",
+        "winner_seed": 2
+      }
+    ]
+  },
+  "South": {
+    "1": [
+      {
+        "winner": "Florida",
+        "loser": "Prairie View A&M",
+        "winner_score": 82,
+        "loser_score": 56,
+        "confidence": 0.985,
+        "key_factors": [
+          "dominant rebounding",
+          "strong perimeter defense",
+          "efficient offense"
+        ],
+        "margin_type": "blowout",
+        "region": "South",
+        "round": 1,
+        "seed1": 1,
+        "team1": "Florida",
+        "seed2": 16,
+        "team2": "Prairie View A&M",
+        "winner_seed": 1
+      },
+      {
+        "winner": "Iowa",
+        "loser": "Clemson",
+        "winner_score": 73,
+        "loser_score": 68,
+        "confidence": 0.53,
+        "key_factors": [
+          "Iowa's 3-point shooting",
+          "Clemson's defensive struggles",
+          "Iowa's rebounding advantage"
+        ],
+        "margin_type": "close",
+        "region": "South",
+        "round": 1,
+        "seed1": 8,
+        "team1": "Clemson",
+        "seed2": 9,
+        "team2": "Iowa",
+        "winner_seed": 9
+      },
+      {
+        "winner": "Vanderbilt",
+        "loser": "McNeese",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.73,
+        "key_factors": [
+          "strong 3-point shooting",
+          "dominant rebounding",
+          "effective ball movement"
+        ],
+        "margin_type": "comfortable",
+        "region": "South",
+        "round": 1,
+        "seed1": 5,
+        "team1": "Vanderbilt",
+        "seed2": 12,
+        "team2": "McNeese",
+        "winner_seed": 5
+      },
+      {
+        "winner": "Nebraska",
+        "loser": "Troy",
+        "winner_score": 82,
+        "loser_score": 69,
+        "confidence": 0.85,
+        "key_factors": [
+          "strong rebounding",
+          "effective three-point defense",
+          "consistent free throw shooting"
+        ],
+        "margin_type": "comfortable",
+        "region": "South",
+        "round": 1,
+        "seed1": 4,
+        "team1": "Nebraska",
+        "seed2": 13,
+        "team2": "Troy",
+        "winner_seed": 4
+      },
+      {
+        "winner": "North Carolina",
+        "loser": "VCU",
+        "winner_score": 82,
+        "loser_score": 69,
+        "confidence": 0.73,
+        "key_factors": [
+          "strong rebounding",
+          "efficient outside shooting",
+          "defensive pressure"
+        ],
+        "margin_type": "comfortable",
+        "region": "South",
+        "round": 1,
+        "seed1": 6,
+        "team1": "North Carolina",
+        "seed2": 11,
+        "team2": "VCU",
+        "winner_seed": 6
+      },
+      {
+        "winner": "Illinois",
+        "loser": "Penn",
+        "winner_score": 82,
+        "loser_score": 64,
+        "confidence": 0.88,
+        "key_factors": [
+          "strong rebounding",
+          "effective outside shooting",
+          "Illinois' defensive pressure"
+        ],
+        "margin_type": "comfortable",
+        "region": "South",
+        "round": 1,
+        "seed1": 3,
+        "team1": "Illinois",
+        "seed2": 14,
+        "team2": "Penn",
+        "winner_seed": 3
+      },
+      {
+        "winner": "Texas A&M",
+        "loser": "Saint Mary's",
+        "winner_score": 73,
+        "loser_score": 68,
+        "confidence": 0.58,
+        "key_factors": [
+          "Strong three-point shooting by Texas A&M",
+          "Rebounding margin in favor of Texas A&M",
+          "Saint Mary's struggling with turnovers"
+        ],
+        "margin_type": "close",
+        "region": "South",
+        "round": 1,
+        "seed1": 7,
+        "team1": "Saint Mary's",
+        "seed2": 10,
+        "team2": "Texas A&M",
+        "winner_seed": 10
+      },
+      {
+        "winner": "Houston",
+        "loser": "Idaho",
+        "winner_score": 83,
+        "loser_score": 61,
+        "confidence": 0.93,
+        "key_factors": [
+          "dominant rebounding",
+          "strong perimeter defense",
+          "efficient offense"
+        ],
+        "margin_type": "blowout",
+        "region": "South",
+        "round": 1,
+        "seed1": 2,
+        "team1": "Houston",
+        "seed2": 15,
+        "team2": "Idaho",
+        "winner_seed": 2
+      }
+    ],
+    "2": [
+      {
+        "winner": "Iowa",
+        "loser": "Florida",
+        "winner_score": 78,
+        "loser_score": 72,
+        "confidence": 0.58,
+        "key_factors": [
+          "strong 3-point shooting by Iowa",
+          "Florida's struggles with rebounding",
+          "Iowa's clutch free throw shooting"
+        ],
+        "margin_type": "close",
+        "region": "South",
+        "round": 2,
+        "seed1": 1,
+        "team1": "Florida",
+        "seed2": 9,
+        "team2": "Iowa",
+        "winner_seed": 9
+      },
+      {
+        "winner": "Nebraska",
+        "loser": "Vanderbilt",
+        "winner_score": 73,
+        "loser_score": 67,
+        "confidence": 0.62,
+        "key_factors": [
+          "strong rebounding by Nebraska",
+          "Vanderbilt's struggles with outside shooting",
+          "Nebraska's home crowd advantage"
+        ],
+        "margin_type": "close",
+        "region": "South",
+        "round": 2,
+        "seed1": 5,
+        "team1": "Vanderbilt",
+        "seed2": 4,
+        "team2": "Nebraska",
+        "winner_seed": 4
+      },
+      {
+        "winner": "Illinois",
+        "loser": "North Carolina",
+        "winner_score": 82,
+        "loser_score": 75,
+        "confidence": 0.65,
+        "key_factors": [
+          "strong Illinois rebounding",
+          "key North Carolina turnovers",
+          "Illinois 3-point shooting"
+        ],
+        "margin_type": "comfortable",
+        "region": "South",
+        "round": 2,
+        "seed1": 6,
+        "team1": "North Carolina",
+        "seed2": 3,
+        "team2": "Illinois",
+        "winner_seed": 3
+      },
+      {
+        "winner": "Houston",
+        "loser": "Texas A&M",
+        "winner_score": 73,
+        "loser_score": 65,
+        "confidence": 0.82,
+        "key_factors": [
+          "Strong Houston defense",
+          "Houston's rebounding advantage",
+          "Texas A&M's struggles with turnovers"
+        ],
+        "margin_type": "comfortable",
+        "region": "South",
+        "round": 2,
+        "seed1": 10,
+        "team1": "Texas A&M",
+        "seed2": 2,
+        "team2": "Houston",
+        "winner_seed": 2
+      }
+    ],
+    "3": [
+      {
+        "winner": "Iowa",
+        "loser": "Nebraska",
+        "winner_score": 82,
+        "loser_score": 78,
+        "confidence": 0.62,
+        "key_factors": [
+          "Iowa's 3-point shooting",
+          "Nebraska's struggles with rebounding",
+          "Iowa's clutch free throw shooting"
+        ],
+        "margin_type": "close",
+        "region": "South",
+        "round": 3,
+        "seed1": 9,
+        "team1": "Iowa",
+        "seed2": 4,
+        "team2": "Nebraska",
+        "winner_seed": 9
+      },
+      {
+        "winner": "Houston",
+        "loser": "Illinois",
+        "winner_score": 73,
+        "loser_score": 64,
+        "confidence": 0.68,
+        "key_factors": [
+          "strong Houston defense",
+          "Illinois struggles from three",
+          "Houston's rebounding advantage"
+        ],
+        "margin_type": "comfortable",
+        "region": "South",
+        "round": 3,
+        "seed1": 3,
+        "team1": "Illinois",
+        "seed2": 2,
+        "team2": "Houston",
+        "winner_seed": 2
+      }
+    ],
+    "4": [
+      {
+        "winner": "Houston",
+        "loser": "Iowa",
+        "winner_score": 78,
+        "loser_score": 68,
+        "confidence": 0.82,
+        "key_factors": [
+          "Houston's strong defense",
+          "Iowa's struggles with turnovers",
+          "Houston's balanced offense"
+        ],
+        "margin_type": "comfortable",
+        "region": "South",
+        "round": 4,
+        "seed1": 9,
+        "team1": "Iowa",
+        "seed2": 2,
+        "team2": "Houston",
+        "winner_seed": 2
+      }
+    ]
+  },
+  "Final Four": {
+    "5": [
+      {
+        "winner": "Purdue",
+        "loser": "UConn",
+        "winner_score": 82,
+        "loser_score": 73,
+        "confidence": 0.62,
+        "key_factors": [
+          "strong rebounding by Purdue",
+          "UConn's struggles with perimeter defense",
+          "Purdue's efficient offense"
+        ],
+        "margin_type": "comfortable",
+        "region": "Final Four",
+        "round": 5,
+        "seed1": 2,
+        "team1": "UConn",
+        "seed2": 2,
+        "team2": "Purdue",
+        "winner_seed": 2
+      },
+      {
+        "winner": "Iowa State",
+        "loser": "Houston",
+        "winner_score": 82,
+        "loser_score": 75,
+        "confidence": 0.53,
+        "key_factors": [
+          "three-point shooting",
+          "rebounding margin",
+          "clutch free throw shooting"
+        ],
+        "margin_type": "comfortable",
+        "region": "Final Four",
+        "round": 5,
+        "seed1": 2,
+        "team1": "Iowa State",
+        "seed2": 2,
+        "team2": "Houston",
+        "winner_seed": 2
+      }
+    ]
+  },
+  "Championship": {
+    "6": [
+      {
+        "winner": "Iowa State",
+        "loser": "Purdue",
+        "winner_score": 82,
+        "loser_score": 78,
+        "confidence": 0.62,
+        "key_factors": [
+          "Iowa State's strong 3-point shooting",
+          "Purdue's struggles with defensive rebounding",
+          "Iowa State's clutch free-throw shooting"
+        ],
+        "margin_type": "close",
+        "region": "Championship",
+        "round": 6,
+        "seed1": 2,
+        "team1": "Purdue",
+        "seed2": 2,
+        "team2": "Iowa State",
+        "winner_seed": 2
+      }
+    ]
+  },
+  "analysis_round_1": "The Round of 64 saw several notable upsets, including TCU's close victory over Ohio State and Northern Iowa's comfortable win over St. John's, showcasing the Panthers' ability to outperform expectations. Utah State and Iowa also pulled off close upsets over Villanova and Clemson, respectively, demonstrating their resilience and determination. Meanwhile, top seeds like Duke, UConn, and Arizona dominated their opponents, setting the stage for a highly competitive next round. As the tournament progresses, teams like TCU and Northern Iowa will look to continue their Cinderella stories, while powerhouses like Duke and UConn aim to assert their dominance. The next round is sure to bring more exciting matchups and potential upsets.",
+  "orchestrator_round_1": {
+    "chalk_level": "The bracket has been moderately predictable so far, with most top seeds advancing to the next round, but a few notable upsets have kept things interesting.",
+    "projected_champion": "Duke \u2014 Duke's strong performance in the Round of 64, coupled with their overall talent and depth, makes them a favorite to win it all.",
+    "danger_zone": "#5 Texas Tech vs #4 Alabama \u2014 This matchup has the potential to be a high-scoring, back-and-forth affair, with Texas Tech's offense pitted against Alabama's stingy defense, making it a key game to watch in the Round of 32."
+  },
+  "analysis_round_2": "The Round of 32 saw several notable upsets, including Northern Iowa's convincing 10-point win over Kansas and Utah State's 10-point victory over top-seeded Arizona, highlighting the unpredictability of the tournament. Another significant upset came from Iowa, who edged out Florida by 6 points, and Tennessee, who took down Virginia by 5 points, demonstrating the strength of lower-seeded teams. Meanwhile, top seeds like Duke, UConn, and Michigan State cruised to comfortable wins, setting the stage for intriguing matchups in the next round. As the tournament progresses, teams like Northern Iowa and Utah State will look to continue their Cinderella stories, while powerhouses like Duke and UConn aim to assert their dominance. The stage is set for a thrilling next round, with several compelling narratives and potential upsets on the horizon.",
+  "orchestrator_round_2": {
+    "chalk_level": "The bracket has been moderately predictable, with a mix of high seeds advancing and a few notable upsets, including 12th-seeded Northern Iowa and 9th-seeded Utah State and Iowa.",
+    "projected_champion": "Duke \u2014 Duke is the projected champion due to their strong performance so far and their well-rounded team with a good balance of offense and defense.",
+    "danger_zone": "Michigan State vs Duke \u2014 The potential matchup between Michigan State and Duke is a key one, as the Spartans have the talent and experience to challenge the top-seeded Blue Devils and potentially pull off an upset."
+  },
+  "analysis_round_3": "The Sweet 16 round saw several high-seeded teams assert their dominance, with Duke, UConn, Arkansas, and Purdue all securing comfortable victories over their opponents. However, two notable upsets occurred, as Alabama took down top-seeded Michigan 82-78 in a closely contested matchup, and Iowa pulled off a surprise win over fourth-seeded Nebraska. These upsets have set the stage for intriguing matchups in the next round, particularly Alabama's upcoming clash with UConn, which promises to be a high-scoring affair. Meanwhile, Iowa's Cinderella story continues, and they will look to keep their momentum going against another high-powered offense in Arkansas. Overall, the tournament has lived up to its expectations, with a mix of dominant performances and surprising upsets.",
+  "analysis_round_4": "The Elite Eight round saw a significant upset as #2 UConn took down #1 Duke 82-78, proving their strength and resilience against a top-seeded team. Meanwhile, #2 Purdue, #2 Iowa State, and #2 Houston all secured comfortable victories over #4 Arkansas, #4 Alabama, and #9 Iowa, respectively, demonstrating their dominance and setting the stage for intriguing Final Four matchups. UConn's win over Duke is particularly notable, as it showcases the Huskies' ability to perform under pressure and against elite competition. As the tournament progresses, UConn's momentum will be a key factor to watch, especially as they face off against other high-seeded teams. With these results, the Final Four is shaping up to be a highly competitive and unpredictable round.",
+  "analysis_final_four": "The Final Four matchups yielded two relatively comfortable victories, with #2 Purdue and #2 Iowa State emerging as the last two teams standing. Purdue's 82-73 win over #2 UConn was marked by a strong team effort, as they were able to contain the Huskies' high-powered offense and capitalize on their own scoring opportunities. Meanwhile, Iowa State's 82-75 victory over #2 Houston was characterized by their ability to outshoot and outmaneuver the Cougars, setting up a intriguing championship matchup between the Boilermakers and Cyclones. The stage is now set for a thrilling finale, as Purdue's balanced attack faces off against Iowa State's explosive offense. Iowa State's ability to adapt and overcome adversity will be put to the test against a seasoned Purdue squad.",
+  "champion": {
+    "team": "Iowa State",
+    "seed": 2,
+    "score": 82,
+    "opponent": "Purdue",
+    "opponent_score": 78
+  },
+  "final_report": "The NCAA tournament came to a thrilling conclusion with #2 Iowa State claiming the championship title after a hard-fought 82-78 victory over Purdue. The Cyclones' journey to the top was paved by a plethora of upsets that shook the bracket, including #12 Northern Iowa's impressive takedowns of #5 St. John's and #4 Kansas. The Panthers' Cinderella story was eventually halted, but not before they made their mark on the tournament, while other lower-seeded teams like #9 Utah State and #9 Iowa also pulled off stunning victories over #1 Arizona and #1 Florida, respectively. The tournament also saw #4 Alabama oust #1 Michigan, further highlighting the unpredictability of the competition. In the end, Iowa State's consistency and determination paid off, earning them a well-deserved championship title. The Cyclones' championship win will be remembered as one of the most exciting in recent tournament history."
+}

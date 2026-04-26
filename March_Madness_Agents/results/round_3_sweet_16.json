@@ -1,0 +1,217 @@
+{
+  "round_number": 3,
+  "round_name": "Sweet 16",
+  "games": {
+    "East": [
+      {
+        "winner": "Duke",
+        "loser": "Northern Iowa",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.83,
+        "key_factors": [
+          "Duke's strong outside shooting",
+          "Northern Iowa's struggles with defensive rebounding",
+          "Duke's experienced backcourt"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 3,
+        "seed1": 1,
+        "team1": "Duke",
+        "seed2": 12,
+        "team2": "Northern Iowa",
+        "winner_seed": 1
+      },
+      {
+        "winner": "UConn",
+        "loser": "Michigan State",
+        "winner_score": 82,
+        "loser_score": 75,
+        "confidence": 0.83,
+        "key_factors": [
+          "UConn's strong rebounding",
+          "Michigan State's struggles with 3-point defense",
+          "Adama Sanogo's dominant performance"
+        ],
+        "margin_type": "comfortable",
+        "region": "East",
+        "round": 3,
+        "seed1": 3,
+        "team1": "Michigan State",
+        "seed2": 2,
+        "team2": "UConn",
+        "winner_seed": 2
+      }
+    ],
+    "West": [
+      {
+        "winner": "Arkansas",
+        "loser": "Arizona",
+        "winner_score": 78,
+        "loser_score": 72,
+        "confidence": 0.58,
+        "key_factors": [
+          "strong rebounding by Arkansas",
+          "Arizona's poor three-point shooting",
+          "clutch free throw performance by Arkansas"
+        ],
+        "margin_type": "close",
+        "region": "West",
+        "round": 3,
+        "seed1": 1,
+        "team1": "Arizona",
+        "seed2": 4,
+        "team2": "Arkansas",
+        "winner_seed": 4
+      },
+      {
+        "winner": "Purdue",
+        "loser": "Gonzaga",
+        "winner_score": 82,
+        "loser_score": 73,
+        "confidence": 0.83,
+        "key_factors": [
+          "Purdue's strong rebounding",
+          "Gonzaga's struggles with perimeter defense",
+          "Purdue's efficient offense"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 3,
+        "seed1": 3,
+        "team1": "Gonzaga",
+        "seed2": 2,
+        "team2": "Purdue",
+        "winner_seed": 2
+      }
+    ],
+    "Midwest": [
+      {
+        "winner": "Alabama",
+        "loser": "Georgia",
+        "winner_score": 82,
+        "loser_score": 68,
+        "confidence": 0.83,
+        "key_factors": [
+          "strong Alabama rebounding",
+          "Georgia's outside shooting struggles",
+          "Alabama's depth off the bench"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 3,
+        "seed1": 8,
+        "team1": "Georgia",
+        "seed2": 4,
+        "team2": "Alabama",
+        "winner_seed": 4
+      },
+      {
+        "winner": "Iowa State",
+        "loser": "Tennessee",
+        "winner_score": 82,
+        "loser_score": 75,
+        "confidence": 0.68,
+        "key_factors": [
+          "Iowa State's 3-point shooting",
+          "Tennessee's struggles with turnovers",
+          "Iowa State's rebounding margin"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 3,
+        "seed1": 6,
+        "team1": "Tennessee",
+        "seed2": 2,
+        "team2": "Iowa State",
+        "winner_seed": 2
+      }
+    ],
+    "South": [
+      {
+        "winner": "Iowa",
+        "loser": "Nebraska",
+        "winner_score": 82,
+        "loser_score": 78,
+        "confidence": 0.62,
+        "key_factors": [
+          "Iowa's 3-point shooting",
+          "Nebraska's struggles with turnovers",
+          "Iowa's rebounding margin"
+        ],
+        "margin_type": "close",
+        "region": "South",
+        "round": 3,
+        "seed1": 9,
+        "team1": "Iowa",
+        "seed2": 4,
+        "team2": "Nebraska",
+        "winner_seed": 9
+      },
+      {
+        "winner": "Houston",
+        "loser": "Illinois",
+        "winner_score": 73,
+        "loser_score": 65,
+        "confidence": 0.82,
+        "key_factors": [
+          "defensive rebounding",
+          "three-point shooting",
+          "guard play"
+        ],
+        "margin_type": "comfortable",
+        "region": "South",
+        "round": 3,
+        "seed1": 3,
+        "team1": "Illinois",
+        "seed2": 2,
+        "team2": "Houston",
+        "winner_seed": 2
+      }
+    ]
+  },
+  "survivors": {
+    "East": [
+      {
+        "team": "Duke",
+        "seed": 1
+      },
+      {
+        "team": "UConn",
+        "seed": 2
+      }
+    ],
+    "West": [
+      {
+        "team": "Arkansas",
+        "seed": 4
+      },
+      {
+        "team": "Purdue",
+        "seed": 2
+      }
+    ],
+    "Midwest": [
+      {
+        "team": "Alabama",
+        "seed": 4
+      },
+      {
+        "team": "Iowa State",
+        "seed": 2
+      }
+    ],
+    "South": [
+      {
+        "team": "Iowa",
+        "seed": 9
+      },
+      {
+        "team": "Houston",
+        "seed": 2
+      }
+    ]
+  },
+  "analysis": "The Sweet 16 round saw its share of exciting matchups, with a few notable upsets shaking up the bracket. Arkansas' 78-72 win over top-seeded Arizona was a major surprise, as the Razorbacks' relentless pressure and balanced scoring proved too much for the Wildcats to handle. Meanwhile, Iowa's 82-78 victory over Nebraska was another surprise, with the Hawkeyes' high-powered offense leading the charge. UConn and Duke, on the other hand, looked every bit the part of top contenders, cruising to comfortable wins over Michigan State and Northern Iowa, respectively. As the tournament moves forward, teams like Arkansas and Iowa will look to build on their momentum and pull off even more upsets."
+}

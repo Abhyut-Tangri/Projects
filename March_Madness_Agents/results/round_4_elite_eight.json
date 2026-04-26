@@ -1,0 +1,121 @@
+{
+  "round_number": 4,
+  "round_name": "Elite Eight",
+  "games": {
+    "East": [
+      {
+        "winner": "UConn",
+        "loser": "Duke",
+        "winner_score": 82,
+        "loser_score": 78,
+        "confidence": 0.58,
+        "key_factors": [
+          "strong UConn rebounding",
+          "Duke's poor 3-point shooting",
+          "UConn's clutch free throw performance"
+        ],
+        "margin_type": "close",
+        "region": "East",
+        "round": 4,
+        "seed1": 1,
+        "team1": "Duke",
+        "seed2": 2,
+        "team2": "UConn",
+        "winner_seed": 2
+      }
+    ],
+    "West": [
+      {
+        "winner": "Purdue",
+        "loser": "Arkansas",
+        "winner_score": 82,
+        "loser_score": 75,
+        "confidence": 0.73,
+        "key_factors": [
+          "Purdue's strong rebounding",
+          "Arkansas' struggles with perimeter defense",
+          "Purdue's balanced scoring"
+        ],
+        "margin_type": "comfortable",
+        "region": "West",
+        "round": 4,
+        "seed1": 4,
+        "team1": "Arkansas",
+        "seed2": 2,
+        "team2": "Purdue",
+        "winner_seed": 2
+      }
+    ],
+    "Midwest": [
+      {
+        "winner": "Iowa State",
+        "loser": "Alabama",
+        "winner_score": 82,
+        "loser_score": 75,
+        "confidence": 0.68,
+        "key_factors": [
+          "strong Cyclones 3-point shooting",
+          "dominant Iowa State rebounding",
+          "Alabama turnover struggles"
+        ],
+        "margin_type": "comfortable",
+        "region": "Midwest",
+        "round": 4,
+        "seed1": 4,
+        "team1": "Alabama",
+        "seed2": 2,
+        "team2": "Iowa State",
+        "winner_seed": 2
+      }
+    ],
+    "South": [
+      {
+        "winner": "Houston",
+        "loser": "Iowa",
+        "winner_score": 73,
+        "loser_score": 62,
+        "confidence": 0.82,
+        "key_factors": [
+          "Houston's strong defense",
+          "Iowa's struggles with rebounding",
+          "Houston's efficient three-point shooting"
+        ],
+        "margin_type": "comfortable",
+        "region": "South",
+        "round": 4,
+        "seed1": 9,
+        "team1": "Iowa",
+        "seed2": 2,
+        "team2": "Houston",
+        "winner_seed": 2
+      }
+    ]
+  },
+  "survivors": {
+    "East": [
+      {
+        "team": "UConn",
+        "seed": 2
+      }
+    ],
+    "West": [
+      {
+        "team": "Purdue",
+        "seed": 2
+      }
+    ],
+    "Midwest": [
+      {
+        "team": "Iowa State",
+        "seed": 2
+      }
+    ],
+    "South": [
+      {
+        "team": "Houston",
+        "seed": 2
+      }
+    ]
+  },
+  "analysis": "The Elite Eight round saw a significant upset with #2 UConn taking down #1 Duke 82-78, a thrilling matchup that came down to the wire. This victory sets UConn up as a formidable contender moving forward, having already proven their ability to perform under pressure against a top-ranked team. In other matchups, #2 seeds Purdue, Iowa State, and Houston all asserted their dominance, each winning their respective games by a comfortable margin, with Purdue and Iowa State defeating #4 seeds Arkansas and Alabama by the same 7-point difference. As the tournament progresses, these #2 seeds will look to continue their strong showings, with UConn's momentum from their upset win over Duke potentially making them a dark horse in the remaining rounds. Houston's stifling defense, which held Iowa to just 62 points, will be a key factor in their ability to make a deep run."
+}
