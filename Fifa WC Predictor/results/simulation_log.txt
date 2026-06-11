@@ -1,0 +1,412 @@
+FIFA World Cup 2026 — Monte Carlo Simulation Log
+Generated : 2026-06-10 21:55:34
+Simulations: 100
+============================================================
+
+SIM 0001
+  Group Winners : A=Germany  B=France  C=England  D=Portugal  E=Colombia  F=Ecuador  G=Turkey  H=Denmark  I=Ivory Coast  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Brazil
+
+SIM 0002
+  Group Winners : A=Brazil  B=France  C=Japan  D=Uruguay  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Ivory Coast  J=Paraguay  K=Honduras  L=Panama
+  Champion      : Spain
+
+SIM 0003
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Uruguay  E=Colombia  F=Belgium  G=Turkey  H=Denmark  I=Ivory Coast  J=Paraguay  K=Bolivia  L=Jordan
+  Champion      : Spain
+
+SIM 0004
+  Group Winners : A=Morocco  B=France  C=Japan  D=Netherlands  E=Colombia  F=Ecuador  G=Poland  H=Nigeria  I=Ukraine  J=Greece  K=DR Congo  L=Jordan
+  Champion      : England
+
+SIM 0005
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Uruguay  E=Colombia  F=Australia  G=Switzerland  H=Hungary  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Jordan
+  Champion      : Spain
+
+SIM 0006
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Portugal  E=Colombia  F=Belgium  G=Turkey  H=Denmark  I=Algeria  J=Greece  K=New Zealand  L=Costa Rica
+  Champion      : Belgium
+
+SIM 0007
+  Group Winners : A=Morocco  B=France  C=Spain  D=Portugal  E=Italy  F=Ecuador  G=Switzerland  H=Nigeria  I=Algeria  J=Paraguay  K=Honduras  L=Costa Rica
+  Champion      : Netherlands
+
+SIM 0008
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Portugal  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Ivory Coast  J=Greece  K=DR Congo  L=Costa Rica
+  Champion      : Colombia
+
+SIM 0009
+  Group Winners : A=Brazil  B=Mexico  C=Spain  D=Uruguay  E=Croatia  F=Ecuador  G=Turkey  H=Denmark  I=Czech Republic  J=Greece  K=DR Congo  L=Jordan
+  Champion      : Morocco
+
+SIM 0010
+  Group Winners : A=Germany  B=Mexico  C=Japan  D=Portugal  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Algeria  J=Paraguay  K=Bolivia  L=Costa Rica
+  Champion      : Argentina
+
+SIM 0011
+  Group Winners : A=Brazil  B=Mexico  C=Spain  D=Netherlands  E=Colombia  F=Ecuador  G=Switzerland  H=Austria  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Costa Rica
+  Champion      : Turkey
+
+SIM 0012
+  Group Winners : A=Germany  B=Argentina  C=Spain  D=Portugal  E=Italy  F=Ecuador  G=Poland  H=Denmark  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : DR Congo
+
+SIM 0013
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Portugal  E=Colombia  F=Ecuador  G=Switzerland  H=Austria  I=Ukraine  J=Paraguay  K=Honduras  L=Panama
+  Champion      : Spain
+
+SIM 0014
+  Group Winners : A=Morocco  B=France  C=Spain  D=Portugal  E=Egypt  F=Ecuador  G=Turkey  H=Denmark  I=Czech Republic  J=Iraq  K=New Zealand  L=Panama
+  Champion      : Brazil
+
+SIM 0015
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Netherlands  E=Italy  F=Ecuador  G=Turkey  H=Austria  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Costa Rica
+  Champion      : Morocco
+
+SIM 0016
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Portugal  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Czech Republic  J=Greece  K=DR Congo  L=Costa Rica
+  Champion      : Belgium
+
+SIM 0017
+  Group Winners : A=Brazil  B=France  C=Japan  D=Uruguay  E=Egypt  F=Belgium  G=Turkey  H=Hungary  I=Czech Republic  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Spain
+
+SIM 0018
+  Group Winners : A=Morocco  B=France  C=Spain  D=Uruguay  E=Colombia  F=Belgium  G=Turkey  H=Denmark  I=Ivory Coast  J=Paraguay  K=Bolivia  L=Panama
+  Champion      : Portugal
+
+SIM 0019
+  Group Winners : A=Germany  B=France  C=Japan  D=Portugal  E=Italy  F=Belgium  G=Switzerland  H=Nigeria  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : England
+
+SIM 0020
+  Group Winners : A=Brazil  B=France  C=Spain  D=Portugal  E=Croatia  F=Belgium  G=Turkey  H=Denmark  I=Algeria  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Spain
+
+SIM 0021
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Uruguay  E=Colombia  F=Ecuador  G=Turkey  H=Austria  I=Ivory Coast  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Switzerland
+
+SIM 0022
+  Group Winners : A=Germany  B=France  C=England  D=Portugal  E=Colombia  F=Australia  G=Switzerland  H=Denmark  I=Ivory Coast  J=Cameroon  K=New Zealand  L=Panama
+  Champion      : Belgium
+
+SIM 0023
+  Group Winners : A=Germany  B=Argentina  C=England  D=Portugal  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Ivory Coast  J=Paraguay  K=Honduras  L=Jordan
+  Champion      : France
+
+SIM 0024
+  Group Winners : A=Brazil  B=Argentina  C=Japan  D=Netherlands  E=Colombia  F=Belgium  G=Switzerland  H=Austria  I=Ukraine  J=Greece  K=New Zealand  L=Panama
+  Champion      : Brazil
+
+SIM 0025
+  Group Winners : A=Morocco  B=Argentina  C=Japan  D=Uruguay  E=Colombia  F=Belgium  G=Switzerland  H=Austria  I=Czech Republic  J=Greece  K=DR Congo  L=Jordan
+  Champion      : England
+
+SIM 0026
+  Group Winners : A=Germany  B=Mexico  C=Spain  D=Uruguay  E=Egypt  F=Belgium  G=Turkey  H=Denmark  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Jordan
+  Champion      : Ecuador
+
+SIM 0027
+  Group Winners : A=Morocco  B=Mexico  C=Spain  D=Uruguay  E=Italy  F=Belgium  G=Switzerland  H=Austria  I=Czech Republic  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Argentina
+
+SIM 0028
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Uruguay  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Algeria  J=Paraguay  K=DR Congo  L=Jordan
+  Champion      : Spain
+
+SIM 0029
+  Group Winners : A=Brazil  B=France  C=Spain  D=Portugal  E=Croatia  F=Belgium  G=Switzerland  H=Hungary  I=Ivory Coast  J=Greece  K=New Zealand  L=Panama
+  Champion      : Turkey
+
+SIM 0030
+  Group Winners : A=Germany  B=France  C=Japan  D=Portugal  E=Colombia  F=Ecuador  G=Switzerland  H=Nigeria  I=Algeria  J=Paraguay  K=DR Congo  L=Ghana
+  Champion      : Spain
+
+SIM 0031
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Portugal  E=Croatia  F=Ecuador  G=Turkey  H=Austria  I=Ivory Coast  J=Paraguay  K=Honduras  L=Jordan
+  Champion      : Germany
+
+SIM 0032
+  Group Winners : A=Brazil  B=France  C=Spain  D=Portugal  E=Colombia  F=Belgium  G=Turkey  H=Denmark  I=Ivory Coast  J=Paraguay  K=Honduras  L=Panama
+  Champion      : Spain
+
+SIM 0033
+  Group Winners : A=Morocco  B=Argentina  C=Spain  D=Uruguay  E=Egypt  F=Belgium  G=Switzerland  H=Denmark  I=Ukraine  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Canada
+
+SIM 0034
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Portugal  E=Croatia  F=Ecuador  G=Turkey  H=Austria  I=Czech Republic  J=Paraguay  K=Honduras  L=Panama
+  Champion      : England
+
+SIM 0035
+  Group Winners : A=Germany  B=France  C=Spain  D=Portugal  E=Egypt  F=Ecuador  G=Turkey  H=Denmark  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Jordan
+  Champion      : France
+
+SIM 0036
+  Group Winners : A=Morocco  B=Argentina  C=Japan  D=Portugal  E=Colombia  F=Ecuador  G=Switzerland  H=Austria  I=Ukraine  J=Cameroon  K=DR Congo  L=Jordan
+  Champion      : Colombia
+
+SIM 0037
+  Group Winners : A=Morocco  B=Mexico  C=Spain  D=Uruguay  E=Colombia  F=Ecuador  G=Turkey  H=Austria  I=Algeria  J=Greece  K=New Zealand  L=Costa Rica
+  Champion      : Argentina
+
+SIM 0038
+  Group Winners : A=Morocco  B=France  C=Spain  D=Uruguay  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Czech Republic  J=Greece  K=DR Congo  L=Panama
+  Champion      : France
+
+SIM 0039
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Portugal  E=Italy  F=Ecuador  G=Poland  H=Denmark  I=Czech Republic  J=Paraguay  K=New Zealand  L=Ghana
+  Champion      : Argentina
+
+SIM 0040
+  Group Winners : A=Brazil  B=Argentina  C=Japan  D=Portugal  E=Croatia  F=Ecuador  G=Turkey  H=Denmark  I=Ivory Coast  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : England
+
+SIM 0041
+  Group Winners : A=Germany  B=Argentina  C=Spain  D=Uruguay  E=Colombia  F=Belgium  G=Switzerland  H=Denmark  I=Ivory Coast  J=Greece  K=New Zealand  L=Panama
+  Champion      : Japan
+
+SIM 0042
+  Group Winners : A=Brazil  B=France  C=Japan  D=South Korea  E=Egypt  F=Ecuador  G=Turkey  H=Denmark  I=Algeria  J=Cameroon  K=DR Congo  L=Panama
+  Champion      : Belgium
+
+SIM 0043
+  Group Winners : A=Germany  B=Argentina  C=Spain  D=Portugal  E=Colombia  F=Ecuador  G=Turkey  H=Austria  I=Czech Republic  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Belgium
+
+SIM 0044
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Portugal  E=Colombia  F=Belgium  G=Turkey  H=Denmark  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Spain
+
+SIM 0045
+  Group Winners : A=Morocco  B=Argentina  C=England  D=Uruguay  E=Italy  F=Ecuador  G=Switzerland  H=Austria  I=Czech Republic  J=Iraq  K=New Zealand  L=Panama
+  Champion      : Portugal
+
+SIM 0046
+  Group Winners : A=Brazil  B=France  C=England  D=Uruguay  E=Colombia  F=Australia  G=Switzerland  H=Austria  I=Czech Republic  J=Greece  K=Honduras  L=Panama
+  Champion      : Germany
+
+SIM 0047
+  Group Winners : A=Brazil  B=France  C=England  D=South Korea  E=Colombia  F=Ecuador  G=Turkey  H=Denmark  I=Ivory Coast  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Spain
+
+SIM 0048
+  Group Winners : A=Brazil  B=France  C=England  D=Portugal  E=Croatia  F=Belgium  G=Turkey  H=Denmark  I=Ukraine  J=Iraq  K=New Zealand  L=Jordan
+  Champion      : Brazil
+
+SIM 0049
+  Group Winners : A=Morocco  B=Mexico  C=England  D=South Korea  E=Italy  F=Australia  G=Turkey  H=Denmark  I=Ivory Coast  J=Paraguay  K=New Zealand  L=Jordan
+  Champion      : Japan
+
+SIM 0050
+  Group Winners : A=Brazil  B=France  C=Japan  D=Portugal  E=Italy  F=Ecuador  G=Turkey  H=Denmark  I=Czech Republic  J=Greece  K=Bolivia  L=Panama
+  Champion      : Spain
+
+SIM 0051
+  Group Winners : A=Brazil  B=Mexico  C=England  D=Uruguay  E=Colombia  F=Ecuador  G=Turkey  H=Nigeria  I=Ivory Coast  J=Paraguay  K=Bolivia  L=Panama
+  Champion      : Colombia
+
+SIM 0052
+  Group Winners : A=Brazil  B=France  C=England  D=Uruguay  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Ivory Coast  J=Greece  K=DR Congo  L=Panama
+  Champion      : Brazil
+
+SIM 0053
+  Group Winners : A=Germany  B=France  C=England  D=Uruguay  E=Colombia  F=Ecuador  G=Turkey  H=Austria  I=Algeria  J=Paraguay  K=Bolivia  L=Costa Rica
+  Champion      : Brazil
+
+SIM 0054
+  Group Winners : A=Morocco  B=Argentina  C=Spain  D=Uruguay  E=Colombia  F=Ecuador  G=Switzerland  H=Austria  I=Ivory Coast  J=Greece  K=DR Congo  L=Panama
+  Champion      : Spain
+
+SIM 0055
+  Group Winners : A=Morocco  B=Argentina  C=England  D=Portugal  E=Egypt  F=Belgium  G=Switzerland  H=Austria  I=Czech Republic  J=Paraguay  K=DR Congo  L=Costa Rica
+  Champion      : Colombia
+
+SIM 0056
+  Group Winners : A=Germany  B=Argentina  C=England  D=Netherlands  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Algeria  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Germany
+
+SIM 0057
+  Group Winners : A=Brazil  B=France  C=England  D=Netherlands  E=Colombia  F=Belgium  G=Switzerland  H=Hungary  I=Algeria  J=Cameroon  K=DR Congo  L=Panama
+  Champion      : Spain
+
+SIM 0058
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Portugal  E=Colombia  F=Belgium  G=Switzerland  H=Nigeria  I=Algeria  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Switzerland
+
+SIM 0059
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Uruguay  E=Colombia  F=Australia  G=Switzerland  H=Nigeria  I=Algeria  J=Iraq  K=DR Congo  L=Panama
+  Champion      : Spain
+
+SIM 0060
+  Group Winners : A=Brazil  B=France  C=Spain  D=Portugal  E=Colombia  F=Ecuador  G=Switzerland  H=Austria  I=Ivory Coast  J=Paraguay  K=Bolivia  L=Panama
+  Champion      : Colombia
+
+SIM 0061
+  Group Winners : A=Morocco  B=Mexico  C=Japan  D=Portugal  E=Colombia  F=Ecuador  G=Turkey  H=Denmark  I=Czech Republic  J=Iraq  K=New Zealand  L=Costa Rica
+  Champion      : Argentina
+
+SIM 0062
+  Group Winners : A=Morocco  B=Argentina  C=Spain  D=Portugal  E=Colombia  F=Australia  G=Switzerland  H=Austria  I=Ivory Coast  J=Greece  K=DR Congo  L=Ghana
+  Champion      : Spain
+
+SIM 0063
+  Group Winners : A=Morocco  B=Mexico  C=England  D=Uruguay  E=Colombia  F=Ecuador  G=Turkey  H=Hungary  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : France
+
+SIM 0064
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Netherlands  E=Colombia  F=Belgium  G=Switzerland  H=Austria  I=Ivory Coast  J=Paraguay  K=New Zealand  L=Jordan
+  Champion      : Brazil
+
+SIM 0065
+  Group Winners : A=Morocco  B=France  C=Japan  D=Uruguay  E=Croatia  F=Belgium  G=Turkey  H=Denmark  I=Algeria  J=Cameroon  K=DR Congo  L=Panama
+  Champion      : Paraguay
+
+SIM 0066
+  Group Winners : A=Germany  B=Mexico  C=England  D=Netherlands  E=Croatia  F=Australia  G=Switzerland  H=Nigeria  I=Ivory Coast  J=Paraguay  K=Honduras  L=Panama
+  Champion      : France
+
+SIM 0067
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Netherlands  E=Colombia  F=Belgium  G=Switzerland  H=Denmark  I=Algeria  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Spain
+
+SIM 0068
+  Group Winners : A=Brazil  B=France  C=Japan  D=Uruguay  E=Colombia  F=Belgium  G=Turkey  H=Denmark  I=Czech Republic  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : England
+
+SIM 0069
+  Group Winners : A=Brazil  B=France  C=England  D=Uruguay  E=Egypt  F=Belgium  G=Turkey  H=Denmark  I=Ukraine  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Argentina
+
+SIM 0070
+  Group Winners : A=Germany  B=Argentina  C=Japan  D=Netherlands  E=Colombia  F=Belgium  G=Turkey  H=Austria  I=Algeria  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Argentina
+
+SIM 0071
+  Group Winners : A=Brazil  B=Mexico  C=Spain  D=Portugal  E=Croatia  F=Ecuador  G=Poland  H=Denmark  I=Algeria  J=Iraq  K=DR Congo  L=Panama
+  Champion      : Germany
+
+SIM 0072
+  Group Winners : A=Brazil  B=Mexico  C=Spain  D=Portugal  E=Colombia  F=Belgium  G=Turkey  H=Denmark  I=Czech Republic  J=Paraguay  K=DR Congo  L=Costa Rica
+  Champion      : Argentina
+
+SIM 0073
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Portugal  E=Colombia  F=Belgium  G=Switzerland  H=Austria  I=Czech Republic  J=Paraguay  K=Bolivia  L=Panama
+  Champion      : Spain
+
+SIM 0074
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Uruguay  E=Colombia  F=Belgium  G=Turkey  H=Denmark  I=Czech Republic  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Spain
+
+SIM 0075
+  Group Winners : A=Brazil  B=France  C=Spain  D=Uruguay  E=Egypt  F=Belgium  G=Switzerland  H=Denmark  I=Ivory Coast  J=Cameroon  K=DR Congo  L=Panama
+  Champion      : Germany
+
+SIM 0076
+  Group Winners : A=Morocco  B=France  C=England  D=Portugal  E=Italy  F=Ecuador  G=Poland  H=Austria  I=Czech Republic  J=Paraguay  K=New Zealand  L=Costa Rica
+  Champion      : England
+
+SIM 0077
+  Group Winners : A=Brazil  B=Mexico  C=Spain  D=Uruguay  E=Colombia  F=Australia  G=Switzerland  H=Denmark  I=Ivory Coast  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Germany
+
+SIM 0078
+  Group Winners : A=Brazil  B=France  C=England  D=Uruguay  E=Croatia  F=Ecuador  G=Turkey  H=Denmark  I=Ukraine  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Paraguay
+
+SIM 0079
+  Group Winners : A=Brazil  B=Mexico  C=Spain  D=Netherlands  E=Colombia  F=Ecuador  G=Turkey  H=Austria  I=Czech Republic  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : France
+
+SIM 0080
+  Group Winners : A=Brazil  B=France  C=Spain  D=Netherlands  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Jordan
+  Champion      : Spain
+
+SIM 0081
+  Group Winners : A=Brazil  B=Mexico  C=England  D=Portugal  E=Egypt  F=Ecuador  G=Turkey  H=Denmark  I=Czech Republic  J=Cameroon  K=New Zealand  L=Panama
+  Champion      : Brazil
+
+SIM 0082
+  Group Winners : A=Brazil  B=France  C=Japan  D=Uruguay  E=Colombia  F=Australia  G=Switzerland  H=Denmark  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Costa Rica
+  Champion      : Switzerland
+
+SIM 0083
+  Group Winners : A=Morocco  B=Mexico  C=Japan  D=Portugal  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Czech Republic  J=Paraguay  K=DR Congo  L=Jordan
+  Champion      : Spain
+
+SIM 0084
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Portugal  E=Colombia  F=Belgium  G=Switzerland  H=Nigeria  I=Czech Republic  J=Paraguay  K=DR Congo  L=Costa Rica
+  Champion      : Spain
+
+SIM 0085
+  Group Winners : A=Germany  B=Argentina  C=Spain  D=Uruguay  E=Egypt  F=Ecuador  G=Switzerland  H=Hungary  I=Czech Republic  J=Cameroon  K=DR Congo  L=Panama
+  Champion      : Japan
+
+SIM 0086
+  Group Winners : A=Brazil  B=France  C=Japan  D=Netherlands  E=Colombia  F=Belgium  G=Switzerland  H=Nigeria  I=Czech Republic  J=Cameroon  K=New Zealand  L=Panama
+  Champion      : England
+
+SIM 0087
+  Group Winners : A=Morocco  B=Mexico  C=Japan  D=Uruguay  E=Croatia  F=Ecuador  G=Turkey  H=Denmark  I=Algeria  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Argentina
+
+SIM 0088
+  Group Winners : A=Morocco  B=Mexico  C=Japan  D=Uruguay  E=Colombia  F=Ecuador  G=Switzerland  H=Denmark  I=Czech Republic  J=Paraguay  K=New Zealand  L=Panama
+  Champion      : Germany
+
+SIM 0089
+  Group Winners : A=Brazil  B=France  C=Spain  D=Uruguay  E=Croatia  F=Ecuador  G=Turkey  H=Hungary  I=Czech Republic  J=Paraguay  K=DR Congo  L=Jordan
+  Champion      : Argentina
+
+SIM 0090
+  Group Winners : A=Germany  B=France  C=Spain  D=Portugal  E=Croatia  F=Belgium  G=Turkey  H=Denmark  I=Ukraine  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Argentina
+
+SIM 0091
+  Group Winners : A=Brazil  B=France  C=Spain  D=Portugal  E=Italy  F=Ecuador  G=Switzerland  H=Denmark  I=Algeria  J=Paraguay  K=DR Congo  L=Jordan
+  Champion      : Spain
+
+SIM 0092
+  Group Winners : A=Germany  B=France  C=Spain  D=Uruguay  E=Colombia  F=Ecuador  G=Turkey  H=Austria  I=Algeria  J=Paraguay  K=Bolivia  L=Panama
+  Champion      : England
+
+SIM 0093
+  Group Winners : A=Brazil  B=Mexico  C=Spain  D=Portugal  E=Croatia  F=Belgium  G=Switzerland  H=Denmark  I=Ivory Coast  J=Iraq  K=DR Congo  L=Jordan
+  Champion      : Brazil
+
+SIM 0094
+  Group Winners : A=Morocco  B=France  C=Spain  D=Uruguay  E=Italy  F=Belgium  G=Switzerland  H=Austria  I=Czech Republic  J=Paraguay  K=DR Congo  L=Ghana
+  Champion      : Spain
+
+SIM 0095
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Uruguay  E=Colombia  F=Belgium  G=Poland  H=Nigeria  I=Algeria  J=Cameroon  K=Honduras  L=Costa Rica
+  Champion      : Morocco
+
+SIM 0096
+  Group Winners : A=Brazil  B=France  C=Spain  D=Uruguay  E=Croatia  F=Ecuador  G=Poland  H=Denmark  I=Czech Republic  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Ecuador
+
+SIM 0097
+  Group Winners : A=Brazil  B=Mexico  C=Spain  D=Uruguay  E=Colombia  F=Ecuador  G=Turkey  H=Denmark  I=Algeria  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Argentina
+
+SIM 0098
+  Group Winners : A=Brazil  B=Argentina  C=England  D=Uruguay  E=Egypt  F=Belgium  G=Switzerland  H=Denmark  I=Algeria  J=Paraguay  K=Honduras  L=Jordan
+  Champion      : Morocco
+
+SIM 0099
+  Group Winners : A=Brazil  B=Mexico  C=Spain  D=Portugal  E=Colombia  F=Belgium  G=Switzerland  H=Denmark  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : France
+
+SIM 0100
+  Group Winners : A=Brazil  B=Argentina  C=Spain  D=Portugal  E=Egypt  F=Ecuador  G=Switzerland  H=Denmark  I=Ivory Coast  J=Paraguay  K=DR Congo  L=Panama
+  Champion      : Paraguay
+
+============================================================
+TOP 3 MOST LIKELY CHAMPIONS
+------------------------------------------------------------
+  1. Spain                   24.0%  (24 / 100 simulations)
+  2. Argentina               12.0%  (12 / 100 simulations)
+  3. Brazil                   9.0%  (9 / 100 simulations)
+============================================================
