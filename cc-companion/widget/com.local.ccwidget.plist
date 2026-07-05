@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.local.ccwidget</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/abhyuttangri/Desktop/Dev/cc-companion/widget/build/CCStatus.app/Contents/MacOS/CCStatus</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <!-- No KeepAlive: the menu has a Quit item; launchd should not fight it. -->
+    <key>KeepAlive</key>
+    <false/>
+    <key>StandardOutPath</key>
+    <string>/tmp/ccwidget.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/ccwidget.log</string>
+</dict>
+</plist>

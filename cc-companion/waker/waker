@@ -1,0 +1,197 @@
+#!/bin/bash
+# waker — audible alert for Claude Code, consumer of the
+# claude-code-state-detection contract (~/.claude/cc-state).
+#
+# Usage:
+#   waker daemon            run the subscriber (invoked by launchd)
+#   waker stop              silence a looping alarm
+#   waker snooze [minutes]  silence + suppress ringing (default 10 min)
+#   waker status            print current state and snooze status
+#
+# No permissions required: afplay + file reads under ~/.claude only.
+
+set -u
+
+STATE_DIR="${CC_STATE_DIR:-$HOME/.claude/cc-state}"
+STATE_JSON="$STATE_DIR/state.json"
+PID_FILE="$STATE_DIR/waker.pid"
+SNOOZE_FILE="$STATE_DIR/waker.snooze"
+LAST_RUNG_FILE="$STATE_DIR/waker.last_rung"
+CONF_FILE="$STATE_DIR/waker.conf"
+
+# ---- defaults (override in waker.conf, KEY=VALUE) --------------------------
+RING_STATES="idle waiting_for_input error"   # states that may ring
+SOUND_IDLE="/System/Library/Sounds/Glass.aiff"        # Claude finished
+SOUND_QUESTION="/System/Library/Sounds/Hero.aiff"     # finished by asking you something
+SOUND_WAITING="/System/Library/Sounds/Submarine.aiff" # blocked on you (loops)
+SOUND_ERROR="/System/Library/Sounds/Sosumi.aiff"      # error
+QUESTION_REPEATS=2       # times the question sound plays (it's a "your turn" cue)
+LOOP_INTERVAL=2          # seconds between alarm repeats
+SNOOZE_DEFAULT_MIN=10    # default snooze length
+POLL_MS=300              # mtime poll interval when fswatch is absent
+# ----------------------------------------------------------------------------
+
+[ -f "$CONF_FILE" ] && . "$CONF_FILE"
+
+read_state() {
+    # Sets STATE, ATTENTION, QUESTION, UPDATED_MS from state.json (unknown on failure).
+    STATE=unknown; ATTENTION=false; QUESTION=false; UPDATED_MS=0
+    [ -r "$STATE_JSON" ] || return
+    local out
+    out=$(python3 -c '
+import json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+    print(d.get("state", "unknown"),
+          str(d.get("attention", False)).lower(),
+          str(d.get("question", False)).lower(),
+          int(d.get("updated_at_epoch_ms", 0)))
+except Exception:
+    print("unknown false false 0")' "$STATE_JSON" 2>/dev/null) || return
+    read -r STATE ATTENTION QUESTION UPDATED_MS <<< "$out"
+}
+
+alarm_pid() {
+    [ -f "$PID_FILE" ] || return 1
+    local pid
+    pid=$(cat "$PID_FILE" 2>/dev/null)
+    [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null && echo "$pid"
+}
+
+stop_alarm() {
+    local pid
+    if pid=$(alarm_pid); then
+        pkill -P "$pid" 2>/dev/null
+        kill "$pid" 2>/dev/null
+    fi
+    rm -f "$PID_FILE"
+}
+
+snoozed_until() {
+    [ -f "$SNOOZE_FILE" ] || return 1
+    local until now
+    until=$(cat "$SNOOZE_FILE" 2>/dev/null)
+    now=$(date +%s)
+    [ -n "$until" ] && [ "$now" -lt "$until" ] && echo "$until"
+}
+
+in_ring_states() {
+    case " $RING_STATES " in *" $1 "*) return 0 ;; *) return 1 ;; esac
+}
+
+ring_for() {
+    # $1 = state
+    case "$1" in
+        idle)
+            if [ "$QUESTION" = "true" ]; then
+                # Claude ended its turn with a question — distinct cue,
+                # repeated so it registers as "answer me", not "done".
+                ( i=0; while [ "$i" -lt "$QUESTION_REPEATS" ]; do
+                      afplay "$SOUND_QUESTION" >/dev/null 2>&1
+                      i=$((i + 1))
+                  done ) &
+            else
+                afplay "$SOUND_IDLE" >/dev/null 2>&1 &
+            fi
+            ;;
+        waiting_for_input)
+            stop_alarm   # never stack two loops
+            ( while :; do
+                  afplay "$SOUND_WAITING" >/dev/null 2>&1
+                  sleep "$LOOP_INTERVAL"
+              done ) &
+            echo $! > "$PID_FILE"
+            ;;
+        error)
+            afplay "$SOUND_ERROR" >/dev/null 2>&1 &
+            ;;
+    esac
+}
+
+handle_change() {
+    read_state
+    if [ "$ATTENTION" != "true" ]; then
+        # Session no longer needs us (e.g. back to working) — cut any alarm.
+        stop_alarm
+        return
+    fi
+    local last_rung
+    last_rung=$(cat "$LAST_RUNG_FILE" 2>/dev/null || echo 0)
+    [ "$UPDATED_MS" -gt "$last_rung" ] || return   # already rang for this
+    echo "$UPDATED_MS" > "$LAST_RUNG_FILE"          # never double-ring
+    snoozed_until >/dev/null && return               # snoozed: skip silently
+    in_ring_states "$STATE" || return
+    ring_for "$STATE"
+}
+
+cmd_daemon() {
+    mkdir -p "$STATE_DIR"
+    trap 'stop_alarm; exit 0' INT TERM
+    # On daemon start, mark the current event as already-rung instead of
+    # ringing for a possibly hours-old attention event.
+    read_state
+    [ "$UPDATED_MS" -gt 0 ] && echo "$UPDATED_MS" > "$LAST_RUNG_FILE"
+
+    if command -v fswatch >/dev/null 2>&1; then
+        fswatch -o "$STATE_DIR" | while read -r _; do handle_change; done
+    else
+        local poll_s last_mtime="" m
+        poll_s=$(python3 -c "print($POLL_MS/1000)")
+        while :; do
+            m=$(stat -f %m "$STATE_JSON" 2>/dev/null || echo none)
+            if [ "$m" != "$last_mtime" ]; then
+                last_mtime=$m
+                handle_change
+            fi
+            sleep "$poll_s"
+        done
+    fi
+}
+
+cmd_stop() {
+    if alarm_pid >/dev/null; then
+        stop_alarm
+        echo "waker: alarm stopped"
+    else
+        stop_alarm   # clear a stale pid file either way
+        echo "waker: no alarm running"
+    fi
+}
+
+cmd_snooze() {
+    local mins="${1:-$SNOOZE_DEFAULT_MIN}"
+    case "$mins" in (*[!0-9]*|"") echo "waker: bad minutes: $mins" >&2; exit 1 ;; esac
+    stop_alarm
+    mkdir -p "$STATE_DIR"
+    echo $(( $(date +%s) + mins * 60 )) > "$SNOOZE_FILE"
+    echo "waker: snoozed for $mins min (until $(date -r $(cat "$SNOOZE_FILE") '+%H:%M:%S'))"
+}
+
+cmd_status() {
+    read_state
+    echo "state:      $STATE"
+    echo "attention:  $ATTENTION"
+    echo "question:   $QUESTION"
+    if [ "$UPDATED_MS" -gt 0 ]; then
+        echo "updated:    $(date -r $(( UPDATED_MS / 1000 )) '+%Y-%m-%d %H:%M:%S')"
+    fi
+    local until
+    if until=$(snoozed_until); then
+        echo "snoozed:    yes, until $(date -r "$until" '+%H:%M:%S')"
+    else
+        echo "snoozed:    no"
+    fi
+    if alarm_pid >/dev/null; then
+        echo "alarm:      ringing (pid $(cat "$PID_FILE"))"
+    else
+        echo "alarm:      quiet"
+    fi
+}
+
+case "${1:-}" in
+    daemon) cmd_daemon ;;
+    stop)   cmd_stop ;;
+    snooze) cmd_snooze "${2:-}" ;;
+    status) cmd_status ;;
+    *) echo "usage: waker daemon|stop|snooze [minutes]|status" >&2; exit 1 ;;
+esac

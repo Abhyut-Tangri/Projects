@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""cc-state-writer — writer for the claude-code-state-detection contract.
+
+Registered as a Claude Code hook command. Receives the hook JSON payload on
+stdin, maps hook_event_name -> (state, attention) per the skill's event table,
+and writes:
+
+  $CC_STATE_DIR/state.json            most recent event, any session (atomic)
+  $CC_STATE_DIR/sessions/<id>.json    most recent event for that session (atomic)
+  $CC_STATE_DIR/events.jsonl          append-only event log
+
+CC_STATE_DIR defaults to ~/.claude/cc-state. Exits 0 unconditionally so a
+writer failure can never block Claude Code.
+"""
+
+import json
+import os
+import sys
+import tempfile
+import time
+
+STATE_DIR = os.environ.get(
+    "CC_STATE_DIR", os.path.expanduser("~/.claude/cc-state")
+)
+
+# hook_event_name -> (state, attention)
+EVENT_MAP = {
+    "SessionStart":      ("idle", False),
+    "UserPromptSubmit":  ("working", False),
+    "PreToolUse":        ("working", False),
+    "PostToolUse":       ("working", False),
+    "Notification":      ("waiting_for_input", True),
+    "Stop":              ("idle", True),
+    "SessionEnd":        ("ended", False),
+    # Optional events, same writer (skill §1)
+    "PermissionRequest": ("waiting_for_input", True),
+    "StopFailure":       ("error", True),
+    "SubagentStop":      ("working", False),
+}
+
+MESSAGE_MAX_CHARS = 500
+
+
+def atomic_write(path, data):
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".tmp-")
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.write(data)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def main():
+    payload = json.load(sys.stdin)
+    event = payload.get("hook_event_name", "")
+    if event not in EVENT_MAP:
+        return
+    state, attention = EVENT_MAP[event]
+
+    message = payload.get("message")
+    question = False
+    if event == "Stop":
+        last = (payload.get("last_assistant_message") or "").strip()
+        question = last.endswith("?")
+        message = last or None
+    if isinstance(message, str) and len(message) > MESSAGE_MAX_CHARS:
+        message = message[:MESSAGE_MAX_CHARS] + "…"
+
+    now = time.time()
+    record = {
+        "state": state,
+        "attention": attention,
+        "question": question,
+        "session_id": payload.get("session_id", ""),
+        "cwd": payload.get("cwd", ""),
+        "message": message,
+        "hook_event_name": event,
+        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)),
+        "updated_at_epoch_ms": int(now * 1000),
+    }
+
+    sessions_dir = os.path.join(STATE_DIR, "sessions")
+    os.makedirs(sessions_dir, exist_ok=True)
+
+    with open(os.path.join(STATE_DIR, "events.jsonl"), "a") as f:
+        f.write(json.dumps(record) + "\n")
+
+    data = json.dumps(record, indent=2) + "\n"
+    session_id = record["session_id"] or "unknown"
+    # session ids are UUIDs from Claude Code; strip path separators defensively
+    session_id = session_id.replace("/", "_")
+    atomic_write(os.path.join(sessions_dir, session_id + ".json"), data)
+    atomic_write(os.path.join(STATE_DIR, "state.json"), data)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        # Never block Claude Code on a writer failure.
+        pass
+    sys.exit(0)
