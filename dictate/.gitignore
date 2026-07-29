@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.bin
+models/
+.DS_Store
+
+# lecture_notes personal data: saved transcripts and in-progress recordings
+notes/

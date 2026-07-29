@@ -1,0 +1,5 @@
+[
+  {"id": "arxiv_papers", "label": "Papers",  "status": "live"},
+  {"id": "stocks_recap",       "label": "Stocks",  "status": "live"},
+  {"id": "fantasy_recap", "label": "Fantasy", "status": "live"}
+]

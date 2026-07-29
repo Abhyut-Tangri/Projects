@@ -1,0 +1,14 @@
+{
+  "fantasypros_api_key": "${FANTASYPROS_API_KEY}",
+  "priority_players": ["Ja'Marr Chase", "Christian McCaffrey", "Justin Jefferson", "Josh Allen"],
+  "lookback_hours": 336,
+  "max_articles": 50,
+  "top_n": 8,
+  "keywords": [
+    "questionable", "doubtful", "out", "IR", "activated", "return",
+    "trade", "traded", "acquire", "waived", "signs with", "released",
+    "career-high", "breakout", "emerges", "expanded role", "snap count"
+  ],
+  "categories": ["injury", "trade", "breakout", "news"],
+  "scorer": "rules"
+}
