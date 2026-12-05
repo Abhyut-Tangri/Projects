@@ -119,3 +119,35 @@ def test_fitted_simulator_tracks_the_wp_model_on_real_states() -> None:
     st = res["states"]
     assert st["corr_sim_vs_wp"] > 0.97 and abs(st["mean_bias_sim_minus_wp"]) < 0.02
     assert abs(res["sim_games"]["total_points_mean"] - res["real"]["total_points_mean"]) < 3.0
+
+
+def test_parameter_draws_vary_and_widen_the_whatif_interval(sim) -> None:
+    from autopsy.analytics.rows import load_rows
+    from autopsy.sim.uncertainty import bootstrap_params, resample_games
+
+    con = connect()
+    nv.load_normalized(
+        con, [nv.normalize_game(pq.read_table(FIX / "2023_01_DET_KC.parquet"), "2023_01_DET_KC")]
+    )
+    r = load_rows(con, 2023, 2023)
+    boot = resample_games(r, np.random.default_rng(0))  # one game: resampled copy has same size
+    assert len(boot) == len(r) and boot.games()[-1][1] == len(r)
+
+    om = toy_models()
+    draws = bootstrap_params(con, om, 4, seed=3, first=2023, last=2023)
+    fgs = {tuple(np.round(o.fg.beta, 6)) for _, o in draws}
+    assert len(draws) == 4 and len(fgs) == 4  # field-goal curve differs draw to draw
+    assert len({o.p_xp for _, o in draws}) == 4
+
+    gid = con.execute("SELECT game_id FROM games").fetchone()[0]
+    pi = con.execute(
+        "SELECT p.play_index FROM plays p JOIN nfl_play_state s USING (game_id, play_index) "
+        "WHERE s.down = 4 AND p.play_type = 'punt' AND p.game_seconds_remaining > 600 LIMIT 1"
+    ).fetchone()[0]
+    res = whatif(con, sim, gid, pi, "go", n=300, seed=1, n_boot=100, params=draws, n_draw=300)
+    again = whatif(con, sim, gid, pi, "go", n=300, seed=1, n_boot=100, params=draws, n_draw=300)
+    assert res == again and res.param_draws == 4
+    assert res.param_ci95 is not None and res.param_sd is not None and res.param_sd >= 0
+    assert res.param_ci95[0] <= res.param_mean <= res.param_ci95[1]  # type: ignore[operator]
+    plain = whatif(con, sim, gid, pi, "go", n=300, seed=1, n_boot=100)
+    assert plain.param_ci95 is None and plain.param_draws == 0

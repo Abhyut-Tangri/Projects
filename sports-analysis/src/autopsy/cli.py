@@ -420,15 +420,25 @@ def whatif(
     game_id: Annotated[str, typer.Argument(help="e.g. 2023_01_DET_KC")],
     play: Annotated[int, typer.Option(help="play_index of the 4th-down decision")],
     decision: Annotated[str, typer.Option(help="go | punt | field_goal")],
-    n: Annotated[int, typer.Option(help="simulated games per option")] = 5000,
+    n: Annotated[int, typer.Option(help="simulated games per option")] = 20000,
     seed: Annotated[int, typer.Option()] = 0,
+    param_draws: Annotated[
+        int, typer.Option(help="parameter-uncertainty draws (~1 s each); 0 = Monte Carlo only")
+    ] = 30,
     db: DbOpt = Path("data/autopsy.duckdb"),
     models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
 ) -> None:
     """Re-simulate the rest of a game if a 4th-down decision had gone differently."""
+    from autopsy.decisions.outcomes import OutcomeModels
+    from autopsy.sim.uncertainty import bootstrap_params
     from autopsy.sim.whatif import whatif as run_whatif
 
-    r = run_whatif(connect(db), _load_sim(models_dir), game_id, play, decision, n, seed)
+    con = connect(db)
+    params = None
+    if param_draws > 0:
+        om = OutcomeModels.load(models_dir / "outcomes_v2.joblib")
+        params = bootstrap_params(con, om, param_draws, seed)
+    r = run_whatif(con, _load_sim(models_dir), game_id, play, decision, n, seed, params=params)
     s = r.state
     typer.echo(
         f"{r.team}: 4th & {s.ytg:.0f} at yardline {s.yl:.0f}, margin {s.score_diff:+.0f}, "
@@ -445,7 +455,19 @@ def whatif(
         f"{r.delta_ci80[1] * 100:+.1f}]  95% [{r.delta_ci95[0] * 100:+.1f}, "
         f"{r.delta_ci95[1] * 100:+.1f}]  P(alternative better) {r.p_alt_better * 100:.0f}%"
     )
-    typer.echo("Interval is Monte Carlo noise only; see docs/simulator.md for what it excludes.")
+    if r.param_ci95 is not None and r.param_ci80 is not None and r.param_wp_alt_ci95 is not None:
+        typer.echo(
+            f"  with parameter uncertainty ({r.param_draws} draws): difference "
+            f"{(r.param_mean or 0) * 100:+.1f} pts  80% [{r.param_ci80[0] * 100:+.1f}, {r.param_ci80[1] * 100:+.1f}]  "
+            f"95% [{r.param_ci95[0] * 100:+.1f}, {r.param_ci95[1] * 100:+.1f}]  "
+            f"alternative better in {(r.param_p_alt_better or 0) * 100:.0f}% of draws; "
+            f"parameter sd {(r.param_sd or 0) * 100:.1f} pts"
+        )
+        typer.echo(
+            "Quote the parameter-uncertainty interval; it is still a lower bound (see docs)."
+        )
+    else:
+        typer.echo("Interval is Monte Carlo noise only: too narrow; rerun with --param-draws.")
     typer.echo(
         f"What really happened: {'won' if r.real_outcome == 1 else 'lost' if r.real_outcome == 0 else 'tied'}."
     )
