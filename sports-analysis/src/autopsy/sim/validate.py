@@ -35,7 +35,7 @@ def _real_games(con: duckdb.DuckDBPyConnection, season: int) -> dict[str, float]
     plays = con.execute(
         "SELECT avg(n) FROM (SELECT count(*) n FROM plays p JOIN games g USING (game_id) "
         "JOIN nfl_play_state s USING (game_id, play_index) WHERE g.season = ? AND NOT p.is_deleted "
-        "AND p.kind = 'scrimmage' AND p.period <= 4 AND NOT s.is_no_play AND NOT p.is_penalty "
+        "AND p.kind IN ('scrimmage', 'kick') AND p.period <= 4 AND NOT s.is_no_play AND NOT p.is_penalty "
         "AND p.play_type IN ('run','pass','punt','field_goal') GROUP BY p.game_id)",
         [season],
     ).fetchone()

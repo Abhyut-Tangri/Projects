@@ -104,7 +104,9 @@ class Kernel:
         return k
 
 
-def fit_kernel(r: Rows, max_season: int = 2022) -> Kernel:
+def fit_kernel(
+    r: Rows, max_season: int = 2022, el_cap: float = 300.0, half_end: bool = False
+) -> Kernel:
     X = r.X_wp  # score_diff, gsr, down, ytg, yl, pto, dto, rec2h
     _, nxt = _per_game_links(r)
     base = r.valid & (r.season <= max_season) & ~r.is_no_play & ~r.is_penalty
@@ -116,11 +118,14 @@ def fit_kernel(r: Rows, max_season: int = 2022) -> Kernel:
         & ~np.isnan(X[:, 3])
         & ~np.isnan(X[:, 4])
         & ~np.isnan(r.yards_gained)
-        & (nxt >= 0)
+        & ((nxt >= 0) | half_end)
     )
     idx = np.flatnonzero(scrim)
-    el = X[idx, 1] - X[nxt[idx], 1]
-    keep = (el >= 0) & (el <= 60)  # drops end-of-half plays and clock oddities
+    nx = nxt[idx]
+    # last play of a half: charge the clock left until the half ends (a lower bound on its length)
+    boundary = np.where(X[idx, 1] > 1800.0, 1800.0, 0.0)
+    el = X[idx, 1] - np.where(nx >= 0, X[np.maximum(nx, 0), 1], boundary)
+    keep = (el >= 0) & (el <= el_cap)
     idx, el = idx[keep], el[keep]
     turnover = (r.is_int | r.is_fumble_lost)[idx]
     td = r.is_td[idx]
