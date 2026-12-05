@@ -1,13 +1,29 @@
-# Counterfactual simulator (T4.1-T4.4)
+# Counterfactual simulator (T4.1-T4.5)
 
-Code: `src/autopsy/sim/{kernel,game,validate,whatif}.py`. Fit: `autopsy fit-kernel` (seasons <= 2022). Check: `autopsy validate-sim` (writes `docs/sim_validation.json`). Use: `autopsy whatif nfl:2023_01_DET_KC --play 115 --decision go`.
+Code: `src/autopsy/sim/{kernel,game,validate,whatif}.py`. Fit: `autopsy fit-kernel` (seasons <= 2022). Check: `autopsy validate-sim` (writes `docs/sim_validation.json`). Use: `autopsy whatif nfl:2023_01_DET_KC --play 115 --decision go` (about 30 s, most of it refitting the 30 bootstrap parameter sets; `--param-draws 0` skips them and runs in seconds).
 
 ## How it works
 - **Kernel (T4.1).** Scrimmage plays are *resampled from history*: given (down, yards-to-go bucket, field zone, clock mode) we draw a real play and take its net yards, seconds elapsed to the next snap, whether it was a turnover and whether it was a touchdown. This keeps the real mix of runs, passes, sacks and big plays. Clock mode separates "late in a half and behind" and "late and ahead" (last 5 minutes), so trailing teams hurry and leading teams grind. Sparse cells (< 100 plays) fall back to coarser cells. 427k plays from 2010-2022; plays whose gap to the next snap exceeds 300 s are dropped (timeouts, injuries, reviews are kept up to that).
 - **Fourth-down behavior.** After the forced first decision, the simulated teams make 4th-down choices from the *empirical league policy* for the same cell (share who went / punted / kicked). So a what-if changes one decision and the rest of the game plays out the way teams typically behave.
 - **Special teams** come from the same fitted pieces as the decision layer (punt landing spots, kickoff starts, field-goal success curve, extra-point rate, elapsed-time medians). Touchdowns are 6 + an extra point at the empirical rate; no two-point tries.
 - **Simulator (T4.2).** All trials advance together as NumPy arrays (about 20,000 full games per second of wall-clock on one core). Halftime hands the ball to the second-half receiver. Games end at 0:00 in regulation; ties count 0.5, as in the win-probability model. Same seed => same output.
-- **What-if (T4.4).** The alternative and the team's actual choice are simulated from the same state with the *same seed* (common random numbers). Choosing what the team really did returns exactly 0, and the paired bootstrap interval for the difference is tighter than two independent runs. Output: win probability for each option, the difference with 80% and 95% intervals, P(alternative better), and what really happened.
+- **What-if (T4.4).** The alternative and the team's actual choice are simulated from the same state with the *same seed* (common random numbers). Choosing what the team really did returns exactly 0, and the paired bootstrap interval for the difference is tighter than two independent runs. Output: win probability for each option, the difference with 80% and 95% intervals, P(alternative better), the parameter-uncertainty interval (below), and what really happened. Default is 20,000 games per option; 5,000 turned out too few (see the toss-up note).
+
+## Parameter uncertainty (T4.5)
+The Monte Carlo interval only says how noisy N simulated games are. `autopsy whatif` (default `--param-draws 30`) also re-runs the what-if under 30 alternative parameter sets and reports the spread of the difference across them (`sim/uncertainty.py`):
+- **Kernel and 4th-down policy:** bootstrap over whole games of the 2010-2022 training seasons, refit each time.
+- **Field-goal success curve:** coefficients drawn from their Laplace posterior. **Extra-point rate:** Beta draw.
+- Held fixed (small sample error): punt landing spots, kickoff starts, special-teams elapsed-time medians.
+
+Each draw runs 8,000 games per option; the quoted parameter interval is the percentile range of the 30 per-draw differences, so it includes Monte Carlo noise at that size and is slightly conservative. `parameter sd` removes that noise estimate and isolates the parameter effect: about **0.9 points** in the DET example, about 0 where the Monte Carlo noise dominates.
+
+Example (DET, 4th & 3 at the KC 40, tied, 20:56 left; they punted):
+- Go vs punt: +5.3 points (Monte Carlo 95% [+4.4, +6.2]); with parameters +4.7 [+2.8, +6.7], better in 30 of 30 draws.
+- Field goal vs punt: +0.2 (Monte Carlo [-0.7, +1.1]); with parameters +0.8 [-0.6, +1.8]. A toss-up.
+
+**Toss-up note.** At 5,000 games the field-goal-vs-punt difference came out -1.5 points with "P(alternative better) 5%"; at 100,000 games it is +0.5 +- 0.2. A difference near zero makes P(alternative better) swing with the noise, so **do not read that percentage, or any difference under about 2 points, as meaningful**; look at whether the interval excludes zero by a margin.
+
+Even the wider interval is a lower bound on the real uncertainty: it excludes model misspecification (no team strength, penalties, kneels, timeouts), selection bias, and anything in "What this does not cover" below.
 
 ## Validation on 2023 (never seen by the kernel)
 From `docs/sim_validation.json` (800 real game states, 1,000 simulated games each; 20,000 full games from kickoff):
@@ -41,7 +57,7 @@ Run twice, before and after the kernel fix above (same 400 decisions, 1,500 game
 - Own-half 4th & 2 or shorter (n = 24): best option is "go" in 79-83% of simulator runs vs 88% in the decision layer. The simulator does not contradict a high go-rate there, **but it shares the conversion source, so this is not independent validation of it.**
 
 ## What this does not cover (read before quoting a what-if)
-- The interval is **Monte Carlo noise only**. Kernel, special-teams and policy parameters are held fixed; parameter uncertainty is T4.5 and is not built yet. Intervals are therefore too narrow.
+- Intervals reflect Monte Carlo noise and (with `--param-draws`) sampling uncertainty in the fitted parameters. They are still too narrow for the reasons below.
 - No team strength or matchups, personnel, weather, injuries; league-average offenses and defenses on both sides.
 - Penalties, kneels, spikes, timeouts, two-point tries, and overtime are not modeled. Defensive and special-teams touchdowns are only partially handled.
 - A what-if changes one decision and then assumes typical behavior; a team that goes for it may also change what it does later.

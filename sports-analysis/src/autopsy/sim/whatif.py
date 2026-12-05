@@ -9,8 +9,10 @@ made returns a difference of exactly 0, and the paired bootstrap interval for th
 tighter than two independent runs would give. The output is always an estimate with an interval
 and the trial count, never a single number.
 
-The interval covers Monte Carlo noise only (the simulator's parameters are held fixed); parameter
-uncertainty and everything in docs/simulator.md "what this does not cover" sit on top of it.
+``delta_ci*`` cover Monte Carlo noise only (parameters held fixed). Pass ``params`` (from
+``uncertainty.bootstrap_params``) to also vary the simulator's parameters: ``param_ci*`` is the
+spread of the difference across parameter draws and is the interval to quote. Everything in
+docs/simulator.md "what this does not cover" sits on top of it.
 """
 
 from __future__ import annotations
@@ -22,8 +24,10 @@ import numpy as np
 
 from autopsy.analytics.rows import load_rows
 from autopsy.decisions.framework import State
+from autopsy.decisions.outcomes import OutcomeModels
 from autopsy.decisions.shortcomings import find_decisions
 from autopsy.sim.game import Simulator
+from autopsy.sim.kernel import Kernel
 
 OPTIONS = ("go", "punt", "field_goal")
 
@@ -46,6 +50,14 @@ class WhatIfResult:
     p_alt_better: float  # share of bootstrap resamples where the alternative wins more
     wp_alt_ci95: tuple[float, float]
     real_outcome: float  # 1 win / 0.5 tie / 0 loss for the deciding team in the real game
+    # parameter uncertainty (T4.5); None when param_draws == 0
+    param_draws: int = 0
+    param_ci80: tuple[float, float] | None = None  # delta across parameter draws (incl. MC noise)
+    param_ci95: tuple[float, float] | None = None
+    param_mean: float | None = None  # mean difference across draws (n_draw trials each)
+    param_sd: float | None = None  # sd of delta due to parameters alone (MC noise removed)
+    param_p_alt_better: float | None = None  # share of parameter draws where the alternative wins
+    param_wp_alt_ci95: tuple[float, float] | None = None
 
 
 def _decision_at(
@@ -74,9 +86,11 @@ def whatif(
     game_id: str,
     play_index: int,
     alternative: str,
-    n: int = 5000,
+    n: int = 20000,
     seed: int = 0,
     n_boot: int = 2000,
+    params: list[tuple[Kernel, OutcomeModels]] | None = None,
+    n_draw: int = 8000,
 ) -> WhatIfResult:
     if alternative not in OPTIONS:
         raise ValueError(f"alternative must be one of {OPTIONS}")
@@ -88,6 +102,30 @@ def whatif(
     boot_idx = rng.integers(0, n, size=(n_boot, n))
     bd = diff[boot_idx].mean(axis=1)
     ba = alt.win[boot_idx].mean(axis=1)
+    pd: dict[str, object] = {}
+    if params:
+        d_b, a_b, v_b = [], [], []
+        for b, (k_b, om_b) in enumerate(params):
+            sb = Simulator(k_b, om_b)
+            ra = sb.run(state, n=n_draw, seed=seed + 1000 + b, first=alternative)
+            rc = sb.run(state, n=n_draw, seed=seed + 1000 + b, first=actual)
+            dd = ra.win - rc.win
+            d_b.append(float(dd.mean()))
+            a_b.append(float(ra.win.mean()))
+            v_b.append(float(dd.var() / n_draw))  # Monte Carlo variance of this draw's delta
+        d_arr = np.array(d_b)
+        pd = {
+            "param_draws": len(params),
+            "param_ci80": (float(np.percentile(d_arr, 10)), float(np.percentile(d_arr, 90))),
+            "param_ci95": (float(np.percentile(d_arr, 2.5)), float(np.percentile(d_arr, 97.5))),
+            "param_mean": float(d_arr.mean()),
+            "param_sd": float(np.sqrt(max(d_arr.var() - np.mean(v_b), 0.0))),
+            "param_p_alt_better": float((d_arr > 0).mean()),
+            "param_wp_alt_ci95": (
+                float(np.percentile(a_b, 2.5)),
+                float(np.percentile(a_b, 97.5)),
+            ),
+        }
     return WhatIfResult(
         game_id=game_id,
         play_index=play_index,
@@ -105,4 +143,5 @@ def whatif(
         p_alt_better=float((bd > 0).mean()),
         wp_alt_ci95=(float(np.percentile(ba, 2.5)), float(np.percentile(ba, 97.5))),
         real_outcome=outcome,
+        **pd,  # type: ignore[arg-type]
     )
