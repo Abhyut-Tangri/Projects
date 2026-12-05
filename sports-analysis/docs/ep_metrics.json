@@ -1,0 +1,58 @@
+{
+  "splits": {
+    "train": [
+      2010,
+      2020
+    ],
+    "select": [
+      2021,
+      2021
+    ],
+    "test": [
+      2023,
+      2023
+    ]
+  },
+  "features": [
+    "score_diff",
+    "half_seconds_remaining",
+    "game_seconds_remaining",
+    "down",
+    "ydstogo",
+    "yardline_100",
+    "posteam_timeouts",
+    "defteam_timeouts",
+    "receives_2h_kickoff"
+  ],
+  "n_rounds": 69,
+  "n_rows": {
+    "train": 468455,
+    "select": 44414,
+    "test": 44557
+  },
+  "test_multiclass_log_loss": 1.2366977753508102,
+  "test_baseline_log_loss_class_priors": 1.5448982147264276,
+  "test_rmse_ep_vs_realized_next_score": 4.515431529350748,
+  "test_rmse_constant_mean_baseline": 4.854339856842607,
+  "test_mean_bias_points": -0.0763594765481277,
+  "pat_ep": 0.959290409216199,
+  "conv_ep": 0.9542743538767395,
+  "class_names": [
+    "off_td",
+    "off_fg",
+    "off_safety",
+    "no_score",
+    "def_safety",
+    "def_fg",
+    "def_td"
+  ],
+  "class_share_test": [
+    0.33848777969791505,
+    0.2666696590883587,
+    0.003276701752811006,
+    0.14318737796530287,
+    0.0028502816616917657,
+    0.10088201629373611,
+    0.1446461835401845
+  ]
+}
