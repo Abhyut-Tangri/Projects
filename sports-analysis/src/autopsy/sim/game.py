@@ -80,6 +80,8 @@ class Simulator:
         dec_gets_2h = np.full(n, bool(s.rec2h))  # decider receives the 2nd-half kickoff
         plays = np.zeros(n, dtype=int)
         tot = np.zeros(n)
+        to_dec = np.full(n, float(s.to_off))  # timeouts left: decider / opponent
+        to_opp = np.full(n, float(s.to_def))
         forced = np.full(n, first is not None)
 
         for _ in range(MAX_STEPS):
@@ -91,6 +93,7 @@ class Simulator:
             if ht.any():
                 secs[ht] = HALF_END
                 first_half[ht] = False
+                to_dec[ht], to_opp[ht] = 3.0, 3.0  # each half starts with three timeouts
                 pos[ht] = dec_gets_2h[ht]
                 down[ht], yl[ht] = 1.0, self._kickoff_yl(int(ht.sum()), rng)
                 ytg[ht] = np.minimum(10.0, yl[ht])
@@ -102,12 +105,13 @@ class Simulator:
                 continue
             plays[live] += 1
             pdiff = np.where(pos, diff, -diff)  # possession team's margin
+            trail_has = np.where(diff < 0, to_dec > 0, np.where(diff > 0, to_opp > 0, True))
 
             # ---- classify the action for each live trial
             four = live & (down == 4)
             action = np.zeros(n, dtype=int)  # 0 scrimmage/go, 1 punt, 2 field goal
             if four.any():
-                m4 = mode_of(pdiff[four], secs[four])
+                m4 = mode_of(pdiff[four], secs[four], trail_has[four])
                 ch = self.k.fourth_choice(ytg[four], yl[four], m4, rng)
                 f = forced[four]
                 if first is not None and f.any():
@@ -118,12 +122,32 @@ class Simulator:
                     (ch == 1) & (yl[four] < 30) & ~f, np.where(dist <= FG_MAX_DIST, 2, 0), ch
                 )
                 action[four] = ch
+            if self.k.kneel_p is not None:  # leading team late in a half may kneel
+                in_half = np.where(secs > HALF_END, secs - HALF_END, secs)
+                cand = live & (down <= 3) & (pdiff > 0) & (in_half <= 300.0) & (action == 0)
+                if cand.any():
+                    ci = np.flatnonzero(cand)
+                    pk = self.k.kneel_prob(down[ci], in_half[ci], pdiff[ci])
+                    action[ci[rng.random(len(ci)) < pk]] = 3
             forced[live] = False
 
             # ---- scrimmage plays (including go-for-it on 4th down)
             sc = live & (action == 0)
             if sc.any():
-                self._scrimmage(sc, diff, secs, pos, down, ytg, yl, pdiff, rng, tot)
+                self._scrimmage(
+                    sc, diff, secs, pos, down, ytg, yl, pdiff, rng, tot, trail_has, to_dec, to_opp
+                )
+            # ---- kneels: lose a yard, burn the clock, use a down
+            kn = live & (action == 3)
+            if kn.any():
+                ki = np.flatnonzero(kn)
+                el = self.k.kneel_elapsed(
+                    np.where(secs[ki] > HALF_END, secs[ki] - HALF_END, secs[ki]), rng
+                )
+                secs[ki] = np.maximum(secs[ki] - el, 0.0)
+                yl[ki] = np.minimum(yl[ki] + 1.0, 99.0)
+                down[ki] += 1.0
+                ytg[ki] += 1.0
             # ---- punts
             pu = live & (action == 1)
             if pu.any():
@@ -149,11 +173,21 @@ class Simulator:
         pdiff: np.ndarray,
         rng: np.random.Generator,
         tot: np.ndarray,
+        trail_has: np.ndarray,
+        to_dec: np.ndarray,
+        to_opp: np.ndarray,
     ) -> None:
         om = self.om
         idx = np.flatnonzero(m)
-        mode = mode_of(pdiff[idx], secs[idx])
-        yards, el, turnover, td = self.k.sample(down[idx], ytg[idx], yl[idx], mode, rng)
+        mode = mode_of(pdiff[idx], secs[idx], trail_has[idx])
+        yards, el, turnover, td, used = self.k.sample(down[idx], ytg[idx], yl[idx], mode, rng)
+        # a timeout charged between snaps: the trailing team (late in a half) spends one
+        u = used & (mode > 0)
+        if u.any():
+            ui = idx[u]
+            dec_trails = diff[ui] < 0
+            to_dec[ui] = np.where(dec_trails, np.maximum(to_dec[ui] - 1.0, 0.0), to_dec[ui])
+            to_opp[ui] = np.where(dec_trails, to_opp[ui], np.maximum(to_opp[ui] - 1.0, 0.0))
         secs[idx] = np.maximum(secs[idx] - el, 0.0)
         new_yl = yl[idx] - yards
         off_td = (td & ~turnover) | (new_yl <= 0)
