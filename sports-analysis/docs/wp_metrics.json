@@ -1,0 +1,173 @@
+{
+  "splits": {
+    "train": [
+      2010,
+      2020
+    ],
+    "select": [
+      2021,
+      2021
+    ],
+    "calibrate": [
+      2022,
+      2022
+    ],
+    "test": [
+      2023,
+      2023
+    ]
+  },
+  "features": [
+    "score_diff",
+    "game_seconds_remaining",
+    "down",
+    "ydstogo",
+    "yardline_100",
+    "posteam_timeouts",
+    "defteam_timeouts",
+    "receives_2h_kickoff"
+  ],
+  "monotone": [
+    1,
+    0,
+    0,
+    0,
+    -1,
+    1,
+    -1,
+    0
+  ],
+  "n_rounds": 2488,
+  "calibration_choice": "none",
+  "calibration_cv_log_loss_select_vs_calibrate": {
+    "none": 0.5094902974541421,
+    "platt": 0.5189377188173945,
+    "isotonic": 0.5289959339531971
+  },
+  "n_rows": {
+    "train": 482099,
+    "select": 45737,
+    "calibrate": 45151,
+    "test": 45932
+  },
+  "test_uncalibrated": {
+    "n": 45932,
+    "brier": 0.1594561702099724,
+    "log_loss": 0.47547871094255684,
+    "cal_slope": 1.0763209534046163,
+    "cal_intercept": -0.006350014084378516
+  },
+  "test_calibrated": {
+    "n": 45932,
+    "brier": 0.1594561702099724,
+    "log_loss": 0.47547871094255684,
+    "cal_slope": 1.0763209534046163,
+    "cal_intercept": -0.006350014084378516
+  },
+  "test_calibrated_same_rows_as_benchmark": {
+    "n": 45932,
+    "brier": 0.1594561702099724,
+    "log_loss": 0.47547871094255684,
+    "cal_slope": 1.0763209534046163,
+    "cal_intercept": -0.006350014084378516
+  },
+  "test_nflfastR_wp_benchmark": {
+    "n": 45932,
+    "brier": 0.15834666138228956,
+    "log_loss": 0.4727809575716958,
+    "cal_slope": 1.084613490519061,
+    "cal_intercept": 0.0018858345834013536
+  },
+  "brier_diff_ours_minus_nflfastR_game_bootstrap": {
+    "n_games": 285,
+    "mean_diff": 0.0011095088276828302,
+    "ci95_lo": -0.0019229777952488333,
+    "ci95_hi": 0.004119665801479333,
+    "frac_boot_a_worse": 0.769
+  },
+  "brier_by_quarter_ours": {
+    "Q1": 0.2241866497080563,
+    "Q2": 0.1795157336086664,
+    "Q3": 0.14356466279682326,
+    "Q4": 0.0943204739091112
+  },
+  "brier_by_quarter_nflfastR": {
+    "Q1": 0.2203749337139466,
+    "Q2": 0.1792274173624829,
+    "Q3": 0.14293400257032232,
+    "Q4": 0.09431554139323618
+  },
+  "reliability_test_calibrated": [
+    {
+      "bin_lo": 0.0,
+      "bin_hi": 0.1,
+      "n": 5098,
+      "mean_pred": 0.030776178515404286,
+      "frac_won": 0.030404080031384857
+    },
+    {
+      "bin_lo": 0.1,
+      "bin_hi": 0.2,
+      "n": 3539,
+      "mean_pred": 0.15211194923606142,
+      "frac_won": 0.12489403786380333
+    },
+    {
+      "bin_lo": 0.2,
+      "bin_hi": 0.30000000000000004,
+      "n": 3937,
+      "mean_pred": 0.25010121817907693,
+      "frac_won": 0.2316484632969266
+    },
+    {
+      "bin_lo": 0.30000000000000004,
+      "bin_hi": 0.4,
+      "n": 4443,
+      "mean_pred": 0.3505018024363572,
+      "frac_won": 0.3373846500112537
+    },
+    {
+      "bin_lo": 0.4,
+      "bin_hi": 0.5,
+      "n": 5252,
+      "mean_pred": 0.45568500521464084,
+      "frac_won": 0.44021325209444023
+    },
+    {
+      "bin_lo": 0.5,
+      "bin_hi": 0.6000000000000001,
+      "n": 5854,
+      "mean_pred": 0.5505196060214315,
+      "frac_won": 0.5556884181756064
+    },
+    {
+      "bin_lo": 0.6000000000000001,
+      "bin_hi": 0.7000000000000001,
+      "n": 5129,
+      "mean_pred": 0.6492379172660736,
+      "frac_won": 0.6705010723337883
+    },
+    {
+      "bin_lo": 0.7000000000000001,
+      "bin_hi": 0.8,
+      "n": 3897,
+      "mean_pred": 0.7499430303129521,
+      "frac_won": 0.7608416730818578
+    },
+    {
+      "bin_lo": 0.8,
+      "bin_hi": 0.9,
+      "n": 3537,
+      "mean_pred": 0.8489493200592442,
+      "frac_won": 0.8747526152106305
+    },
+    {
+      "bin_lo": 0.9,
+      "bin_hi": 1.0,
+      "n": 5246,
+      "mean_pred": 0.968938068072233,
+      "frac_won": 0.9695005718642775
+    }
+  ],
+  "model_version": "wp-v2-882f0af1ef"
+}
