@@ -151,3 +151,49 @@ def test_parameter_draws_vary_and_widen_the_whatif_interval(sim) -> None:
     assert res.param_ci95[0] <= res.param_mean <= res.param_ci95[1]  # type: ignore[operator]
     plain = whatif(con, sim, gid, pi, "go", n=300, seed=1, n_boot=100)
     assert plain.param_ci95 is None and plain.param_draws == 0
+
+
+def test_modes_track_timeouts_and_the_two_minute_warning() -> None:
+    d = np.array([-3.0, 3.0, -3.0, 3.0, -3.0, 0.0])
+    secs = np.array([250.0, 250.0, 250.0, 250.0, 100.0, 100.0])
+    has = np.array([True, True, False, False, True, True])
+    assert list(mode_of(d, secs, has)) == [1, 2, 3, 4, 5, 0]  # last two minutes: +4; tied: normal
+
+
+def test_leading_team_kneels_and_wins_when_the_policy_says_so() -> None:
+    from autopsy.sim.kernel import N_KNEEL_LEAD, N_KNEEL_SECS
+
+    k = toy_kernel()
+    k.kneel_p = np.ones((3, N_KNEEL_SECS, N_KNEEL_LEAD))
+    k.kneel_el = {b: np.full(20, 40.0) for b in range(N_KNEEL_SECS)}
+    s = State(3, 100, 1, 10, 50)
+    kneeling = Simulator(k, toy_models()).run(s, n=500, seed=1)
+    assert kneeling.wp == 1.0 and (kneeling.points == 0).all()  # 3 kneels use 120 s: game over
+    assert Simulator(toy_kernel(), toy_models()).run(s, n=500, seed=1).wp < 1.0  # running can fail
+
+
+def test_fallback_pools_keep_the_clock_mode() -> None:
+    """A sparse late-game cell must borrow from other late-game plays, not from normal tempo
+    (earlier bug: the fallback ignored the mode, so hurry-up tempo mostly never applied)."""
+    from pathlib import Path
+
+    from autopsy.sim.kernel import Kernel
+
+    path = Path(__file__).parent.parent.parent / "data" / "models" / "kernel_v1.joblib"
+    if not path.exists():
+        pytest.skip("fitted kernel absent")
+    k = Kernel.load(path)
+    r = np.random.default_rng(0)
+
+    def mean_el(mode: int, down: float, ytg: float, yl: float) -> float:
+        n = 4000
+        return float(
+            k.sample(np.full(n, down), np.full(n, ytg), np.full(n, yl), np.full(n, mode), r)[
+                1
+            ].mean()
+        )
+
+    for down, ytg, yl in ((2.0, 7.0, 50.0), (1.0, 10.0, 25.0), (3.0, 12.0, 85.0)):
+        # behind with a timeout in the final two minutes (5) is faster than normal tempo (0)
+        assert mean_el(5, down, ytg, yl) < mean_el(0, down, ytg, yl) - 3
+        assert mean_el(0, down, ytg, yl) > mean_el(1, down, ytg, yl)  # late trailing is faster

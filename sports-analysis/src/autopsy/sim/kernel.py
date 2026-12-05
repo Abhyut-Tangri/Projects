@@ -30,12 +30,25 @@ import numpy as np
 from autopsy.analytics.rows import Rows
 from autopsy.decisions.outcomes import _per_game_links
 
-N_DOWN, N_YTG, N_ZONE, N_MODE = 4, 7, 6, 3
+N_DOWN, N_YTG, N_ZONE, N_MODE = 4, 7, 6, 9
 MIN_POOL = 100
 MIN_POLICY = 50
 YTG_EDGES = np.array([1, 2, 3, 6, 10, 15])  # buckets: 1, 2, 3, 4-6, 7-10, 11-15, 16+
 ZONE_EDGES = np.array([10, 20, 40, 60, 80])  # yardline_100: <=10, <=20, <=40, <=60, <=80, >80
 LATE_HALF_SECS = 300.0
+TWO_MINUTES = 120.0
+KNEEL_SECS_EDGES = np.array([60.0, 120.0, 180.0, 240.0, 300.0])  # secs left in the half
+KNEEL_LEAD_EDGES = np.array([8.0, 16.0])  # lead buckets: 1-8, 9-16, 17+
+N_KNEEL_SECS, N_KNEEL_LEAD = 5, 3
+MIN_KNEEL_CELL = 30
+
+
+def kneel_secs_bin(in_half_secs: np.ndarray) -> np.ndarray:
+    return np.searchsorted(KNEEL_SECS_EDGES, in_half_secs, side="left").clip(0, N_KNEEL_SECS - 1)
+
+
+def kneel_lead_bin(lead: np.ndarray) -> np.ndarray:
+    return np.searchsorted(KNEEL_LEAD_EDGES, lead, side="left").clip(0, N_KNEEL_LEAD - 1)
 
 
 def ytg_bin(ytg: np.ndarray) -> np.ndarray:
@@ -46,11 +59,25 @@ def zone_bin(yl: np.ndarray) -> np.ndarray:
     return np.searchsorted(ZONE_EDGES, yl, side="left").clip(0, N_ZONE - 1)
 
 
-def mode_of(diff: np.ndarray, secs: np.ndarray) -> np.ndarray:
-    """0 normal, 1 late in a half and behind, 2 late in a half and ahead (possession view)."""
+def trail_has_timeout(pdiff: np.ndarray, pto: np.ndarray, dto: np.ndarray) -> np.ndarray:
+    """Does the trailing team still have a timeout? (possession view; unknown counts = yes.)"""
+    pto, dto = np.nan_to_num(pto, nan=3.0), np.nan_to_num(dto, nan=3.0)
+    return np.where(pdiff < 0, pto > 0, np.where(pdiff > 0, dto > 0, True))
+
+
+def mode_of(
+    diff: np.ndarray, secs: np.ndarray, trail_has_to: np.ndarray | None = None
+) -> np.ndarray:
+    """Clock mode from the possession team's view. 0 normal; late in a half (last 5 minutes):
+    1 behind / 2 ahead while the trailing team has a timeout, 3 behind / 4 ahead without one;
+    +4 inside the final two minutes of the half (hurry-up tempo differs sharply there)."""
     in_half = np.where(secs > 1800.0, secs - 1800.0, secs)
     late = in_half <= LATE_HALF_SECS
-    return np.where(late & (diff < 0), 1, np.where(late & (diff > 0), 2, 0))
+    has = np.ones(len(diff), dtype=bool) if trail_has_to is None else trail_has_to
+    behind = np.where(has, 1, 3)
+    ahead = np.where(has, 2, 4)
+    base = np.where(late & (diff < 0), behind, np.where(late & (diff > 0), ahead, 0))
+    return np.where((base > 0) & (in_half <= TWO_MINUTES), base + 4, base)
 
 
 def fine_id(down: np.ndarray, ytg: np.ndarray, yl: np.ndarray, mode: np.ndarray) -> np.ndarray:
@@ -71,6 +98,28 @@ class Kernel:
     # 4th-down behavior: share [go, punt, field_goal] per (ytg bin, zone, mode)
     policy: np.ndarray
     meta: dict[str, Any] = field(default_factory=dict)
+    # QB kneels by the leading team late in a half: P(kneel | down 1-3, secs bucket, lead bucket)
+    # and the elapsed-time pool by secs bucket. None disables kneels (e.g. in toy kernels).
+    kneel_p: np.ndarray | None = None
+    kneel_el: dict[int, np.ndarray] | None = None
+    # per play: a timeout was charged between this snap and the next (None: not modeled)
+    to_used: np.ndarray | None = None
+
+    def kneel_prob(
+        self, down: np.ndarray, in_half_secs: np.ndarray, lead: np.ndarray
+    ) -> np.ndarray:
+        assert self.kneel_p is not None
+        d = np.clip(down.astype(int) - 1, 0, 2)
+        return self.kneel_p[d, kneel_secs_bin(in_half_secs), kneel_lead_bin(lead)]
+
+    def kneel_elapsed(self, in_half_secs: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+        assert self.kneel_el is not None
+        b = kneel_secs_bin(in_half_secs)
+        out = np.empty(len(b))
+        for k in np.unique(b):
+            sel = b == k
+            out[sel] = rng.choice(self.kneel_el[int(k)], size=int(sel.sum()))
+        return out
 
     def sample(
         self,
@@ -79,11 +128,12 @@ class Kernel:
         yl: np.ndarray,
         mode: np.ndarray,
         rng: np.random.Generator,
-    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         k = fine_id(down, ytg, yl, mode)
         j = self.start[k] + (rng.random(len(k)) * self.length[k]).astype(int)
         i = self.pool[j]
-        return self.yards[i], self.elapsed[i], self.turnover[i], self.td[i]
+        used = self.to_used[i] if self.to_used is not None else np.zeros(len(i), dtype=bool)
+        return self.yards[i], self.elapsed[i], self.turnover[i], self.td[i], used
 
     def fourth_choice(
         self, ytg: np.ndarray, yl: np.ndarray, mode: np.ndarray, rng: np.random.Generator
@@ -130,7 +180,11 @@ def fit_kernel(
     turnover = (r.is_int | r.is_fumble_lost)[idx]
     td = r.is_td[idx]
     yards = np.where(turnover, 0.0, r.yards_gained[idx])
-    mode = mode_of(X[idx, 0], X[idx, 1])
+    trail = trail_has_timeout(X[idx, 0], X[idx, 5], X[idx, 6])
+    mode = mode_of(X[idx, 0], X[idx, 1], trail)
+    # a timeout row between this snap and the next one (rows i+1 .. nxt-1)
+    tcum = np.cumsum(r.kind == "timeout")
+    to_used = np.where(nx[keep] >= 0, tcum[np.maximum(nx[keep] - 1, 0)] - tcum[idx] > 0, False)
     fid = fine_id(X[idx, 2], X[idx, 3], X[idx, 4], mode)
 
     # coarser fallbacks for sparse cells
@@ -148,9 +202,16 @@ def fit_kernel(
         if len(m) < MIN_POOL:
             dk, rest = divmod(k // N_MODE, N_YTG * N_ZONE)
             yk, zk = divmod(rest, N_ZONE)
-            m = np.flatnonzero(mid == (dk * N_YTG + yk) * N_ZONE + zk)
+            mk = k % N_MODE
+            # stay in the same clock mode while coarsening: late-game tempo matters more than
+            # exact field position, so drop zone, then yards-to-go, before dropping the mode
+            m = np.flatnonzero((d == dk) & (yb == yk) & (mode == mk))
             if len(m) < MIN_POOL:
-                m = np.flatnonzero(coarse == dk * N_YTG + yk)
+                m = np.flatnonzero((d == dk) & (mode == mk))
+            if len(m) < MIN_POOL:  # (almost) no plays in this mode at all: ignore the mode
+                m = np.flatnonzero(mid == (dk * N_YTG + yk) * N_ZONE + zk)
+                if len(m) < MIN_POOL:
+                    m = np.flatnonzero(coarse == dk * N_YTG + yk)
             if len(m) == 0:  # nothing at all (e.g. 4th & 16+): use the whole down
                 m = np.flatnonzero(d == dk)
         start[k], length[k] = pos, len(m)
@@ -167,7 +228,12 @@ def fit_kernel(
     choice = np.where(go[di], 0, np.where(punt[di], 1, 2))
     np.add.at(
         counts,
-        (ytg_bin(X[di, 3]), zone_bin(X[di, 4]), mode_of(X[di, 0], X[di, 1]), choice),
+        (
+            ytg_bin(X[di, 3]),
+            zone_bin(X[di, 4]),
+            mode_of(X[di, 0], X[di, 1], trail_has_timeout(X[di, 0], X[di, 5], X[di, 6])),
+            choice,
+        ),
         1,
     )
     coarse_c = counts.sum(axis=2)  # (ytg, zone, 3)
@@ -182,7 +248,11 @@ def fit_kernel(
                     src = np.array([0.0, 1.0, 0.0]) if z >= 3 else np.array([0.2, 0.0, 0.8])
                 policy[y, z, md] = src / src.sum()
 
+    kneel_p, kneel_el = _fit_kneels(r, X, base, nxt)
     return Kernel(
+        kneel_p=kneel_p,
+        kneel_el=kneel_el,
+        to_used=to_used,
         start=start,
         length=length,
         pool=pool,
@@ -193,3 +263,43 @@ def fit_kernel(
         policy=policy,
         meta={"max_season": max_season, "n_plays": len(idx), "n_decisions": len(di)},
     )
+
+
+def _fit_kneels(
+    r: Rows, X: np.ndarray, base: np.ndarray, nxt: np.ndarray
+) -> tuple[np.ndarray, dict[int, np.ndarray]]:
+    """Kneel frequency and clock use for the leading team late in a half (from history)."""
+    pdiff, secs = X[:, 0], X[:, 1]
+    in_half = np.where(secs > 1800.0, secs - 1800.0, secs)
+    late_ahead = (
+        base
+        & (r.kind == "scrimmage")
+        & np.isin(X[:, 2], (1.0, 2.0, 3.0))
+        & (pdiff > 0)
+        & (in_half <= LATE_HALF_SECS)
+        & (in_half > 0)
+    )
+    kneel = late_ahead & (r.play_type == "qb_kneel")
+    normal = late_ahead & np.isin(r.play_type, ("run", "pass", "qb_kneel"))
+    di = np.flatnonzero(normal)
+    d = X[di, 2].astype(int) - 1
+    sb, lb = kneel_secs_bin(in_half[di]), kneel_lead_bin(pdiff[di])
+    n = np.zeros((3, N_KNEEL_SECS, N_KNEEL_LEAD))
+    k = np.zeros_like(n)
+    np.add.at(n, (d, sb, lb), 1.0)
+    np.add.at(k, (d, sb, lb), kneel[di].astype(float))
+    # sparse cells fall back to the same (secs, lead) bucket pooled over downs
+    n2, k2 = n.sum(axis=0), k.sum(axis=0)
+    p = np.where(n >= MIN_KNEEL_CELL, k / np.maximum(n, 1), (k2 / np.maximum(n2, 1))[None])
+    # time used: to the next snap, or for the last play of a half, the clock left (lower bound)
+    ki = np.flatnonzero(kneel)
+    boundary = np.where(secs[ki] > 1800.0, 1800.0, 0.0)
+    el = secs[ki] - np.where(nxt[ki] >= 0, secs[np.maximum(nxt[ki], 0)], boundary)
+    ok = (el >= 0) & (el <= 300)
+    ki, el = ki[ok], el[ok]
+    kb = kneel_secs_bin(in_half[ki])
+    pools: dict[int, np.ndarray] = {}
+    for b in range(N_KNEEL_SECS):
+        v = el[kb == b]
+        pools[b] = v if len(v) >= 10 else el  # thin bucket: use all kneels
+    return p, pools
