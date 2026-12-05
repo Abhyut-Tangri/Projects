@@ -42,3 +42,26 @@ def toy_models() -> OutcomeModels:
             ("fg_miss",): 5.0,
         },
     )
+
+
+def toy_kernel():  # type: ignore[no-untyped-def]
+    """A tiny hand-made kernel: one pool of plays shared by every situation."""
+    from autopsy.sim.kernel import N_DOWN, N_MODE, N_YTG, N_ZONE, Kernel
+
+    rng = np.random.default_rng(1)
+    m = 600
+    yards = rng.choice([-4.0, 0.0, 2.0, 4.0, 6.0, 9.0, 15.0, 30.0], size=m)
+    n_fine = N_DOWN * N_YTG * N_ZONE * N_MODE
+    policy = np.zeros((N_YTG, N_ZONE, N_MODE, 3))
+    policy[:, :, :, 1] = 1.0  # punt
+    policy[:, :3, :, :] = [0.3, 0.0, 0.7]  # near the goal line: kick or go
+    return Kernel(
+        start=np.zeros(n_fine, dtype="int64"),
+        length=np.full(n_fine, m, dtype="int64"),
+        pool=np.arange(m),
+        yards=yards,
+        elapsed=rng.uniform(20, 40, m),
+        turnover=rng.random(m) < 0.03,
+        td=np.zeros(m, dtype=bool),
+        policy=policy,
+    )
