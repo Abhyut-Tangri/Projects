@@ -1,0 +1,269 @@
+"""T4.2: vectorized game simulator (regulation only).
+
+Plays N independent copies of the rest of a game from a given state. All trials advance together,
+one play per step, as NumPy arrays; scrimmage plays come from the resampling ``Kernel``, special
+teams from ``OutcomeModels``. Everything is from the DECIDER's view (the team that has the ball in
+the starting state): ``diff`` is decider minus opponent, ``pos`` is True when the decider has it.
+
+Same seed => same output. A game that reaches 0:00 is a win/loss/tie by score; ties count 0.5 (the
+win-probability model treats them the same way). The first play can be forced
+(``first="go" | "punt" | "field_goal"``, from a 4th-down state), which is how counterfactuals
+are run.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+from autopsy.decisions.framework import HALF_END, State
+from autopsy.decisions.outcomes import OutcomeModels, fg_features
+from autopsy.sim.kernel import Kernel, mode_of
+
+MAX_STEPS = 400
+FG_MAX_DIST = 66.0
+
+
+@dataclass
+class SimResult:
+    win: np.ndarray  # (n,) 1.0 win, 0.5 tie, 0.0 loss for the decider
+    final_diff: np.ndarray  # decider minus opponent at the end
+    plays: np.ndarray  # plays simulated per trial
+    points: np.ndarray  # total points scored by both teams after the starting state
+
+    @property
+    def wp(self) -> float:
+        return float(self.win.mean())
+
+
+class Simulator:
+    def __init__(self, kernel: Kernel, om: OutcomeModels) -> None:
+        self.k, self.om = kernel, om
+        # punt landing spots by punt yardline (1..99) and a per-situation elapsed-time table
+        self._punt = {y: om.punt_samples(float(y)) for y in range(1, 100)}
+        self._el = {
+            kind: np.array(
+                [
+                    [om.elapsed_secs(kind, d, 3000.0 if late == 0 else 300.0) for late in (0, 1)]
+                    for d in (-1.0, 0.0, 1.0)
+                ]
+            )
+            for kind in ("punt", "fg_made", "fg_miss", "go_td")
+        }
+
+    # ---------------- helpers on subsets ----------------
+    def _elapsed(self, kind: str, diff: np.ndarray, secs: np.ndarray) -> np.ndarray:
+        lead = np.sign(diff).astype(int) + 1
+        late = (secs <= 600).astype(int)
+        return self._el[kind][lead, late]
+
+    def _kickoff_yl(self, n: int, rng: np.random.Generator) -> np.ndarray:
+        ko = self.om.kick_opp_yl
+        return rng.choice(ko, size=n) if len(ko) else np.full(n, 75.0)
+
+    def run(
+        self,
+        s: State,
+        n: int = 2000,
+        seed: int = 0,
+        first: str | None = None,
+    ) -> SimResult:
+        rng = np.random.default_rng(seed)
+        diff = np.full(n, float(s.score_diff))
+        secs = np.full(n, float(s.secs))
+        pos = np.ones(n, dtype=bool)  # decider has the ball in the starting state
+        down = np.full(n, float(max(s.down, 1)))
+        ytg = np.full(n, float(s.ytg))
+        yl = np.full(n, float(s.yl))
+        first_half = np.full(n, s.secs > HALF_END)
+        dec_gets_2h = np.full(n, bool(s.rec2h))  # decider receives the 2nd-half kickoff
+        plays = np.zeros(n, dtype=int)
+        tot = np.zeros(n)
+        forced = np.full(n, first is not None)
+
+        for _ in range(MAX_STEPS):
+            act = secs > 0
+            if not act.any():
+                break
+            # ---- halftime: first-half clock ran out => kickoff to the 2nd-half receiver
+            ht = act & first_half & (secs <= HALF_END)
+            if ht.any():
+                secs[ht] = HALF_END
+                first_half[ht] = False
+                pos[ht] = dec_gets_2h[ht]
+                down[ht], yl[ht] = 1.0, self._kickoff_yl(int(ht.sum()), rng)
+                ytg[ht] = np.minimum(10.0, yl[ht])
+                continue_mask = ~ht
+            else:
+                continue_mask = np.ones(n, dtype=bool)
+            live = act & continue_mask
+            if not live.any():
+                continue
+            plays[live] += 1
+            pdiff = np.where(pos, diff, -diff)  # possession team's margin
+
+            # ---- classify the action for each live trial
+            four = live & (down == 4)
+            action = np.zeros(n, dtype=int)  # 0 scrimmage/go, 1 punt, 2 field goal
+            if four.any():
+                m4 = mode_of(pdiff[four], secs[four])
+                ch = self.k.fourth_choice(ytg[four], yl[four], m4, rng)
+                f = forced[four]
+                if first is not None and f.any():
+                    ch[f] = {"go": 0, "punt": 1, "field_goal": 2}.get(first, 0)
+                dist = yl[four] + 17.0
+                ch = np.where((ch == 2) & (dist > FG_MAX_DIST), 0, ch)
+                ch = np.where(
+                    (ch == 1) & (yl[four] < 30) & ~f, np.where(dist <= FG_MAX_DIST, 2, 0), ch
+                )
+                action[four] = ch
+            forced[live] = False
+
+            # ---- scrimmage plays (including go-for-it on 4th down)
+            sc = live & (action == 0)
+            if sc.any():
+                self._scrimmage(sc, diff, secs, pos, down, ytg, yl, pdiff, rng, tot)
+            # ---- punts
+            pu = live & (action == 1)
+            if pu.any():
+                self._punt_play(pu, diff, secs, pos, down, ytg, yl, rng)
+            # ---- field goals
+            fg = live & (action == 2)
+            if fg.any():
+                self._field_goal(fg, diff, secs, pos, down, ytg, yl, rng, tot)
+
+        win = np.where(diff > 0, 1.0, np.where(diff < 0, 0.0, 0.5))
+        return SimResult(win=win, final_diff=diff, plays=plays, points=tot)
+
+    # ---------------- play types ----------------
+    def _scrimmage(
+        self,
+        m: np.ndarray,
+        diff: np.ndarray,
+        secs: np.ndarray,
+        pos: np.ndarray,
+        down: np.ndarray,
+        ytg: np.ndarray,
+        yl: np.ndarray,
+        pdiff: np.ndarray,
+        rng: np.random.Generator,
+        tot: np.ndarray,
+    ) -> None:
+        om = self.om
+        idx = np.flatnonzero(m)
+        mode = mode_of(pdiff[idx], secs[idx])
+        yards, el, turnover, td = self.k.sample(down[idx], ytg[idx], yl[idx], mode, rng)
+        secs[idx] = np.maximum(secs[idx] - el, 0.0)
+        new_yl = yl[idx] - yards
+        off_td = (td & ~turnover) | (new_yl <= 0)
+        def_td = td & turnover
+        safety = (~off_td) & (~turnover) & (new_yl >= 100)
+        conv = (yards >= ytg[idx]) & ~turnover
+        # touchdowns: 6 + extra point (empirical rate), then kickoff to the other team
+        xp = rng.random(len(idx)) < om.p_xp
+        pts = 6.0 + xp
+        # offense scored
+        sgn = np.where(pos[idx], 1.0, -1.0)
+        diff[idx] += np.where(off_td, sgn * pts, 0.0)
+        diff[idx] += np.where(def_td, -sgn * pts, 0.0)
+        diff[idx] += np.where(safety, -sgn * 2.0, 0.0)
+        tot[idx] += np.where(off_td | def_td, pts, 0.0) + np.where(safety, 2.0, 0.0)
+        # kickoff after an offensive TD or a safety: the scoring side receives (opponent / the
+        # defense); after a defensive TD the defense kicks, so the original offense receives
+        recv_dec = np.where(def_td, pos[idx], ~pos[idx])
+        kick = off_td | def_td | safety
+        k_idx = idx[kick]
+        if len(k_idx):
+            pos[k_idx] = recv_dec[kick]
+            down[k_idx] = 1.0
+            yl[k_idx] = self._kickoff_yl(len(k_idx), rng)
+            ytg[k_idx] = np.minimum(10.0, yl[k_idx])
+        # turnovers (not TD): opponent takes over at the spot
+        t = turnover & ~def_td
+        t_idx = idx[t]
+        if len(t_idx):
+            spot = np.clip(100.0 - yl[t_idx], 1.0, 99.0)
+            pos[t_idx] = ~pos[t_idx]
+            down[t_idx] = 1.0
+            yl[t_idx] = spot
+            ytg[t_idx] = np.minimum(10.0, spot)
+        # ordinary plays
+        rest = ~(kick | t)
+        r_idx = idx[rest]
+        if len(r_idx):
+            nyl = np.clip(new_yl[rest], 1.0, 99.0)
+            c = conv[rest]
+            nd = np.where(c, 1.0, down[r_idx] + 1.0)
+            ny = np.where(c, np.minimum(10.0, nyl), ytg[r_idx] - yards[rest])
+            tod = nd > 4  # turnover on downs
+            flip = r_idx[tod]
+            pos[flip] = ~pos[flip]
+            spot = np.clip(100.0 - nyl[tod], 1.0, 99.0)
+            yl[r_idx] = nyl
+            down[r_idx] = nd
+            ytg[r_idx] = ny
+            down[flip] = 1.0
+            yl[flip] = spot
+            ytg[flip] = np.minimum(10.0, spot)
+
+    def _punt_play(
+        self,
+        m: np.ndarray,
+        diff: np.ndarray,
+        secs: np.ndarray,
+        pos: np.ndarray,
+        down: np.ndarray,
+        ytg: np.ndarray,
+        yl: np.ndarray,
+        rng: np.random.Generator,
+    ) -> None:
+        idx = np.flatnonzero(m)
+        el = self._elapsed("punt", np.where(pos[idx], diff[idx], -diff[idx]), secs[idx])
+        secs[idx] = np.maximum(secs[idx] - el, 0.0)
+        opp = np.empty(len(idx))
+        keys = np.clip(np.rint(yl[idx]).astype(int), 1, 99)
+        for y in np.unique(keys):
+            sel = keys == y
+            opp[sel] = rng.choice(self._punt[int(y)], size=int(sel.sum()))
+        pos[idx] = ~pos[idx]
+        down[idx] = 1.0
+        yl[idx] = opp
+        ytg[idx] = np.minimum(10.0, opp)
+
+    def _field_goal(
+        self,
+        m: np.ndarray,
+        diff: np.ndarray,
+        secs: np.ndarray,
+        pos: np.ndarray,
+        down: np.ndarray,
+        ytg: np.ndarray,
+        yl: np.ndarray,
+        rng: np.random.Generator,
+        tot: np.ndarray,
+    ) -> None:
+        om = self.om
+        idx = np.flatnonzero(m)
+        dist = yl[idx] + 17.0
+        p = om.fg.p(fg_features(dist))
+        made = rng.random(len(idx)) < p
+        pdiff = np.where(pos[idx], diff[idx], -diff[idx])
+        el = np.where(
+            made,
+            self._elapsed("fg_made", pdiff, secs[idx]),
+            self._elapsed("fg_miss", pdiff, secs[idx]),
+        )
+        secs[idx] = np.maximum(secs[idx] - el, 0.0)
+        sgn = np.where(pos[idx], 1.0, -1.0)
+        diff[idx] += np.where(made, sgn * 3.0, 0.0)
+        tot[idx] += np.where(made, 3.0, 0.0)
+        # made: kickoff to the opponent; missed: opponent takes over at the kick spot
+        new_pos = ~pos[idx]
+        spot = np.minimum(80.0, 93.0 - yl[idx])
+        ko = self._kickoff_yl(len(idx), rng)
+        new_yl = np.where(made, ko, np.clip(spot, 1.0, 99.0))
+        pos[idx] = new_pos
+        down[idx] = 1.0
+        yl[idx] = new_yl
+        ytg[idx] = np.minimum(10.0, new_yl)

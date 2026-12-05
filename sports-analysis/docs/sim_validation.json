@@ -1,0 +1,91 @@
+{
+  "season": 2023,
+  "real": {
+    "plays_per_game_run_pass_punt_fg": 122.06666666666666,
+    "n_games": 285,
+    "points_per_team": 21.9,
+    "total_points_mean": 43.8,
+    "total_points_sd": 13.680002051913256,
+    "margin_sd": 14.378871165022018
+  },
+  "sim_games": {
+    "points_per_team": 22.3251,
+    "total_points_mean": 44.6502,
+    "total_points_sd": 12.59245170568464,
+    "margin_sd": 13.935546592796424,
+    "margin_mean": -0.1454,
+    "plays_per_game": 138.3795,
+    "opening_possession_wp": 0.491475
+  },
+  "states": {
+    "n": 800,
+    "trials_per_state": 1000,
+    "corr_sim_vs_wp": 0.9929719335068055,
+    "mean_bias_sim_minus_wp": -0.005927767657734395,
+    "rmse_sim_vs_wp": 0.03723215176955647,
+    "brier_sim": 0.157657034375,
+    "brier_wp_model": 0.15585818755299646,
+    "brier_constant_half": 0.25,
+    "brier_sim_minus_wp_model": 0.001798846822003537,
+    "brier_diff_se": 0.0011618785358959998,
+    "by_phase": {
+      "first_half": {
+        "n": 421,
+        "bias_sim_minus_wp": -0.0060066405953410175,
+        "rmse_sim_vs_wp": 0.03128925560649329
+      },
+      "third_quarter": {
+        "n": 180,
+        "bias_sim_minus_wp": -0.002159575889199045,
+        "rmse_sim_vs_wp": 0.02670758458541999
+      },
+      "fourth_q_to_last_5min": {
+        "n": 124,
+        "bias_sim_minus_wp": -0.00810284688497118,
+        "rmse_sim_vs_wp": 0.0401282861693444
+      },
+      "last_5_min": {
+        "n": 75,
+        "bias_sim_minus_wp": -0.010932556823422562,
+        "rmse_sim_vs_wp": 0.0701191721766239
+      }
+    },
+    "reliability": [
+      {
+        "lo": 0.0,
+        "hi": 0.2,
+        "n": 166,
+        "mean_sim": 0.06530421686746989,
+        "frac_won": 0.04819277108433735
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 130,
+        "mean_sim": 0.30723846153846157,
+        "frac_won": 0.36923076923076925
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6000000000000001,
+        "n": 207,
+        "mean_sim": 0.5104492753623189,
+        "frac_won": 0.5314009661835749
+      },
+      {
+        "lo": 0.6000000000000001,
+        "hi": 0.8,
+        "n": 139,
+        "mean_sim": 0.6900251798561151,
+        "frac_won": 0.7266187050359713
+      },
+      {
+        "lo": 0.8,
+        "hi": 1.0,
+        "n": 158,
+        "mean_sim": 0.9328987341772154,
+        "frac_won": 0.930379746835443
+      }
+    ]
+  }
+}

@@ -360,3 +360,92 @@ def shortcomings(
             f" model: {r['best']:<11} cost {r['cost'] * 100:4.1f}pt "
             f"[{r['cost_lo'] * 100:.1f}, {r['cost_hi'] * 100:.1f}]"
         )
+
+
+@app.command("fit-kernel")
+def fit_kernel_cmd(
+    db: DbOpt = Path("data/autopsy.duckdb"),
+    out: Annotated[Path, typer.Option()] = Path("data/models/kernel_v1.joblib"),
+    max_season: Annotated[int, typer.Option(help="last season used for fitting")] = 2022,
+) -> None:
+    """Fit the simulator's play-outcome kernel (resampling pools and 4th-down policy)."""
+    from autopsy.analytics.rows import load_rows
+    from autopsy.sim.kernel import fit_kernel
+
+    k = fit_kernel(load_rows(connect(db), 2010, 2023), max_season)
+    k.save(out)
+    typer.echo(f"saved {out}: {k.meta}")
+
+
+def _load_sim(models_dir: Path):  # type: ignore[no-untyped-def]
+    from autopsy.decisions.outcomes import OutcomeModels
+    from autopsy.sim.game import Simulator
+    from autopsy.sim.kernel import Kernel
+
+    return Simulator(
+        Kernel.load(models_dir / "kernel_v1.joblib"),
+        OutcomeModels.load(models_dir / "outcomes_v2.joblib"),
+    )
+
+
+@app.command("validate-sim")
+def validate_sim_cmd(
+    season: Annotated[int, typer.Option()] = 2023,
+    states: Annotated[int, typer.Option(help="real game states to simulate from")] = 800,
+    trials: Annotated[int, typer.Option(help="simulated games per state")] = 1000,
+    out: Annotated[Path, typer.Option()] = Path("docs/sim_validation.json"),
+    db: DbOpt = Path("data/autopsy.duckdb"),
+    models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
+) -> None:
+    """Check the simulator against real games and the win-probability model (T4.3)."""
+    import json
+
+    from autopsy.analytics.wp_model import WPModel
+    from autopsy.sim.validate import validate
+
+    res = validate(
+        connect(db),
+        _load_sim(models_dir),
+        WPModel.load(models_dir / "wp_v2.joblib"),
+        season,
+        states,
+        trials,
+    )
+    out.write_text(json.dumps(res, indent=2))
+    typer.echo(f"wrote {out}")
+
+
+@app.command()
+def whatif(
+    game_id: Annotated[str, typer.Argument(help="e.g. 2023_01_DET_KC")],
+    play: Annotated[int, typer.Option(help="play_index of the 4th-down decision")],
+    decision: Annotated[str, typer.Option(help="go | punt | field_goal")],
+    n: Annotated[int, typer.Option(help="simulated games per option")] = 5000,
+    seed: Annotated[int, typer.Option()] = 0,
+    db: DbOpt = Path("data/autopsy.duckdb"),
+    models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
+) -> None:
+    """Re-simulate the rest of a game if a 4th-down decision had gone differently."""
+    from autopsy.sim.whatif import whatif as run_whatif
+
+    r = run_whatif(connect(db), _load_sim(models_dir), game_id, play, decision, n, seed)
+    s = r.state
+    typer.echo(
+        f"{r.team}: 4th & {s.ytg:.0f} at yardline {s.yl:.0f}, margin {s.score_diff:+.0f}, "
+        f"{int(s.secs // 60)}:{int(s.secs % 60):02d} left. They chose: {r.actual}."
+    )
+    typer.echo(f"Simulated {r.n:,} games per option (seed {r.seed}); model-based estimate.")
+    typer.echo(
+        f"  win prob if {r.alternative:<10} {r.wp_alt * 100:5.1f}%  "
+        f"95% interval [{r.wp_alt_ci95[0] * 100:.1f}, {r.wp_alt_ci95[1] * 100:.1f}]"
+    )
+    typer.echo(f"  win prob if {r.actual:<10} {r.wp_actual * 100:5.1f}%  (what they did)")
+    typer.echo(
+        f"  difference        {r.delta * 100:+5.1f} pts  80% [{r.delta_ci80[0] * 100:+.1f}, "
+        f"{r.delta_ci80[1] * 100:+.1f}]  95% [{r.delta_ci95[0] * 100:+.1f}, "
+        f"{r.delta_ci95[1] * 100:+.1f}]  P(alternative better) {r.p_alt_better * 100:.0f}%"
+    )
+    typer.echo("Interval is Monte Carlo noise only; see docs/simulator.md for what it excludes.")
+    typer.echo(
+        f"What really happened: {'won' if r.real_outcome == 1 else 'lost' if r.real_outcome == 0 else 'tied'}."
+    )
