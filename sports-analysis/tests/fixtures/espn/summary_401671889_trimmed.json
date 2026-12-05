@@ -1,0 +1,3881 @@
+{
+ "header": {
+  "id": "401671889",
+  "season": {
+   "year": 2024,
+   "current": false,
+   "type": 3
+  },
+  "week": 5,
+  "competitions": [
+   {
+    "id": "401671889",
+    "date": "2025-02-09T23:30Z",
+    "status": {
+     "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     },
+     "isTBDFlex": false
+    },
+    "competitors": [
+     {
+      "id": "21",
+      "homeAway": "home",
+      "order": 0,
+      "score": "40",
+      "team": {
+       "id": "21",
+       "abbreviation": "PHI",
+       "displayName": "Philadelphia Eagles"
+      }
+     },
+     {
+      "id": "12",
+      "homeAway": "away",
+      "order": 1,
+      "score": "22",
+      "team": {
+       "id": "12",
+       "abbreviation": "KC",
+       "displayName": "Kansas City Chiefs"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "gp_topic": "gp-football-nfl-401671889",
+  "gameSwitcherEnabled": true,
+  "picker_topic": "picker-football-nfl",
+  "lastUpdatedAt": "2025-02-10T03:16:48Z",
+  "firstPlayWallClock": "2025-02-09T23:41:24Z",
+  "lastPlayWallClock": "2025-02-10T03:16:48Z",
+  "gameState": "post",
+  "syncUrl": "https://client.espncdn.com/fauxcast/stats/28/401671889/en/us/"
+ },
+ "drives": {
+  "previous": [
+   {
+    "id": "4016718891",
+    "description": "5 plays, 10 yards, 3:39",
+    "team": {
+     "id": "21",
+     "name": "Eagles",
+     "abbreviation": "PHI",
+     "displayName": "Philadelphia Eagles",
+     "shortDisplayName": "Eagles"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "15:00"
+     },
+     "yardLine": 30,
+     "text": "PHI 30"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "11:21"
+     },
+     "yardLine": 40,
+     "text": "PHI 40"
+    },
+    "timeElapsed": {
+     "displayValue": "3:39"
+    },
+    "yards": 10,
+    "isScore": false,
+    "offensivePlays": 5,
+    "result": "PUNT",
+    "shortDisplayResult": "PUNT",
+    "displayResult": "Punt",
+    "plays": [
+     {
+      "id": "40167188940",
+      "sequenceNumber": "4000",
+      "type": {
+       "id": "53",
+       "text": "Kickoff",
+       "abbreviation": "K"
+      },
+      "text": "H.Butker kicks 65 yards from KC 35 to end zone, Touchback to the PHI 30.",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "15:00"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:41:24Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 0,
+       "distance": 0,
+       "yardLine": 65,
+       "yardsToEndzone": 65,
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 30,
+       "yardsToEndzone": 70,
+       "downDistanceText": "1st & 10 at PHI 30",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 30",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "40167188960",
+      "sequenceNumber": "6000",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(Shotgun) S.Barkley left tackle to PHI 34 for 4 yards (B.Cook).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "15:00"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:42:12Z",
+      "isPenalty": false,
+      "statYardage": 4,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 30,
+       "yardsToEndzone": 70,
+       "downDistanceText": "1st & 10 at PHI 30",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 30",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 6,
+       "yardLine": 34,
+       "yardsToEndzone": 66,
+       "downDistanceText": "2nd & 6 at PHI 34",
+       "shortDownDistanceText": "2nd & 6",
+       "possessionText": "PHI 34",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "40167188982",
+      "sequenceNumber": "8200",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) J.Hurts pass short right to D.Smith pushed ob at PHI 42 for 8 yards (J.Reid).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "14:19"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:42:54Z",
+      "isPenalty": false,
+      "statYardage": 8,
+      "start": {
+       "down": 2,
+       "distance": 6,
+       "yardLine": 34,
+       "yardsToEndzone": 66,
+       "downDistanceText": "2nd & 6 at PHI 34",
+       "shortDownDistanceText": "2nd & 6",
+       "possessionText": "PHI 34",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 42,
+       "yardsToEndzone": 58,
+       "downDistanceText": "1st & 10 at PHI 42",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 42",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889107",
+      "sequenceNumber": "10700",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(Shotgun) S.Barkley right end to PHI 45 for 3 yards (J.Reid; N.Bolton).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "13:38"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:43:36Z",
+      "isPenalty": false,
+      "statYardage": 3,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 42,
+       "yardsToEndzone": 58,
+       "downDistanceText": "1st & 10 at PHI 42",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 42",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 7,
+       "yardLine": 45,
+       "yardsToEndzone": 55,
+       "downDistanceText": "2nd & 7 at PHI 45",
+       "shortDownDistanceText": "2nd & 7",
+       "possessionText": "PHI 45",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889129",
+      "sequenceNumber": "12900",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) J.Hurts pass short left to S.Barkley to PHI 41 for -4 yards (N.Bolton).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "12:57"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:44:17Z",
+      "isPenalty": false,
+      "statYardage": -4,
+      "start": {
+       "down": 2,
+       "distance": 7,
+       "yardLine": 45,
+       "yardsToEndzone": 55,
+       "downDistanceText": "2nd & 7 at PHI 45",
+       "shortDownDistanceText": "2nd & 7",
+       "possessionText": "PHI 45",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 11,
+       "yardLine": 41,
+       "yardsToEndzone": 59,
+       "downDistanceText": "3rd & 11 at PHI 41",
+       "shortDownDistanceText": "3rd & 11",
+       "possessionText": "PHI 41",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889154",
+      "sequenceNumber": "15400",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(No Huddle, Shotgun) J.Hurts scrambles right guard pushed ob at 50 for 9 yards (B.Cook).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "12:26"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:44:48Z",
+      "isPenalty": false,
+      "statYardage": 9,
+      "start": {
+       "down": 3,
+       "distance": 11,
+       "yardLine": 41,
+       "yardsToEndzone": 59,
+       "downDistanceText": "3rd & 11 at PHI 41",
+       "shortDownDistanceText": "3rd & 11",
+       "possessionText": "PHI 41",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 4,
+       "distance": 2,
+       "yardLine": 50,
+       "yardsToEndzone": 50,
+       "downDistanceText": "4th & 2 at 50",
+       "shortDownDistanceText": "4th & 2",
+       "possessionText": "50",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889176",
+      "sequenceNumber": "17600",
+      "type": {
+       "id": "8",
+       "text": "Penalty",
+       "abbreviation": "PEN"
+      },
+      "text": "(Shotgun) J.Hurts pass deep right to A.Brown ran ob at KC 18 for 32 yards.PENALTY on PHI-A.Brown, Offensive Pass Interference, 10 yards, enforced at 50 - No Play.",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "11:41"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:45:36Z",
+      "isPenalty": true,
+      "statYardage": -10,
+      "start": {
+       "down": 4,
+       "distance": 2,
+       "yardLine": 50,
+       "yardsToEndzone": 50,
+       "downDistanceText": "4th & 2 at 50",
+       "shortDownDistanceText": "4th & 2",
+       "possessionText": "50",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 4,
+       "distance": 12,
+       "yardLine": 40,
+       "yardsToEndzone": 60,
+       "downDistanceText": "4th & 12 at PHI 40",
+       "shortDownDistanceText": "4th & 12",
+       "possessionText": "PHI 40",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889217",
+      "sequenceNumber": "21700",
+      "type": {
+       "id": "52",
+       "text": "Punt",
+       "abbreviation": "PUNT"
+      },
+      "text": "B.Mann punts 53 yards to KC 7, Center-R.Lovato. N.Remigio to KC 12 for 5 yards (W.Shipley; R.Lovato).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "11:35"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:46:42Z",
+      "isPenalty": false,
+      "statYardage": 5,
+      "start": {
+       "down": 4,
+       "distance": 12,
+       "yardLine": 40,
+       "yardsToEndzone": 40,
+       "downDistanceText": "4th & 12 at PHI 40",
+       "shortDownDistanceText": "4th & 12",
+       "possessionText": "PHI 40",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 88,
+       "yardsToEndzone": 88,
+       "downDistanceText": "1st & 10 at KC 12",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 12",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889233",
+      "sequenceNumber": "23300",
+      "type": {
+       "id": "74",
+       "text": "Official Timeout",
+       "abbreviation": "Off TO"
+      },
+      "text": "Official Timeout at 11:21.",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "11:21"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:47:25Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 88,
+       "yardsToEndzone": 0,
+       "downDistanceText": "1st & 10 at KC 12",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 12",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 88,
+       "yardsToEndzone": 88,
+       "downDistanceText": "1st & 10 at KC 12",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 12",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     }
+    ]
+   },
+   {
+    "id": "4016718892",
+    "description": "4 plays, 12 yards, 1:41",
+    "team": {
+     "id": "12",
+     "name": "Chiefs",
+     "abbreviation": "KC",
+     "displayName": "Kansas City Chiefs",
+     "shortDisplayName": "Chiefs"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "11:21"
+     },
+     "yardLine": 88,
+     "text": "KC 12"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "9:40"
+     },
+     "yardLine": 76,
+     "text": "KC 24"
+    },
+    "timeElapsed": {
+     "displayValue": "1:41"
+    },
+    "yards": 12,
+    "isScore": false,
+    "offensivePlays": 4,
+    "result": "PUNT",
+    "shortDisplayResult": "PUNT",
+    "displayResult": "Punt",
+    "plays": [
+     {
+      "id": "401671889248",
+      "sequenceNumber": "24800",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) P.Mahomes pass short right to J.Smith-Schuster to KC 23 for 11 yards (C.Gardner-Johnson; R.Blankenship).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "11:21"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:50:14Z",
+      "isPenalty": false,
+      "statYardage": 11,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 88,
+       "yardsToEndzone": 88,
+       "downDistanceText": "1st & 10 at KC 12",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 12",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 77,
+       "yardsToEndzone": 77,
+       "downDistanceText": "1st & 10 at KC 23",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 23",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889280",
+      "sequenceNumber": "28000",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) P.Mahomes pass short left to X.Worthy to KC 24 for 1 yard (C.DeJean).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "10:41"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:50:54Z",
+      "isPenalty": false,
+      "statYardage": 1,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 77,
+       "yardsToEndzone": 77,
+       "downDistanceText": "1st & 10 at KC 23",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 23",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 9,
+       "yardLine": 76,
+       "yardsToEndzone": 76,
+       "downDistanceText": "2nd & 9 at KC 24",
+       "shortDownDistanceText": "2nd & 9",
+       "possessionText": "KC 24",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889305",
+      "sequenceNumber": "30500",
+      "type": {
+       "id": "3",
+       "text": "Pass Incompletion"
+      },
+      "text": "(Shotgun) P.Mahomes pass incomplete short middle to T.Kelce.",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "10:07"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:51:28Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 2,
+       "distance": 9,
+       "yardLine": 76,
+       "yardsToEndzone": 76,
+       "downDistanceText": "2nd & 9 at KC 24",
+       "shortDownDistanceText": "2nd & 9",
+       "possessionText": "KC 24",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 9,
+       "yardLine": 76,
+       "yardsToEndzone": 76,
+       "downDistanceText": "3rd & 9 at KC 24",
+       "shortDownDistanceText": "3rd & 9",
+       "possessionText": "KC 24",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889328",
+      "sequenceNumber": "32800",
+      "type": {
+       "id": "3",
+       "text": "Pass Incompletion"
+      },
+      "text": "(Shotgun) P.Mahomes pass incomplete short right to M.Brown (I.Rodgers) [J.Carter].",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "10:03"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:52:12Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 3,
+       "distance": 9,
+       "yardLine": 76,
+       "yardsToEndzone": 76,
+       "downDistanceText": "3rd & 9 at KC 24",
+       "shortDownDistanceText": "3rd & 9",
+       "possessionText": "KC 24",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 4,
+       "distance": 9,
+       "yardLine": 76,
+       "yardsToEndzone": 76,
+       "downDistanceText": "4th & 9 at KC 24",
+       "shortDownDistanceText": "4th & 9",
+       "possessionText": "KC 24",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889351",
+      "sequenceNumber": "35100",
+      "type": {
+       "id": "52",
+       "text": "Punt",
+       "abbreviation": "PUNT"
+      },
+      "text": "M.Araiza punts 58 yards to PHI 18, Center-J.Winchester. C.DeJean pushed ob at PHI 31 for 13 yards (J.Hicks).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "9:52"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:53:02Z",
+      "isPenalty": false,
+      "statYardage": 13,
+      "start": {
+       "down": 4,
+       "distance": 9,
+       "yardLine": 76,
+       "yardsToEndzone": 76,
+       "downDistanceText": "4th & 9 at KC 24",
+       "shortDownDistanceText": "4th & 9",
+       "possessionText": "KC 24",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 31,
+       "yardsToEndzone": 31,
+       "downDistanceText": "1st & 10 at PHI 31",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 31",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889367",
+      "sequenceNumber": "36700",
+      "type": {
+       "id": "74",
+       "text": "Official Timeout",
+       "abbreviation": "Off TO"
+      },
+      "text": "Official Timeout at 09:40.",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "9:40"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:53:37Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 31,
+       "yardsToEndzone": 0,
+       "downDistanceText": "1st & 10 at PHI 31",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 31",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 31,
+       "yardsToEndzone": 69,
+       "downDistanceText": "1st & 10 at PHI 31",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 31",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     }
+    ]
+   },
+   {
+    "id": "4016718893",
+    "description": "7 plays, 69 yards, 3:25",
+    "team": {
+     "id": "21",
+     "name": "Eagles",
+     "abbreviation": "PHI",
+     "displayName": "Philadelphia Eagles",
+     "shortDisplayName": "Eagles"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "9:40"
+     },
+     "yardLine": 31,
+     "text": "PHI 31"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "6:15"
+     },
+     "yardLine": 100,
+     "text": "KC 0"
+    },
+    "timeElapsed": {
+     "displayValue": "3:25"
+    },
+    "yards": 69,
+    "isScore": true,
+    "offensivePlays": 7,
+    "result": "TD",
+    "shortDisplayResult": "TD",
+    "displayResult": "Touchdown",
+    "plays": [
+     {
+      "id": "401671889382",
+      "sequenceNumber": "38200",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "S.Barkley left guard to PHI 33 for 2 yards (L.Chenal; D.Nnadi).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "9:40"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:56:45Z",
+      "isPenalty": false,
+      "statYardage": 2,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 31,
+       "yardsToEndzone": 69,
+       "downDistanceText": "1st & 10 at PHI 31",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 31",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 8,
+       "yardLine": 33,
+       "yardsToEndzone": 67,
+       "downDistanceText": "2nd & 8 at PHI 33",
+       "shortDownDistanceText": "2nd & 8",
+       "possessionText": "PHI 33",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889411",
+      "sequenceNumber": "41100",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) J.Hurts pass short left to D.Goedert to KC 47 for 20 yards (J.Hicks).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "9:04"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:57:21Z",
+      "isPenalty": false,
+      "statYardage": 20,
+      "start": {
+       "down": 2,
+       "distance": 8,
+       "yardLine": 33,
+       "yardsToEndzone": 67,
+       "downDistanceText": "2nd & 8 at PHI 33",
+       "shortDownDistanceText": "2nd & 8",
+       "possessionText": "PHI 33",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 53,
+       "yardsToEndzone": 47,
+       "downDistanceText": "1st & 10 at KC 47",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 47",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889436",
+      "sequenceNumber": "43600",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(No Huddle, Shotgun) S.Barkley right end to KC 44 for 3 yards (M.Danna; C.Conner).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "8:30"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:57:55Z",
+      "isPenalty": false,
+      "statYardage": 3,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 53,
+       "yardsToEndzone": 47,
+       "downDistanceText": "1st & 10 at KC 47",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 47",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 7,
+       "yardLine": 56,
+       "yardsToEndzone": 44,
+       "downDistanceText": "2nd & 7 at KC 44",
+       "shortDownDistanceText": "2nd & 7",
+       "possessionText": "KC 44",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889458",
+      "sequenceNumber": "45800",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(No Huddle, Shotgun) S.Barkley up the middle to KC 42 for 2 yards (T.Wharton).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "7:55"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:58:30Z",
+      "isPenalty": false,
+      "statYardage": 2,
+      "start": {
+       "down": 2,
+       "distance": 7,
+       "yardLine": 56,
+       "yardsToEndzone": 44,
+       "downDistanceText": "2nd & 7 at KC 44",
+       "shortDownDistanceText": "2nd & 7",
+       "possessionText": "KC 44",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 5,
+       "yardLine": 58,
+       "yardsToEndzone": 42,
+       "downDistanceText": "3rd & 5 at KC 42",
+       "shortDownDistanceText": "3rd & 5",
+       "possessionText": "KC 42",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889480",
+      "sequenceNumber": "48000",
+      "type": {
+       "id": "8",
+       "text": "Penalty",
+       "abbreviation": "PEN"
+      },
+      "text": "(No Huddle, Shotgun) J.Hurts pass incomplete short right to D.Goedert.PENALTY on KC-T.McDuffie, Unnecessary Roughness, 15 yards, enforced at KC 42 - No Play.",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "7:24"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:59:01Z",
+      "isPenalty": true,
+      "statYardage": 15,
+      "start": {
+       "down": 3,
+       "distance": 5,
+       "yardLine": 58,
+       "yardsToEndzone": 42,
+       "downDistanceText": "3rd & 5 at KC 42",
+       "shortDownDistanceText": "3rd & 5",
+       "possessionText": "KC 42",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 73,
+       "yardsToEndzone": 27,
+       "downDistanceText": "1st & 10 at KC 27",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 27",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889514",
+      "sequenceNumber": "51400",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(Shotgun) S.Barkley left tackle to KC 28 for -1 yards (F.Anudike-Uzomah).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "7:20"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:00:15Z",
+      "isPenalty": false,
+      "statYardage": -1,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 73,
+       "yardsToEndzone": 27,
+       "downDistanceText": "1st & 10 at KC 27",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 27",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 11,
+       "yardLine": 72,
+       "yardsToEndzone": 28,
+       "downDistanceText": "2nd & 11 at KC 28",
+       "shortDownDistanceText": "2nd & 11",
+       "possessionText": "KC 28",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889543",
+      "sequenceNumber": "54300",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) J.Hurts pass deep right to J.Dotson for 28 yards, TOUCHDOWN.The Replay Official reviewed the runner broke the plane ruling, and the play was REVERSED.(Shotgun) J.Hurts pass deep right to J.Dotson to KC 1 for 27 yards (J.Watson).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "6:37"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:00:59Z",
+      "isPenalty": false,
+      "statYardage": 27,
+      "start": {
+       "down": 2,
+       "distance": 11,
+       "yardLine": 72,
+       "yardsToEndzone": 28,
+       "downDistanceText": "2nd & 11 at KC 28",
+       "shortDownDistanceText": "2nd & 11",
+       "possessionText": "KC 28",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 1,
+       "yardLine": 99,
+       "yardsToEndzone": 1,
+       "downDistanceText": "1st & Goal at KC 1",
+       "shortDownDistanceText": "1st & Goal",
+       "possessionText": "KC 1",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889569",
+      "sequenceNumber": "56900",
+      "type": {
+       "id": "74",
+       "text": "Official Timeout",
+       "abbreviation": "Off TO"
+      },
+      "text": "Official Timeout at 06:32.",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "6:32"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:59:02Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 1,
+       "distance": 1,
+       "yardLine": 99,
+       "yardsToEndzone": 0,
+       "downDistanceText": "1st & 1 at KC 1",
+       "shortDownDistanceText": "1st & 1",
+       "possessionText": "KC 1",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 1,
+       "yardLine": 99,
+       "yardsToEndzone": 1,
+       "downDistanceText": "1st & Goal at KC 1",
+       "shortDownDistanceText": "1st & Goal",
+       "possessionText": "KC 1",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889594",
+      "sequenceNumber": "59400",
+      "type": {
+       "id": "68",
+       "text": "Rushing Touchdown",
+       "abbreviation": "TD"
+      },
+      "text": "J.Hurts up the middle for 1 yard, TOUCHDOWN. J.Elliott extra point is GOOD, Center-R.Lovato, Holder-B.Mann.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "6:15"
+      },
+      "scoringPlay": true,
+      "priority": false,
+      "modified": "2025-02-10T04:26Z",
+      "wallclock": "2025-02-10T00:04:48Z",
+      "isPenalty": false,
+      "statYardage": 1,
+      "start": {
+       "down": 1,
+       "distance": 1,
+       "yardLine": 99,
+       "yardsToEndzone": 1,
+       "downDistanceText": "1st & Goal at KC 1",
+       "shortDownDistanceText": "1st & Goal",
+       "possessionText": "KC 1",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": -1,
+       "distance": 10,
+       "yardLine": 100,
+       "yardsToEndzone": 0,
+       "team": {
+        "id": "21"
+       }
+      },
+      "scoringType": {
+       "name": "touchdown",
+       "displayName": "Touchdown",
+       "abbreviation": "TD"
+      },
+      "pointAfterAttempt": {
+       "id": 61,
+       "text": "Extra Point Good",
+       "abbreviation": "Extra Point Good",
+       "value": 1
+      },
+      "isTurnover": false
+     }
+    ]
+   },
+   {
+    "id": "4016718894",
+    "description": "3 plays, 7 yards, 1:39",
+    "team": {
+     "id": "12",
+     "name": "Chiefs",
+     "abbreviation": "KC",
+     "displayName": "Kansas City Chiefs",
+     "shortDisplayName": "Chiefs"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "6:15"
+     },
+     "yardLine": 67,
+     "text": "KC 33"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "4:36"
+     },
+     "yardLine": 60,
+     "text": "KC 40"
+    },
+    "timeElapsed": {
+     "displayValue": "1:39"
+    },
+    "yards": 7,
+    "isScore": false,
+    "offensivePlays": 3,
+    "result": "PUNT",
+    "shortDisplayResult": "PUNT",
+    "displayResult": "Punt",
+    "plays": [
+     {
+      "id": "401671889634",
+      "sequenceNumber": "63400",
+      "type": {
+       "id": "53",
+       "text": "Kickoff",
+       "abbreviation": "K"
+      },
+      "text": "J.Elliott kicks 67 yards from PHI 35 to KC -2. N.Remigio to KC 33 for 35 yards (K.Gainwell).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "6:15"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:07:06Z",
+      "isPenalty": false,
+      "statYardage": 35,
+      "start": {
+       "down": 0,
+       "distance": 0,
+       "yardLine": 35,
+       "yardsToEndzone": 65,
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 67,
+       "yardsToEndzone": 67,
+       "downDistanceText": "1st & 10 at KC 33",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 33",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889657",
+      "sequenceNumber": "65700",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) P.Mahomes pass short middle to J.Smith-Schuster to KC 38 for 5 yards (R.Blankenship).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "6:08"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:07:52Z",
+      "isPenalty": false,
+      "statYardage": 5,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 67,
+       "yardsToEndzone": 67,
+       "downDistanceText": "1st & 10 at KC 33",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 33",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 5,
+       "yardLine": 62,
+       "yardsToEndzone": 62,
+       "downDistanceText": "2nd & 5 at KC 38",
+       "shortDownDistanceText": "2nd & 5",
+       "possessionText": "KC 38",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889682",
+      "sequenceNumber": "68200",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(Shotgun) K.Hunt up the middle to KC 40 for 2 yards (Z.Baun; J.Sweat).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "5:29"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:08:31Z",
+      "isPenalty": false,
+      "statYardage": 2,
+      "start": {
+       "down": 2,
+       "distance": 5,
+       "yardLine": 62,
+       "yardsToEndzone": 62,
+       "downDistanceText": "2nd & 5 at KC 38",
+       "shortDownDistanceText": "2nd & 5",
+       "possessionText": "KC 38",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 3,
+       "yardLine": 60,
+       "yardsToEndzone": 60,
+       "downDistanceText": "3rd & 3 at KC 40",
+       "shortDownDistanceText": "3rd & 3",
+       "possessionText": "KC 40",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889704",
+      "sequenceNumber": "70400",
+      "type": {
+       "id": "3",
+       "text": "Pass Incompletion"
+      },
+      "text": "(Shotgun) P.Mahomes pass incomplete short right to M.Brown [N.Smith].",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "4:49"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:09:10Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 3,
+       "distance": 3,
+       "yardLine": 60,
+       "yardsToEndzone": 60,
+       "downDistanceText": "3rd & 3 at KC 40",
+       "shortDownDistanceText": "3rd & 3",
+       "possessionText": "KC 40",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 4,
+       "distance": 3,
+       "yardLine": 60,
+       "yardsToEndzone": 60,
+       "downDistanceText": "4th & 3 at KC 40",
+       "shortDownDistanceText": "4th & 3",
+       "possessionText": "KC 40",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889727",
+      "sequenceNumber": "72700",
+      "type": {
+       "id": "52",
+       "text": "Punt",
+       "abbreviation": "PUNT"
+      },
+      "text": "M.Araiza punts 60 yards to end zone, Center-J.Winchester, Touchback.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "4:44"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:09:50Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 4,
+       "distance": 3,
+       "yardLine": 60,
+       "yardsToEndzone": 60,
+       "downDistanceText": "4th & 3 at KC 40",
+       "shortDownDistanceText": "4th & 3",
+       "possessionText": "KC 40",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 20,
+       "yardsToEndzone": 80,
+       "downDistanceText": "1st & 10 at PHI 20",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 20",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889736",
+      "sequenceNumber": "73600",
+      "type": {
+       "id": "74",
+       "text": "Official Timeout",
+       "abbreviation": "Off TO"
+      },
+      "text": "Official Timeout at 04:36.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "4:36"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:59:02Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 20,
+       "yardsToEndzone": 0,
+       "downDistanceText": "1st & 10 at PHI 20",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 20",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 20,
+       "yardsToEndzone": 80,
+       "downDistanceText": "1st & 10 at PHI 20",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 20",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     }
+    ]
+   },
+   {
+    "id": "4016718895",
+    "description": "11 plays, 50 yards, 5:21",
+    "team": {
+     "id": "21",
+     "name": "Eagles",
+     "abbreviation": "PHI",
+     "displayName": "Philadelphia Eagles",
+     "shortDisplayName": "Eagles"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "4:36"
+     },
+     "yardLine": 20,
+     "text": "PHI 20"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "14:15"
+     },
+     "yardLine": 70,
+     "text": "KC 30"
+    },
+    "timeElapsed": {
+     "displayValue": "5:21"
+    },
+    "yards": 50,
+    "isScore": false,
+    "offensivePlays": 11,
+    "result": "INT",
+    "shortDisplayResult": "INT",
+    "displayResult": "Interception",
+    "plays": [
+     {
+      "id": "401671889745",
+      "sequenceNumber": "74500",
+      "type": {
+       "id": "3",
+       "text": "Pass Incompletion"
+      },
+      "text": "J.Hurts pass incomplete short right to J.Wilson.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "4:36"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:13:08Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 20,
+       "yardsToEndzone": 80,
+       "downDistanceText": "1st & 10 at PHI 20",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 20",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 10,
+       "yardLine": 20,
+       "yardsToEndzone": 80,
+       "downDistanceText": "2nd & 10 at PHI 20",
+       "shortDownDistanceText": "2nd & 10",
+       "possessionText": "PHI 20",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889782",
+      "sequenceNumber": "78200",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(No Huddle, Shotgun) S.Barkley up the middle to PHI 22 for 2 yards (J.Reid; M.Pennel).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "4:28"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:13:43Z",
+      "isPenalty": false,
+      "statYardage": 2,
+      "start": {
+       "down": 2,
+       "distance": 10,
+       "yardLine": 20,
+       "yardsToEndzone": 80,
+       "downDistanceText": "2nd & 10 at PHI 20",
+       "shortDownDistanceText": "2nd & 10",
+       "possessionText": "PHI 20",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 8,
+       "yardLine": 22,
+       "yardsToEndzone": 78,
+       "downDistanceText": "3rd & 8 at PHI 22",
+       "shortDownDistanceText": "3rd & 8",
+       "possessionText": "PHI 22",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889804",
+      "sequenceNumber": "80400",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) J.Hurts pass short left to D.Smith to PHI 31 for 9 yards (T.McDuffie).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "3:47"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:14:24Z",
+      "isPenalty": false,
+      "statYardage": 9,
+      "start": {
+       "down": 3,
+       "distance": 8,
+       "yardLine": 22,
+       "yardsToEndzone": 78,
+       "downDistanceText": "3rd & 8 at PHI 22",
+       "shortDownDistanceText": "3rd & 8",
+       "possessionText": "PHI 22",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 31,
+       "yardsToEndzone": 69,
+       "downDistanceText": "1st & 10 at PHI 31",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 31",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889829",
+      "sequenceNumber": "82900",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(No Huddle, Shotgun) J.Hurts pass short left to J.Dotson pushed ob at PHI 46 for 15 yards (D.Tranquill).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "3:20"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:14:52Z",
+      "isPenalty": false,
+      "statYardage": 15,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 31,
+       "yardsToEndzone": 69,
+       "downDistanceText": "1st & 10 at PHI 31",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 31",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 46,
+       "yardsToEndzone": 54,
+       "downDistanceText": "1st & 10 at PHI 46",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 46",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889861",
+      "sequenceNumber": "86100",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(No Huddle, Shotgun) J.Hurts right guard to KC 45 for 9 yards (B.Cook).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "2:48"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:15:25Z",
+      "isPenalty": false,
+      "statYardage": 9,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 46,
+       "yardsToEndzone": 54,
+       "downDistanceText": "1st & 10 at PHI 46",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 46",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 1,
+       "yardLine": 55,
+       "yardsToEndzone": 45,
+       "downDistanceText": "2nd & 1 at KC 45",
+       "shortDownDistanceText": "2nd & 1",
+       "possessionText": "KC 45",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889883",
+      "sequenceNumber": "88300",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(No Huddle, Shotgun) S.Barkley right guard to KC 41 for 4 yards (D.Tranquill).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "2:19"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:15:55Z",
+      "isPenalty": false,
+      "statYardage": 4,
+      "start": {
+       "down": 2,
+       "distance": 1,
+       "yardLine": 55,
+       "yardsToEndzone": 45,
+       "downDistanceText": "2nd & 1 at KC 45",
+       "shortDownDistanceText": "2nd & 1",
+       "possessionText": "KC 45",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 59,
+       "yardsToEndzone": 41,
+       "downDistanceText": "1st & 10 at KC 41",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 41",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889905",
+      "sequenceNumber": "90500",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(No Huddle, Shotgun) K.Gainwell right guard to KC 37 for 4 yards (N.Bolton; F.Anudike-Uzomah).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "1:51"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:16:22Z",
+      "isPenalty": false,
+      "statYardage": 4,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 59,
+       "yardsToEndzone": 41,
+       "downDistanceText": "1st & 10 at KC 41",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 41",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 6,
+       "yardLine": 63,
+       "yardsToEndzone": 37,
+       "downDistanceText": "2nd & 6 at KC 37",
+       "shortDownDistanceText": "2nd & 6",
+       "possessionText": "KC 37",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889927",
+      "sequenceNumber": "92700",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(No Huddle, Shotgun) K.Gainwell up the middle to KC 35 for 2 yards (T.Wharton).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "1:12"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:17:01Z",
+      "isPenalty": false,
+      "statYardage": 2,
+      "start": {
+       "down": 2,
+       "distance": 6,
+       "yardLine": 63,
+       "yardsToEndzone": 37,
+       "downDistanceText": "2nd & 6 at KC 37",
+       "shortDownDistanceText": "2nd & 6",
+       "possessionText": "KC 37",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 4,
+       "yardLine": 65,
+       "yardsToEndzone": 35,
+       "downDistanceText": "3rd & 4 at KC 35",
+       "shortDownDistanceText": "3rd & 4",
+       "possessionText": "KC 35",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889949",
+      "sequenceNumber": "94900",
+      "type": {
+       "id": "8",
+       "text": "Penalty",
+       "abbreviation": "PEN"
+      },
+      "text": "(No Huddle, Shotgun) J.Hurts sacked at KC 45 for -10 yards (G.Karlaftis).PENALTY on KC-C.Omenihu, Defensive Offside, 5 yards, enforced at KC 35 - No Play.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "0:39"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:17:35Z",
+      "isPenalty": true,
+      "statYardage": 5,
+      "start": {
+       "down": 3,
+       "distance": 4,
+       "yardLine": 65,
+       "yardsToEndzone": 35,
+       "downDistanceText": "3rd & 4 at KC 35",
+       "shortDownDistanceText": "3rd & 4",
+       "possessionText": "KC 35",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 70,
+       "yardsToEndzone": 30,
+       "downDistanceText": "1st & 10 at KC 30",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 30",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "401671889980",
+      "sequenceNumber": "98000",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(Shotgun) J.Hurts left end to KC 34 for -4 yards (C.Conner).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "0:08"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:18:33Z",
+      "isPenalty": false,
+      "statYardage": -4,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 70,
+       "yardsToEndzone": 30,
+       "downDistanceText": "1st & 10 at KC 30",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 30",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 14,
+       "yardLine": 66,
+       "yardsToEndzone": 34,
+       "downDistanceText": "2nd & 14 at KC 34",
+       "shortDownDistanceText": "2nd & 14",
+       "possessionText": "KC 34",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891002",
+      "sequenceNumber": "100200",
+      "type": {
+       "id": "2",
+       "text": "End Period",
+       "abbreviation": "EP"
+      },
+      "text": "END QUARTER 1",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "0:00"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:59:02Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 2,
+       "distance": 14,
+       "yardLine": 66,
+       "yardsToEndzone": 34,
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 14,
+       "yardLine": 66,
+       "yardsToEndzone": 34,
+       "downDistanceText": "2nd & 14 at KC 34",
+       "shortDownDistanceText": "2nd & 14",
+       "possessionText": "KC 34",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891022",
+      "sequenceNumber": "102200",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) J.Hurts pass short right to S.Barkley to KC 30 for 4 yards (N.Bolton; G.Karlaftis).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "15:00"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:22:04Z",
+      "isPenalty": false,
+      "statYardage": 4,
+      "start": {
+       "down": 2,
+       "distance": 14,
+       "yardLine": 66,
+       "yardsToEndzone": 34,
+       "downDistanceText": "2nd & 14 at KC 34",
+       "shortDownDistanceText": "2nd & 14",
+       "possessionText": "KC 34",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 10,
+       "yardLine": 70,
+       "yardsToEndzone": 30,
+       "downDistanceText": "3rd & 10 at KC 30",
+       "shortDownDistanceText": "3rd & 10",
+       "possessionText": "KC 30",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891047",
+      "sequenceNumber": "104700",
+      "type": {
+       "id": "26",
+       "text": "Pass Interception Return",
+       "abbreviation": "INTR"
+      },
+      "text": "(No Huddle, Shotgun) J.Hurts pass deep right intended for A.Brown INTERCEPTED by B.Cook at KC 2. B.Cook ran ob at KC 2 for no gain.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "14:21"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:22:44Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 3,
+       "distance": 10,
+       "yardLine": 70,
+       "yardsToEndzone": 30,
+       "downDistanceText": "3rd & 10 at KC 30",
+       "shortDownDistanceText": "3rd & 10",
+       "possessionText": "KC 30",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 98,
+       "yardsToEndzone": 98,
+       "downDistanceText": "1st & 10 at KC 2",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 2",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": true
+     },
+     {
+      "id": "4016718891069",
+      "sequenceNumber": "106900",
+      "type": {
+       "id": "74",
+       "text": "Official Timeout",
+       "abbreviation": "Off TO"
+      },
+      "text": "Official Timeout at 14:15.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "14:15"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:59:02Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 98,
+       "yardsToEndzone": 0,
+       "downDistanceText": "1st & 10 at KC 2",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 2",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 98,
+       "yardsToEndzone": 98,
+       "downDistanceText": "1st & 10 at KC 2",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 2",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     }
+    ]
+   },
+   {
+    "id": "4016718896",
+    "description": "3 plays, 7 yards, 1:38",
+    "team": {
+     "id": "12",
+     "name": "Chiefs",
+     "abbreviation": "KC",
+     "displayName": "Kansas City Chiefs",
+     "shortDisplayName": "Chiefs"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "14:15"
+     },
+     "yardLine": 98,
+     "text": "KC 2"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "12:37"
+     },
+     "yardLine": 91,
+     "text": "KC 9"
+    },
+    "timeElapsed": {
+     "displayValue": "1:38"
+    },
+    "yards": 7,
+    "isScore": false,
+    "offensivePlays": 3,
+    "result": "PUNT",
+    "shortDisplayResult": "PUNT",
+    "displayResult": "Punt",
+    "plays": [
+     {
+      "id": "4016718891090",
+      "sequenceNumber": "109000",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) P.Mahomes pass short left to N.Gray to KC 4 for 2 yards (Q.Mitchell).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "14:15"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:26:03Z",
+      "isPenalty": false,
+      "statYardage": 2,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 98,
+       "yardsToEndzone": 98,
+       "downDistanceText": "1st & 10 at KC 2",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 2",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 8,
+       "yardLine": 96,
+       "yardsToEndzone": 96,
+       "downDistanceText": "2nd & 8 at KC 4",
+       "shortDownDistanceText": "2nd & 8",
+       "possessionText": "KC 4",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891122",
+      "sequenceNumber": "112200",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) P.Mahomes pass short right to K.Hunt to KC 9 for 5 yards (M.Williams; J.Sweat).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "13:38"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:26:40Z",
+      "isPenalty": false,
+      "statYardage": 5,
+      "start": {
+       "down": 2,
+       "distance": 8,
+       "yardLine": 96,
+       "yardsToEndzone": 96,
+       "downDistanceText": "2nd & 8 at KC 4",
+       "shortDownDistanceText": "2nd & 8",
+       "possessionText": "KC 4",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 3,
+       "yardLine": 91,
+       "yardsToEndzone": 91,
+       "downDistanceText": "3rd & 3 at KC 9",
+       "shortDownDistanceText": "3rd & 3",
+       "possessionText": "KC 9",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891147",
+      "sequenceNumber": "114700",
+      "type": {
+       "id": "3",
+       "text": "Pass Incompletion"
+      },
+      "text": "(Shotgun) P.Mahomes pass incomplete short right to T.Kelce.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "12:53"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:27:25Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 3,
+       "distance": 3,
+       "yardLine": 91,
+       "yardsToEndzone": 91,
+       "downDistanceText": "3rd & 3 at KC 9",
+       "shortDownDistanceText": "3rd & 3",
+       "possessionText": "KC 9",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 4,
+       "distance": 3,
+       "yardLine": 91,
+       "yardsToEndzone": 91,
+       "downDistanceText": "4th & 3 at KC 9",
+       "shortDownDistanceText": "4th & 3",
+       "possessionText": "KC 9",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891170",
+      "sequenceNumber": "117000",
+      "type": {
+       "id": "52",
+       "text": "Punt",
+       "abbreviation": "PUNT"
+      },
+      "text": "M.Araiza punts 54 yards to PHI 37, Center-J.Winchester. C.DeJean to PHI 43 for 6 yards (J.Williams).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "12:50"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:28:04Z",
+      "isPenalty": false,
+      "statYardage": 6,
+      "start": {
+       "down": 4,
+       "distance": 3,
+       "yardLine": 91,
+       "yardsToEndzone": 91,
+       "downDistanceText": "4th & 3 at KC 9",
+       "shortDownDistanceText": "4th & 3",
+       "possessionText": "KC 9",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 43,
+       "yardsToEndzone": 43,
+       "downDistanceText": "1st & 10 at PHI 43",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 43",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891183",
+      "sequenceNumber": "118300",
+      "type": {
+       "id": "74",
+       "text": "Official Timeout",
+       "abbreviation": "Off TO"
+      },
+      "text": "Official Timeout at 12:37.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "12:37"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:59:02Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 43,
+       "yardsToEndzone": 0,
+       "downDistanceText": "1st & 10 at PHI 43",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 43",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 43,
+       "yardsToEndzone": 57,
+       "downDistanceText": "1st & 10 at PHI 43",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 43",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     }
+    ]
+   },
+   {
+    "id": "4016718897",
+    "description": "7 plays, 27 yards, 3:59",
+    "team": {
+     "id": "21",
+     "name": "Eagles",
+     "abbreviation": "PHI",
+     "displayName": "Philadelphia Eagles",
+     "shortDisplayName": "Eagles"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "12:37"
+     },
+     "yardLine": 43,
+     "text": "PHI 43"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "8:38"
+     },
+     "yardLine": 70,
+     "text": "KC 30"
+    },
+    "timeElapsed": {
+     "displayValue": "3:59"
+    },
+    "yards": 27,
+    "isScore": true,
+    "offensivePlays": 7,
+    "result": "FG",
+    "shortDisplayResult": "FG",
+    "displayResult": "Field Goal",
+    "plays": [
+     {
+      "id": "4016718891196",
+      "sequenceNumber": "119600",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(Shotgun) S.Barkley left guard to PHI 42 for -1 yards (D.Tranquill).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "12:37"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:31:28Z",
+      "isPenalty": false,
+      "statYardage": -1,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 43,
+       "yardsToEndzone": 57,
+       "downDistanceText": "1st & 10 at PHI 43",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 43",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 11,
+       "yardLine": 42,
+       "yardsToEndzone": 58,
+       "downDistanceText": "2nd & 11 at PHI 42",
+       "shortDownDistanceText": "2nd & 11",
+       "possessionText": "PHI 42",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891230",
+      "sequenceNumber": "123000",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(Shotgun) J.Hurts scrambles right end ran ob at PHI 46 for 4 yards (D.Tranquill).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "11:56"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:32:09Z",
+      "isPenalty": false,
+      "statYardage": 4,
+      "start": {
+       "down": 2,
+       "distance": 11,
+       "yardLine": 42,
+       "yardsToEndzone": 58,
+       "downDistanceText": "2nd & 11 at PHI 42",
+       "shortDownDistanceText": "2nd & 11",
+       "possessionText": "PHI 42",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 7,
+       "yardLine": 46,
+       "yardsToEndzone": 54,
+       "downDistanceText": "3rd & 7 at PHI 46",
+       "shortDownDistanceText": "3rd & 7",
+       "possessionText": "PHI 46",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891252",
+      "sequenceNumber": "125200",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(Shotgun) J.Hurts pass deep right to A.Brown pushed ob at KC 32 for 22 yards (T.McDuffie).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "11:11"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:32:58Z",
+      "isPenalty": false,
+      "statYardage": 22,
+      "start": {
+       "down": 3,
+       "distance": 7,
+       "yardLine": 46,
+       "yardsToEndzone": 54,
+       "downDistanceText": "3rd & 7 at PHI 46",
+       "shortDownDistanceText": "3rd & 7",
+       "possessionText": "PHI 46",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 68,
+       "yardsToEndzone": 32,
+       "downDistanceText": "1st & 10 at KC 32",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 32",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891277",
+      "sequenceNumber": "127700",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(No Huddle, Shotgun) S.Barkley right tackle to KC 30 for 2 yards (D.Tranquill; M.Pennel).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "10:48"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:33:24Z",
+      "isPenalty": false,
+      "statYardage": 2,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 68,
+       "yardsToEndzone": 32,
+       "downDistanceText": "1st & 10 at KC 32",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 32",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 8,
+       "yardLine": 70,
+       "yardsToEndzone": 30,
+       "downDistanceText": "2nd & 8 at KC 30",
+       "shortDownDistanceText": "2nd & 8",
+       "possessionText": "KC 30",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891299",
+      "sequenceNumber": "129900",
+      "type": {
+       "id": "24",
+       "text": "Pass Reception",
+       "abbreviation": "REC"
+      },
+      "text": "(No Huddle, Shotgun) J.Hurts pass short left to S.Barkley to KC 27 for 3 yards (J.Hicks).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "10:15"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:33:57Z",
+      "isPenalty": false,
+      "statYardage": 3,
+      "start": {
+       "down": 2,
+       "distance": 8,
+       "yardLine": 70,
+       "yardsToEndzone": 30,
+       "downDistanceText": "2nd & 8 at KC 30",
+       "shortDownDistanceText": "2nd & 8",
+       "possessionText": "KC 30",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 5,
+       "yardLine": 73,
+       "yardsToEndzone": 27,
+       "downDistanceText": "3rd & 5 at KC 27",
+       "shortDownDistanceText": "3rd & 5",
+       "possessionText": "KC 27",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891324",
+      "sequenceNumber": "132400",
+      "type": {
+       "id": "5",
+       "text": "Rush",
+       "abbreviation": "RUSH"
+      },
+      "text": "(Shotgun) J.Hurts left end to KC 25 for 2 yards (J.Reid).",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "9:34"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:34:39Z",
+      "isPenalty": false,
+      "statYardage": 2,
+      "start": {
+       "down": 3,
+       "distance": 5,
+       "yardLine": 73,
+       "yardsToEndzone": 27,
+       "downDistanceText": "3rd & 5 at KC 27",
+       "shortDownDistanceText": "3rd & 5",
+       "possessionText": "KC 27",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 4,
+       "distance": 3,
+       "yardLine": 75,
+       "yardsToEndzone": 25,
+       "downDistanceText": "4th & 3 at KC 25",
+       "shortDownDistanceText": "4th & 3",
+       "possessionText": "KC 25",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891335",
+      "sequenceNumber": "133500",
+      "type": {
+       "id": "21",
+       "text": "Timeout",
+       "abbreviation": "TO"
+      },
+      "text": "Timeout #1 by PHI at 08:42.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "8:42"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:59:02Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 4,
+       "distance": 3,
+       "yardLine": 75,
+       "yardsToEndzone": 0,
+       "downDistanceText": "4th & 3 at KC 25",
+       "shortDownDistanceText": "4th & 3",
+       "possessionText": "KC 25",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 4,
+       "distance": 3,
+       "yardLine": 75,
+       "yardsToEndzone": 25,
+       "downDistanceText": "4th & 3 at KC 25",
+       "shortDownDistanceText": "4th & 3",
+       "possessionText": "KC 25",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891346",
+      "sequenceNumber": "134600",
+      "type": {
+       "id": "8",
+       "text": "Penalty",
+       "abbreviation": "PEN"
+      },
+      "text": "(Field Goal formation) PENALTY on PHI-R.Lovato, False Start, 5 yards, enforced at KC 25 - No Play.",
+      "awayScore": 0,
+      "homeScore": 7,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "8:42"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:36:33Z",
+      "isPenalty": true,
+      "statYardage": -5,
+      "start": {
+       "down": 4,
+       "distance": 3,
+       "yardLine": 75,
+       "yardsToEndzone": 25,
+       "downDistanceText": "4th & 3 at KC 25",
+       "shortDownDistanceText": "4th & 3",
+       "possessionText": "KC 25",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 4,
+       "distance": 8,
+       "yardLine": 70,
+       "yardsToEndzone": 30,
+       "downDistanceText": "4th & 8 at KC 30",
+       "shortDownDistanceText": "4th & 8",
+       "possessionText": "KC 30",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891384",
+      "sequenceNumber": "138400",
+      "type": {
+       "id": "59",
+       "text": "Field Goal Good",
+       "abbreviation": "FG"
+      },
+      "text": " J.Elliott 48 yard field goal is GOOD, Center-R.Lovato, Holder-B.Mann.",
+      "awayScore": 0,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "8:38"
+      },
+      "scoringPlay": true,
+      "priority": false,
+      "modified": "2025-02-10T04:26Z",
+      "wallclock": "2025-02-10T00:37:33Z",
+      "isPenalty": false,
+      "statYardage": 48,
+      "start": {
+       "down": 4,
+       "distance": 8,
+       "yardLine": 70,
+       "yardsToEndzone": 30,
+       "downDistanceText": "4th & 8 at KC 30",
+       "shortDownDistanceText": "4th & 8",
+       "possessionText": "KC 30",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": -1,
+       "distance": 10,
+       "yardLine": 100,
+       "yardsToEndzone": 0,
+       "team": {
+        "id": "21"
+       }
+      },
+      "scoringType": {
+       "name": "field-goal",
+       "displayName": "Field Goal",
+       "abbreviation": "FG"
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891394",
+      "sequenceNumber": "139400",
+      "type": {
+       "id": "74",
+       "text": "Official Timeout",
+       "abbreviation": "Off TO"
+      },
+      "text": "Official Timeout at 08:38.",
+      "awayScore": 0,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "8:38"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:59:02Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 35,
+       "yardsToEndzone": 0,
+       "downDistanceText": "1st & 10 at PHI 35",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 35",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 35,
+       "yardsToEndzone": 0,
+       "downDistanceText": "1st & 10 at PHI 35",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 35",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     }
+    ]
+   },
+   {
+    "id": "4016718898",
+    "description": "3 plays, -6 yards, 1:35",
+    "team": {
+     "id": "12",
+     "name": "Chiefs",
+     "abbreviation": "KC",
+     "displayName": "Kansas City Chiefs",
+     "shortDisplayName": "Chiefs"
+    },
+    "start": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "8:38"
+     },
+     "yardLine": 70,
+     "text": "KC 30"
+    },
+    "end": {
+     "period": {
+      "type": "quarter",
+      "number": 2
+     },
+     "clock": {
+      "displayValue": "7:03"
+     },
+     "yardLine": 76,
+     "text": "KC 24"
+    },
+    "timeElapsed": {
+     "displayValue": "1:35"
+    },
+    "yards": -6,
+    "isScore": true,
+    "offensivePlays": 3,
+    "result": "INT TD",
+    "shortDisplayResult": "INT TD",
+    "displayResult": "Interception Touchdown",
+    "plays": [
+     {
+      "id": "4016718891404",
+      "sequenceNumber": "140400",
+      "type": {
+       "id": "53",
+       "text": "Kickoff",
+       "abbreviation": "K"
+      },
+      "text": "J.Elliott kicks 65 yards from PHI 35 to end zone, Touchback to the KC 30.",
+      "awayScore": 0,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "8:38"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:40:52Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 0,
+       "distance": 0,
+       "yardLine": 35,
+       "yardsToEndzone": 65,
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 70,
+       "yardsToEndzone": 70,
+       "downDistanceText": "1st & 10 at KC 30",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 30",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891428",
+      "sequenceNumber": "142800",
+      "type": {
+       "id": "7",
+       "text": "Sack"
+      },
+      "text": "(Shotgun) P.Mahomes sacked at KC 26 for -4 yards (J.Sweat).",
+      "awayScore": 0,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "8:38"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:41:27Z",
+      "isPenalty": false,
+      "statYardage": -4,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 70,
+       "yardsToEndzone": 70,
+       "downDistanceText": "1st & 10 at KC 30",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "KC 30",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 2,
+       "distance": 14,
+       "yardLine": 74,
+       "yardsToEndzone": 74,
+       "downDistanceText": "2nd & 14 at KC 26",
+       "shortDownDistanceText": "2nd & 14",
+       "possessionText": "KC 26",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891448",
+      "sequenceNumber": "144800",
+      "type": {
+       "id": "7",
+       "text": "Sack"
+      },
+      "text": "(Shotgun) P.Mahomes sacked at KC 24 for -2 yards (sack split by J.Hunt and J.Sweat).",
+      "awayScore": 0,
+      "homeScore": 10,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "7:58"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-10T00:42:08Z",
+      "isPenalty": false,
+      "statYardage": -2,
+      "start": {
+       "down": 2,
+       "distance": 14,
+       "yardLine": 74,
+       "yardsToEndzone": 74,
+       "downDistanceText": "2nd & 14 at KC 26",
+       "shortDownDistanceText": "2nd & 14",
+       "possessionText": "KC 26",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": 3,
+       "distance": 16,
+       "yardLine": 76,
+       "yardsToEndzone": 76,
+       "downDistanceText": "3rd & 16 at KC 24",
+       "shortDownDistanceText": "3rd & 16",
+       "possessionText": "KC 24",
+       "team": {
+        "id": "12"
+       }
+      },
+      "isTurnover": false
+     },
+     {
+      "id": "4016718891468",
+      "sequenceNumber": "146800",
+      "type": {
+       "id": "36",
+       "text": "Interception Return Touchdown",
+       "abbreviation": "TD"
+      },
+      "text": "(Shotgun) P.Mahomes pass short right intended for D.Hopkins INTERCEPTED by C.DeJean at KC 38. C.DeJean for 38 yards, TOUCHDOWN. J.Elliott extra point is GOOD, Center-R.Lovato, Holder-B.Mann. ** Injury Update: PHI-M.Becton has returned to the game.",
+      "awayScore": 0,
+      "homeScore": 17,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "7:03"
+      },
+      "scoringPlay": true,
+      "priority": false,
+      "modified": "2025-02-10T04:26Z",
+      "wallclock": "2025-02-10T00:42:49Z",
+      "isPenalty": false,
+      "statYardage": 38,
+      "start": {
+       "down": 3,
+       "distance": 16,
+       "yardLine": 76,
+       "yardsToEndzone": 76,
+       "downDistanceText": "3rd & 16 at KC 24",
+       "shortDownDistanceText": "3rd & 16",
+       "possessionText": "KC 24",
+       "team": {
+        "id": "12"
+       }
+      },
+      "end": {
+       "down": -1,
+       "distance": 10,
+       "yardLine": 100,
+       "yardsToEndzone": 0,
+       "team": {
+        "id": "21"
+       }
+      },
+      "scoringType": {
+       "name": "touchdown",
+       "displayName": "Touchdown",
+       "abbreviation": "TD"
+      },
+      "pointAfterAttempt": {
+       "id": 61,
+       "text": "Extra Point Good",
+       "abbreviation": "Extra Point Good",
+       "value": 1
+      },
+      "isTurnover": true
+     },
+     {
+      "id": "4016718891499",
+      "sequenceNumber": "149900",
+      "type": {
+       "id": "74",
+       "text": "Official Timeout",
+       "abbreviation": "Off TO"
+      },
+      "text": "Official Timeout at 07:03.",
+      "awayScore": 0,
+      "homeScore": 17,
+      "period": {
+       "number": 2
+      },
+      "clock": {
+       "displayValue": "7:03"
+      },
+      "scoringPlay": false,
+      "priority": false,
+      "modified": "2025-02-10T04:25Z",
+      "wallclock": "2025-02-09T23:59:02Z",
+      "isPenalty": false,
+      "statYardage": 0,
+      "start": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 35,
+       "yardsToEndzone": 0,
+       "downDistanceText": "1st & 10 at PHI 35",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 35",
+       "team": {
+        "id": "21"
+       }
+      },
+      "end": {
+       "down": 1,
+       "distance": 10,
+       "yardLine": 35,
+       "yardsToEndzone": 0,
+       "downDistanceText": "1st & 10 at PHI 35",
+       "shortDownDistanceText": "1st & 10",
+       "possessionText": "PHI 35",
+       "team": {
+        "id": "21"
+       }
+      },
+      "isTurnover": false
+     }
+    ]
+   }
+  ]
+ },
+ "winprobability": [
+  {
+   "homeWinPercentage": 0.5607,
+   "tiePercentage": 0.0,
+   "playId": "4016718891"
+  },
+  {
+   "homeWinPercentage": 0.5846,
+   "tiePercentage": 0.0,
+   "playId": "40167188940"
+  },
+  {
+   "homeWinPercentage": 0.5809,
+   "tiePercentage": 0.0,
+   "playId": "40167188960"
+  },
+  {
+   "homeWinPercentage": 0.5989,
+   "tiePercentage": 0.0,
+   "playId": "40167188982"
+  },
+  {
+   "homeWinPercentage": 0.5909,
+   "tiePercentage": 0.0,
+   "playId": "401671889107"
+  },
+  {
+   "homeWinPercentage": 0.5615,
+   "tiePercentage": 0.0,
+   "playId": "401671889129"
+  },
+  {
+   "homeWinPercentage": 0.5482,
+   "tiePercentage": 0.0,
+   "playId": "401671889154"
+  },
+  {
+   "homeWinPercentage": 0.5412,
+   "tiePercentage": 0.0,
+   "playId": "401671889176"
+  },
+  {
+   "homeWinPercentage": 0.5548,
+   "tiePercentage": 0.0,
+   "playId": "401671889217"
+  },
+  {
+   "homeWinPercentage": 0.5546,
+   "tiePercentage": 0.0,
+   "playId": "401671889233"
+  },
+  {
+   "homeWinPercentage": 0.5408,
+   "tiePercentage": 0.0,
+   "playId": "401671889248"
+  },
+  {
+   "homeWinPercentage": 0.5564,
+   "tiePercentage": 0.0,
+   "playId": "401671889280"
+  },
+  {
+   "homeWinPercentage": 0.5673,
+   "tiePercentage": 0.0,
+   "playId": "401671889305"
+  },
+  {
+   "homeWinPercentage": 0.5884,
+   "tiePercentage": 0.0,
+   "playId": "401671889328"
+  },
+  {
+   "homeWinPercentage": 0.582,
+   "tiePercentage": 0.0,
+   "playId": "401671889351"
+  },
+  {
+   "homeWinPercentage": 0.5819,
+   "tiePercentage": 0.0,
+   "playId": "401671889367"
+  },
+  {
+   "homeWinPercentage": 0.5691,
+   "tiePercentage": 0.0,
+   "playId": "401671889382"
+  },
+  {
+   "homeWinPercentage": 0.611,
+   "tiePercentage": 0.0,
+   "playId": "401671889411"
+  },
+  {
+   "homeWinPercentage": 0.6008,
+   "tiePercentage": 0.0,
+   "playId": "401671889436"
+  },
+  {
+   "homeWinPercentage": 0.5932,
+   "tiePercentage": 0.0,
+   "playId": "401671889458"
+  },
+  {
+   "homeWinPercentage": 0.6423,
+   "tiePercentage": 0.0,
+   "playId": "401671889480"
+  },
+  {
+   "homeWinPercentage": 0.6159,
+   "tiePercentage": 0.0,
+   "playId": "401671889514"
+  },
+  {
+   "homeWinPercentage": 0.6938,
+   "tiePercentage": 0.0,
+   "playId": "401671889543"
+  },
+  {
+   "homeWinPercentage": 0.6937,
+   "tiePercentage": 0.0,
+   "playId": "401671889569"
+  },
+  {
+   "homeWinPercentage": 0.7114,
+   "tiePercentage": 0.0,
+   "playId": "401671889594"
+  },
+  {
+   "homeWinPercentage": 0.7002,
+   "tiePercentage": 0.0,
+   "playId": "401671889634"
+  },
+  {
+   "homeWinPercentage": 0.6982,
+   "tiePercentage": 0.0,
+   "playId": "401671889657"
+  },
+  {
+   "homeWinPercentage": 0.7014,
+   "tiePercentage": 0.0,
+   "playId": "401671889682"
+  },
+  {
+   "homeWinPercentage": 0.738,
+   "tiePercentage": 0.0,
+   "playId": "401671889704"
+  },
+  {
+   "homeWinPercentage": 0.7347,
+   "tiePercentage": 0.0,
+   "playId": "401671889727"
+  },
+  {
+   "homeWinPercentage": 0.7348,
+   "tiePercentage": 0.0,
+   "playId": "401671889736"
+  },
+  {
+   "homeWinPercentage": 0.7174,
+   "tiePercentage": 0.0,
+   "playId": "401671889745"
+  },
+  {
+   "homeWinPercentage": 0.714,
+   "tiePercentage": 0.0,
+   "playId": "401671889782"
+  },
+  {
+   "homeWinPercentage": 0.7471,
+   "tiePercentage": 0.0,
+   "playId": "401671889804"
+  },
+  {
+   "homeWinPercentage": 0.7636,
+   "tiePercentage": 0.0,
+   "playId": "401671889829"
+  },
+  {
+   "homeWinPercentage": 0.7823,
+   "tiePercentage": 0.0,
+   "playId": "401671889861"
+  },
+  {
+   "homeWinPercentage": 0.7787,
+   "tiePercentage": 0.0,
+   "playId": "401671889883"
+  },
+  {
+   "homeWinPercentage": 0.7767,
+   "tiePercentage": 0.0,
+   "playId": "401671889905"
+  },
+  {
+   "homeWinPercentage": 0.7746,
+   "tiePercentage": 0.0,
+   "playId": "401671889927"
+  },
+  {
+   "homeWinPercentage": 0.793,
+   "tiePercentage": 0.0,
+   "playId": "401671889949"
+  },
+  {
+   "homeWinPercentage": 0.7629,
+   "tiePercentage": 0.0,
+   "playId": "401671889980"
+  },
+  {
+   "homeWinPercentage": 0.763,
+   "tiePercentage": 0.0,
+   "playId": "4016718891002"
+  },
+  {
+   "homeWinPercentage": 0.7684,
+   "tiePercentage": 0.0,
+   "playId": "4016718891022"
+  },
+  {
+   "homeWinPercentage": 0.7375,
+   "tiePercentage": 0.0,
+   "playId": "4016718891047"
+  },
+  {
+   "homeWinPercentage": 0.7376,
+   "tiePercentage": 0.0,
+   "playId": "4016718891069"
+  },
+  {
+   "homeWinPercentage": 0.7516,
+   "tiePercentage": 0.0,
+   "playId": "4016718891090"
+  },
+  {
+   "homeWinPercentage": 0.7429,
+   "tiePercentage": 0.0,
+   "playId": "4016718891122"
+  },
+  {
+   "homeWinPercentage": 0.7726,
+   "tiePercentage": 0.0,
+   "playId": "4016718891147"
+  },
+  {
+   "homeWinPercentage": 0.7626,
+   "tiePercentage": 0.0,
+   "playId": "4016718891170"
+  },
+  {
+   "homeWinPercentage": 0.7626,
+   "tiePercentage": 0.0,
+   "playId": "4016718891183"
+  },
+  {
+   "homeWinPercentage": 0.7432,
+   "tiePercentage": 0.0,
+   "playId": "4016718891196"
+  },
+  {
+   "homeWinPercentage": 0.7455,
+   "tiePercentage": 0.0,
+   "playId": "4016718891230"
+  },
+  {
+   "homeWinPercentage": 0.7934,
+   "tiePercentage": 0.0,
+   "playId": "4016718891252"
+  },
+  {
+   "homeWinPercentage": 0.7866,
+   "tiePercentage": 0.0,
+   "playId": "4016718891277"
+  },
+  {
+   "homeWinPercentage": 0.7903,
+   "tiePercentage": 0.0,
+   "playId": "4016718891299"
+  },
+  {
+   "homeWinPercentage": 0.7671,
+   "tiePercentage": 0.0,
+   "playId": "4016718891324"
+  },
+  {
+   "homeWinPercentage": 0.7637,
+   "tiePercentage": 0.0,
+   "playId": "4016718891335"
+  },
+  {
+   "homeWinPercentage": 0.7558,
+   "tiePercentage": 0.0,
+   "playId": "4016718891346"
+  },
+  {
+   "homeWinPercentage": 0.7867,
+   "tiePercentage": 0.0,
+   "playId": "4016718891384"
+  },
+  {
+   "homeWinPercentage": 0.8176,
+   "tiePercentage": 0.0,
+   "playId": "4016718891394"
+  },
+  {
+   "homeWinPercentage": 0.7778,
+   "tiePercentage": 0.0,
+   "playId": "4016718891404"
+  },
+  {
+   "homeWinPercentage": 0.8014,
+   "tiePercentage": 0.0,
+   "playId": "4016718891428"
+  },
+  {
+   "homeWinPercentage": 0.8129,
+   "tiePercentage": 0.0,
+   "playId": "4016718891448"
+  },
+  {
+   "homeWinPercentage": 0.9087,
+   "tiePercentage": 0.0,
+   "playId": "4016718891468"
+  },
+  {
+   "homeWinPercentage": 0.9267,
+   "tiePercentage": 0.0,
+   "playId": "4016718891499"
+  }
+ ]
+}
