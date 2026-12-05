@@ -1,0 +1,48 @@
+[project]
+name = "autopsy"
+version = "0.1.0"
+description = "Game Autopsy: pivotal-moment detection and counterfactual simulation for sports games"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "duckdb",
+  "pyarrow",
+  "pydantic>=2",
+  "httpx",
+  "typer",
+  "numpy",
+  "scikit-learn>=1.9.1",
+  "joblib>=1.6.0",
+]
+
+[project.scripts]
+autopsy = "autopsy.cli:app"
+
+[dependency-groups]
+dev = ["pytest", "pytest-cov", "ruff", "mypy"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autopsy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not network and not slow'"
+markers = [
+    "network: hits real network sources (skipped by default)",
+    "slow: loads the fitted models and runs them (~50 s total); run with `pytest -m slow`",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "joblib", "pyarrow.*", "scipy.*", "threadpoolctl"]
+ignore_missing_imports = true
