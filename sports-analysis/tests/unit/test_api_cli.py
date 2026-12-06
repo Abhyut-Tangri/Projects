@@ -271,3 +271,18 @@ def test_golden_timeouts(cli_engine) -> None:  # type: ignore[no-untyped-def]
 def test_golden_report(cli_engine) -> None:  # type: ignore[no-untyped-def]
     out = cli_engine.invoke(cli.app, ["report", "2023_01_DET_KC", "--top", "5"]).output
     _golden("report_det_kc.txt", out)
+
+
+def test_recomputation_without_the_cache_gives_identical_numbers(
+    engine: Engine, decision, tmp_path
+) -> None:  # type: ignore[no-untyped-def]
+    """Parity must not depend on the cache: two cold engines compute the same numbers."""
+    from dataclasses import replace
+
+    a = replace(engine, cache_dir=tmp_path / "a", _params={})
+    b = replace(engine, cache_dir=tmp_path / "b", _params={})
+    args = (GID, decision["play_index"], decision["alternatives"][0], 500, 9, 2)
+    ra, rb = a.whatif(*args), b.whatif(*args)
+    assert ra["cached"] is False and rb["cached"] is False and ra == rb
+    ta, tb = a.timeouts(GID, False, 400, 3, 0), b.timeouts(GID, False, 400, 3, 0)
+    assert ta == tb
