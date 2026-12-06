@@ -1,0 +1,10 @@
+clock  team caller   did       call - no call (80% interval)   clock saved
+4:00  KC   offense  call      +1.0 pts [-2.5, +4.8]   22.3 s   reduced
+1:07  KC   offense  call      -1.2 pts [-4.3, +2.2]   22.1 s   LOW CONFIDENCE
+0:29  DET  offense  call      +1.7 pts [-1.4, +4.8]   23.6 s   LOW CONFIDENCE
+0:22  DET  offense  call      -2.4 pts [-5.3, +0.4]   23.0 s   LOW CONFIDENCE
+1:53  KC   defense  call      +0.0 pts [+0.0, +0.0]   23.6 s   LOW CONFIDENCE
+1:47  KC   defense  call      +0.0 pts [+0.0, +0.0]   23.0 s   LOW CONFIDENCE
+1:42  KC   defense  call      +0.0 pts [+0.0, +0.0]   23.1 s   LOW CONFIDENCE
+Model-based estimate from simulated games, not an observation. 600 simulated games per option (seed 2).
+Intervals understate uncertainty (call/timeout/clock models are not resampled). These decisions are not counted in per-team shortcoming totals.

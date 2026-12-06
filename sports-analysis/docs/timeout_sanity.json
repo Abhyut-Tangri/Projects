@@ -1,0 +1,704 @@
+[
+ {
+  "category": "A defense stops clock while leader runs (last 2 min)",
+  "game": "nfl:2023_02_KC_JAX",
+  "team": "JAX",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 98.0,
+  "margin_decider_view": 8.0,
+  "delta_pts": 0.0,
+  "mc_ci80": [
+   -0.03333333333333333,
+   0.03333333333333333
+  ],
+  "param_mean_pts": -0.04791666666666666,
+  "param_ci80": [
+   -0.08666666666666667,
+   0.004999999999999997
+  ],
+  "param_ci95": [
+   -0.12166666666666667,
+   0.013750000000000004
+  ],
+  "clock_saved_s": 26.445166666666665,
+  "wp_call": 0.04166666666666667,
+  "wp_no_call": 0.04166666666666667
+ },
+ {
+  "category": "A defense stops clock while leader runs (last 2 min)",
+  "game": "nfl:2023_01_JAX_IND",
+  "team": "IND",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 69.0,
+  "margin_decider_view": 7.0,
+  "delta_pts": -0.14166666666666666,
+  "mc_ci80": [
+   -1.080833333333333,
+   0.6925
+  ],
+  "param_mean_pts": -0.20833333333333337,
+  "param_ci80": [
+   -1.8016666666666667,
+   1.0366666666666666
+  ],
+  "param_ci95": [
+   -1.862916666666667,
+   1.2466666666666668
+  ],
+  "clock_saved_s": 17.3875,
+  "wp_call": 21.491666666666667,
+  "wp_no_call": 21.633333333333333
+ },
+ {
+  "category": "A defense stops clock while leader runs (last 2 min)",
+  "game": "nfl:2023_05_NYG_MIA",
+  "team": "NYG",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 72.0,
+  "margin_decider_view": 15.0,
+  "delta_pts": 0.008333333333333333,
+  "mc_ci80": [
+   0.0,
+   0.016666666666666666
+  ],
+  "param_mean_pts": 0.010416666666666666,
+  "param_ci80": [
+   0.0,
+   0.021666666666666664
+  ],
+  "param_ci95": [
+   0.0,
+   0.030416666666666668
+  ],
+  "clock_saved_s": 26.360833333333332,
+  "wp_call": 0.008333333333333333,
+  "wp_no_call": 0.0
+ },
+ {
+  "category": "A defense stops clock while leader runs (last 2 min)",
+  "game": "nfl:2023_09_NYG_LV",
+  "team": "NYG",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 93.0,
+  "margin_decider_view": 21.0,
+  "delta_pts": -0.16666666666666669,
+  "mc_ci80": [
+   -0.33333333333333337,
+   0.03333333333333333
+  ],
+  "param_mean_pts": 0.010416666666666666,
+  "param_ci80": [
+   -0.11666666666666668,
+   0.12166666666666667
+  ],
+  "param_ci95": [
+   -0.11666666666666668,
+   0.13041666666666665
+  ],
+  "clock_saved_s": 17.202833333333334,
+  "wp_call": 0.6666666666666667,
+  "wp_no_call": 0.8333333333333334
+ },
+ {
+  "category": "A defense stops clock while leader runs (last 2 min)",
+  "game": "nfl:2023_06_MIN_CHI",
+  "team": "CHI",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 105.0,
+  "margin_decider_view": 6.0,
+  "delta_pts": 0.8083333333333333,
+  "mc_ci80": [
+   0.27499999999999997,
+   1.2
+  ],
+  "param_mean_pts": 0.25416666666666665,
+  "param_ci80": [
+   -0.31666666666666665,
+   0.8166666666666665
+  ],
+  "param_ci95": [
+   -0.49166666666666664,
+   1.166666666666667
+  ],
+  "clock_saved_s": 25.4755,
+  "wp_call": 4.408333333333333,
+  "wp_no_call": 3.5999999999999996
+ },
+ {
+  "category": "A defense stops clock while leader runs (last 2 min)",
+  "game": "nfl:2023_12_TB_IND",
+  "team": "TB",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 84.0,
+  "margin_decider_view": 7.0,
+  "delta_pts": 0.10833333333333332,
+  "mc_ci80": [
+   -0.05833333333333334,
+   0.3016666666666666
+  ],
+  "param_mean_pts": 0.1479166666666667,
+  "param_ci80": [
+   -0.031666666666666655,
+   0.29166666666666663
+  ],
+  "param_ci95": [
+   -0.14541666666666667,
+   0.4229166666666668
+  ],
+  "clock_saved_s": 25.040166666666668,
+  "wp_call": 0.9333333333333335,
+  "wp_no_call": 0.8250000000000001
+ },
+ {
+  "category": "A defense stops clock while leader runs (last 2 min)",
+  "game": "nfl:2023_16_GB_CAR",
+  "team": "CAR",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 113.0,
+  "margin_decider_view": 6.0,
+  "delta_pts": -1.7500000000000002,
+  "mc_ci80": [
+   -2.805833333333333,
+   -0.8225000000000001
+  ],
+  "param_mean_pts": -0.02916666666666671,
+  "param_ci80": [
+   -1.085,
+   0.9316666666666664
+  ],
+  "param_ci95": [
+   -1.40875,
+   1.8329166666666667
+  ],
+  "clock_saved_s": 17.494833333333332,
+  "wp_call": 18.691666666666666,
+  "wp_no_call": 20.441666666666666
+ },
+ {
+  "category": "B trailing offense calls after in-bounds play (last 2 min)",
+  "game": "nfl:2023_11_CHI_DET",
+  "team": "DET",
+  "caller": "offense",
+  "actual": "call",
+  "clock_in_half": 39.0,
+  "margin_decider_view": -3.0,
+  "delta_pts": 0.625,
+  "mc_ci80": [
+   -0.5399999999999998,
+   1.6183333333333332
+  ],
+  "param_mean_pts": 1.70625,
+  "param_ci80": [
+   0.6533333333333333,
+   3.6316666666666664
+  ],
+  "param_ci95": [
+   0.42583333333333334,
+   3.920416666666667
+  ],
+  "clock_saved_s": 8.336666666666666,
+  "wp_call": 53.36666666666666,
+  "wp_no_call": 52.74166666666667
+ },
+ {
+  "category": "B trailing offense calls after in-bounds play (last 2 min)",
+  "game": "nfl:2023_14_TB_ATL",
+  "team": "ATL",
+  "caller": "offense",
+  "actual": "call",
+  "clock_in_half": 3.0,
+  "margin_decider_view": -2.0,
+  "delta_pts": 3.5583333333333336,
+  "mc_ci80": [
+   2.4325,
+   4.6258333333333335
+  ],
+  "param_mean_pts": 3.102083333333333,
+  "param_ci80": [
+   1.555,
+   4.178333333333333
+  ],
+  "param_ci95": [
+   1.0387499999999998,
+   4.869583333333334
+  ],
+  "clock_saved_s": 7.6095,
+  "wp_call": 50.608333333333334,
+  "wp_no_call": 47.05
+ },
+ {
+  "category": "B trailing offense calls after in-bounds play (last 2 min)",
+  "game": "nfl:2023_18_NYJ_NE",
+  "team": "NE",
+  "caller": "offense",
+  "actual": "call",
+  "clock_in_half": 50.0,
+  "margin_decider_view": -14.0,
+  "delta_pts": -0.016666666666666666,
+  "mc_ci80": [
+   -0.04166666666666667,
+   0.008333333333333333
+  ],
+  "param_mean_pts": 0.00625,
+  "param_ci80": [
+   -0.004999999999999999,
+   0.021666666666666664
+  ],
+  "param_ci95": [
+   -0.013749999999999998,
+   0.030416666666666668
+  ],
+  "clock_saved_s": 12.074166666666667,
+  "wp_call": 0.016666666666666666,
+  "wp_no_call": 0.03333333333333333
+ },
+ {
+  "category": "B trailing offense calls after in-bounds play (last 2 min)",
+  "game": "nfl:2023_11_MIN_DEN",
+  "team": "DEN",
+  "caller": "offense",
+  "actual": "call",
+  "clock_in_half": 17.0,
+  "margin_decider_view": -4.0,
+  "delta_pts": 2.9749999999999996,
+  "mc_ci80": [
+   1.6741666666666668,
+   3.8691666666666666
+  ],
+  "param_mean_pts": 1.2354166666666666,
+  "param_ci80": [
+   0.0716666666666667,
+   2.6866666666666665
+  ],
+  "param_ci95": [
+   -0.09458333333333334,
+   2.984166666666667
+  ],
+  "clock_saved_s": 7.166166666666666,
+  "wp_call": 42.99166666666667,
+  "wp_no_call": 40.016666666666666
+ },
+ {
+  "category": "B trailing offense calls after in-bounds play (last 2 min)",
+  "game": "nfl:2023_12_CAR_TEN",
+  "team": "CAR",
+  "caller": "offense",
+  "actual": "call",
+  "clock_in_half": 43.0,
+  "margin_decider_view": -11.0,
+  "delta_pts": -0.5916666666666667,
+  "mc_ci80": [
+   -1.4425,
+   0.2799999999999997
+  ],
+  "param_mean_pts": -0.19375000000000003,
+  "param_ci80": [
+   -0.8966666666666666,
+   0.6299999999999999
+  ],
+  "param_ci95": [
+   -1.1241666666666668,
+   0.7699999999999999
+  ],
+  "clock_saved_s": 5.873666666666667,
+  "wp_call": 18.09166666666667,
+  "wp_no_call": 18.683333333333334
+ },
+ {
+  "category": "B trailing offense calls after in-bounds play (last 2 min)",
+  "game": "nfl:2023_10_NYG_DAL",
+  "team": "NYG",
+  "caller": "offense",
+  "actual": "call",
+  "clock_in_half": 20.0,
+  "margin_decider_view": -39.0,
+  "delta_pts": 0.0,
+  "mc_ci80": [
+   0.0,
+   0.0
+  ],
+  "param_mean_pts": 0,
+  "param_ci80": [
+   0.0,
+   0.0
+  ],
+  "param_ci95": [
+   0.0,
+   0.0
+  ],
+  "clock_saved_s": 7.6625,
+  "wp_call": 0.0,
+  "wp_no_call": 0.0
+ },
+ {
+  "category": "B trailing offense calls after in-bounds play (last 2 min)",
+  "game": "nfl:2023_18_SEA_ARI",
+  "team": "ARI",
+  "caller": "offense",
+  "actual": "call",
+  "clock_in_half": 38.0,
+  "margin_decider_view": -1.0,
+  "delta_pts": 0.9916666666666667,
+  "mc_ci80": [
+   0.08083333333333338,
+   2.1599999999999997
+  ],
+  "param_mean_pts": 1.3125,
+  "param_ci80": [
+   -0.18166666666666656,
+   3.09
+  ],
+  "param_ci95": [
+   -1.0829166666666665,
+   3.335
+  ],
+  "clock_saved_s": 2.3528333333333333,
+  "wp_call": 26.39166666666667,
+  "wp_no_call": 25.4
+ },
+ {
+  "category": "C timeout after incomplete pass (clock already stopped)",
+  "game": "nfl:2023_01_HOU_BAL",
+  "team": "BAL",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 25.0,
+  "margin_decider_view": -4.0,
+  "delta_pts": -0.4416666666666667,
+  "mc_ci80": [
+   -1.6283333333333334,
+   0.75
+  ],
+  "param_mean_pts": -0.08958333333333335,
+  "param_ci80": [
+   -1.3633333333333335,
+   1.7766666666666664
+  ],
+  "param_ci95": [
+   -1.7658333333333331,
+   2.406666666666667
+  ],
+  "clock_saved_s": 0.0,
+  "wp_call": 55.55,
+  "wp_no_call": 55.99166666666666
+ },
+ {
+  "category": "C timeout after incomplete pass (clock already stopped)",
+  "game": "nfl:2023_15_BAL_JAX",
+  "team": "BAL",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 204.0,
+  "margin_decider_view": -16.0,
+  "delta_pts": -0.05,
+  "mc_ci80": [
+   -0.19166666666666665,
+   0.075
+  ],
+  "param_mean_pts": -0.008333333333333337,
+  "param_ci80": [
+   -0.13,
+   0.09166666666666666
+  ],
+  "param_ci95": [
+   -0.1825,
+   0.13541666666666669
+  ],
+  "clock_saved_s": 0.0,
+  "wp_call": 99.51666666666667,
+  "wp_no_call": 99.56666666666666
+ },
+ {
+  "category": "C timeout after incomplete pass (clock already stopped)",
+  "game": "nfl:2023_15_HOU_TEN",
+  "team": "TEN",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 4.0,
+  "margin_decider_view": -0.0,
+  "delta_pts": -0.03333333333333333,
+  "mc_ci80": [
+   -0.14166666666666666,
+   0.09166666666666666
+  ],
+  "param_mean_pts": 0.002083333333333334,
+  "param_ci80": [
+   -0.12166666666666667,
+   0.08833333333333333
+  ],
+  "param_ci95": [
+   -0.13041666666666665,
+   0.09708333333333334
+  ],
+  "clock_saved_s": 0.9061666666666667,
+  "wp_call": 49.61666666666667,
+  "wp_no_call": 49.65
+ },
+ {
+  "category": "C timeout after incomplete pass (clock already stopped)",
+  "game": "nfl:2023_17_GB_MIN",
+  "team": "GB",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 240.0,
+  "margin_decider_view": -23.0,
+  "delta_pts": -0.016666666666666666,
+  "mc_ci80": [
+   -0.03333333333333333,
+   0.0
+  ],
+  "param_mean_pts": -0.016666666666666666,
+  "param_ci80": [
+   -0.055,
+   0.021666666666666664
+  ],
+  "param_ci95": [
+   -0.06374999999999999,
+   0.030416666666666668
+  ],
+  "clock_saved_s": 0.0,
+  "wp_call": 99.98333333333333,
+  "wp_no_call": 100.0
+ },
+ {
+  "category": "C timeout after incomplete pass (clock already stopped)",
+  "game": "nfl:2023_11_MIN_DEN",
+  "team": "MIN",
+  "caller": "defense",
+  "actual": "call",
+  "clock_in_half": 11.0,
+  "margin_decider_view": -4.0,
+  "delta_pts": -0.6583333333333333,
+  "mc_ci80": [
+   -1.833333333333333,
+   0.5274999999999999
+  ],
+  "param_mean_pts": -0.7166666666666667,
+  "param_ci80": [
+   -1.4716666666666667,
+   0.22833333333333308
+  ],
+  "param_ci95": [
+   -1.8304166666666666,
+   0.8320833333333336
+  ],
+  "clock_saved_s": 0.0,
+  "wp_call": 57.85,
+  "wp_no_call": 58.508333333333326
+ },
+ {
+  "category": "D missed: trailing team could have stopped the clock (last 2 min)",
+  "game": "nfl:2023_09_SEA_BAL",
+  "team": "SEA",
+  "caller": "defense",
+  "actual": "no_call",
+  "clock_in_half": 120.0,
+  "margin_decider_view": 34.0,
+  "delta_pts": 0.0,
+  "mc_ci80": [
+   0.0,
+   0.0
+  ],
+  "param_mean_pts": 0,
+  "param_ci80": [
+   0.0,
+   0.0
+  ],
+  "param_ci95": [
+   0.0,
+   0.0
+  ],
+  "clock_saved_s": 19.2565,
+  "wp_call": 0.0,
+  "wp_no_call": 0.0
+ },
+ {
+  "category": "D missed: trailing team could have stopped the clock (last 2 min)",
+  "game": "nfl:2023_02_MIA_NE",
+  "team": "NE",
+  "caller": "offense",
+  "actual": "no_call",
+  "clock_in_half": 120.0,
+  "margin_decider_view": -10.0,
+  "delta_pts": 0.6916666666666667,
+  "mc_ci80": [
+   -0.30166666666666664,
+   1.5683333333333331
+  ],
+  "param_mean_pts": -0.8645833333333334,
+  "param_ci80": [
+   -1.645,
+   -0.09166666666666669
+  ],
+  "param_ci95": [
+   -1.7237500000000003,
+   -0.047916666666666656
+  ],
+  "clock_saved_s": 3.7178333333333335,
+  "wp_call": 24.741666666666667,
+  "wp_no_call": 24.05
+ },
+ {
+  "category": "D missed: trailing team could have stopped the clock (last 2 min)",
+  "game": "nfl:2023_01_LA_SEA",
+  "team": "SEA",
+  "caller": "defense",
+  "actual": "no_call",
+  "clock_in_half": 120.0,
+  "margin_decider_view": 14.0,
+  "delta_pts": 0.0,
+  "mc_ci80": [
+   0.0,
+   0.0
+  ],
+  "param_mean_pts": -0.0041666666666666675,
+  "param_ci80": [
+   -0.016666666666666666,
+   0.004999999999999997
+  ],
+  "param_ci95": [
+   -0.016666666666666666,
+   0.013750000000000004
+  ],
+  "clock_saved_s": 13.516166666666667,
+  "wp_call": 0.0,
+  "wp_no_call": 0.0
+ },
+ {
+  "category": "D missed: trailing team could have stopped the clock (last 2 min)",
+  "game": "nfl:2023_08_CIN_SF",
+  "team": "SF",
+  "caller": "defense",
+  "actual": "no_call",
+  "clock_in_half": 120.0,
+  "margin_decider_view": 4.0,
+  "delta_pts": -0.525,
+  "mc_ci80": [
+   -1.5833333333333335,
+   0.4291666666666665
+  ],
+  "param_mean_pts": 0.7270833333333333,
+  "param_ci80": [
+   0.023333333333333355,
+   1.5583333333333331
+  ],
+  "param_ci95": [
+   -0.08166666666666667,
+   2.5645833333333337
+  ],
+  "clock_saved_s": 26.299833333333332,
+  "wp_call": 26.858333333333334,
+  "wp_no_call": 27.383333333333333
+ },
+ {
+  "category": "D missed: trailing team could have stopped the clock (last 2 min)",
+  "game": "nfl:2023_05_TEN_IND",
+  "team": "TEN",
+  "caller": "defense",
+  "actual": "no_call",
+  "clock_in_half": 82.0,
+  "margin_decider_view": 4.0,
+  "delta_pts": -0.6916666666666667,
+  "mc_ci80": [
+   -1.5675,
+   0.4599999999999999
+  ],
+  "param_mean_pts": 0.01249999999999999,
+  "param_ci80": [
+   -0.6366666666666666,
+   0.7499999999999999
+  ],
+  "param_ci95": [
+   -0.9341666666666667,
+   0.9249999999999999
+  ],
+  "clock_saved_s": 17.373333333333335,
+  "wp_call": 25.324999999999996,
+  "wp_no_call": 26.016666666666666
+ },
+ {
+  "category": "D missed: trailing team could have stopped the clock (last 2 min)",
+  "game": "nfl:2023_08_LA_DAL",
+  "team": "LA",
+  "caller": "offense",
+  "actual": "no_call",
+  "clock_in_half": 19.0,
+  "margin_decider_view": -30.0,
+  "delta_pts": 0.05,
+  "mc_ci80": [
+   -0.20083333333333334,
+   0.26749999999999996
+  ],
+  "param_mean_pts": -0.14375,
+  "param_ci80": [
+   -0.2383333333333333,
+   -0.01833333333333334
+  ],
+  "param_ci95": [
+   -0.33458333333333334,
+   0.007916666666666674
+  ],
+  "clock_saved_s": 8.316166666666666,
+  "wp_call": 1.3666666666666667,
+  "wp_no_call": 1.3166666666666667
+ },
+ {
+  "category": "D missed: trailing team could have stopped the clock (last 2 min)",
+  "game": "nfl:2023_01_BUF_NYJ",
+  "team": "NYJ",
+  "caller": "defense",
+  "actual": "no_call",
+  "clock_in_half": 84.0,
+  "margin_decider_view": 7.0,
+  "delta_pts": -0.1,
+  "mc_ci80": [
+   -1.0,
+   0.6033333333333332
+  ],
+  "param_mean_pts": -0.23541666666666666,
+  "param_ci80": [
+   -1.125,
+   0.4483333333333333
+  ],
+  "param_ci95": [
+   -1.34375,
+   0.5620833333333334
+  ],
+  "clock_saved_s": 16.891666666666666,
+  "wp_call": 17.575,
+  "wp_no_call": 17.675
+ },
+ {
+  "category": "D missed: trailing team could have stopped the clock (last 2 min)",
+  "game": "nfl:2023_11_ARI_HOU",
+  "team": "ARI",
+  "caller": "offense",
+  "actual": "no_call",
+  "clock_in_half": 120.0,
+  "margin_decider_view": -5.0,
+  "delta_pts": -0.3,
+  "mc_ci80": [
+   -1.4358333333333333,
+   0.6591666666666667
+  ],
+  "param_mean_pts": -0.35416666666666674,
+  "param_ci80": [
+   -1.925,
+   1.0516666666666665
+  ],
+  "param_ci95": [
+   -2.31875,
+   1.5504166666666668
+  ],
+  "clock_saved_s": 4.653333333333333,
+  "wp_call": 37.7,
+  "wp_no_call": 38.0
+ }
+]

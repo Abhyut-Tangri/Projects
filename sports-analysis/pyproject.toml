@@ -12,6 +12,8 @@ dependencies = [
   "numpy",
   "scikit-learn>=1.9.1",
   "joblib>=1.6.0",
+  "fastapi>=0.165.2",
+  "uvicorn>=0.55.0",
 ]
 
 [project.scripts]

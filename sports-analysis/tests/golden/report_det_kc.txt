@@ -1,0 +1,24 @@
+DET @ KC  21-20  (season 2023, week 1)
+WP is the home team's win probability; swing = change from this one play.
+
+TOP 5 PLAYS BY WIN-PROBABILITY SWING
+   Q4 7:11   DET  41.8 pts  WP   92% ->   50%  (7:11) 5-D.Montgomery up the middle for 8 yards, TOUCHDOWN.
+   Q4 0:37   DET  39.0 pts  WP   39% ->    0%  (:37) 16-J.Goff kneels to KC 23 for -1 yards.
+   Q2 0:37    KC  31.4 pts  WP   50% ->   81%  (:37) (Shotgun) 15-P.Mahomes pass short right to 81-B.Bell for 4 yards
+  Q3 11:04   DET  30.5 pts  WP   87% ->   57%  (11:04) (Shotgun) 15-P.Mahomes pass short right intended for 19-K.Tone
+   Q3 2:14    KC  23.2 pts  WP   50% ->   73%  (2:14) 7-H.Butker 35 yard field goal is GOOD, Center-41-J.Winchester, 
+
+MOMENTUM RUNS (3+ consecutive drives shifting WP the same way, >=20 pts total)
+  none
+
+HIGHEST-LEVERAGE DECISION POINTS (detected only, not yet judged)
+  Q1 14:21   DET fourth_down: punt  leverage 0.0x  (4th&3 at 68)
+  Q1 10:58    KC fourth_down: punt  leverage 0.0x  (4th&3 at 62)
+   Q1 9:27   DET fourth_down: go  leverage 0.0x  (4th&2 at 83)
+   Q2 3:54    KC fourth_down: punt  leverage 0.0x  (4th&5 at 88)
+   Q2 2:13   DET fourth_down: punt  leverage 0.0x  (4th&8 at 57)
+   Q2 0:10   DET clock: qb_spike  leverage 0.0x
+   Q2 0:03   DET fourth_down: go  leverage 0.0x  (4th&10 at 58)
+  Q3 13:01    KC fourth_down: punt  leverage 0.0x  (4th&8 at 61)
+  Q3 11:52   DET fourth_down: punt  leverage 0.0x  (4th&6 at 89)
+   Q3 8:48    KC fourth_down: punt  leverage 0.0x  (4th&4 at 59)
