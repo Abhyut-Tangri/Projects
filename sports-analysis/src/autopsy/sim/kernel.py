@@ -102,7 +102,7 @@ class Kernel:
     # and the elapsed-time pool by secs bucket. None disables kneels (e.g. in toy kernels).
     kneel_p: np.ndarray | None = None
     kneel_el: dict[int, np.ndarray] | None = None
-    # per play: a timeout was charged between this snap and the next (None: not modeled)
+    # per play: 0 none / 1 offense / 2 defense timeout between this snap and the next (None: off)
     to_used: np.ndarray | None = None
 
     def kneel_prob(
@@ -132,7 +132,7 @@ class Kernel:
         k = fine_id(down, ytg, yl, mode)
         j = self.start[k] + (rng.random(len(k)) * self.length[k]).astype(int)
         i = self.pool[j]
-        used = self.to_used[i] if self.to_used is not None else np.zeros(len(i), dtype=bool)
+        used = self.to_used[i] if self.to_used is not None else np.zeros(len(i), dtype=np.int8)
         return self.yards[i], self.elapsed[i], self.turnover[i], self.td[i], used
 
     def fourth_choice(
@@ -182,9 +182,18 @@ def fit_kernel(
     yards = np.where(turnover, 0.0, r.yards_gained[idx])
     trail = trail_has_timeout(X[idx, 0], X[idx, 5], X[idx, 6])
     mode = mode_of(X[idx, 0], X[idx, 1], trail)
-    # a timeout row between this snap and the next one (rows i+1 .. nxt-1)
-    tcum = np.cumsum(r.kind == "timeout")
-    to_used = np.where(nx[keep] >= 0, tcum[np.maximum(nx[keep] - 1, 0)] - tcum[idx] > 0, False)
+    # who called a timeout between this snap and the next: from the change in each team's count
+    # (counts are right at every snap in every season; timeout ROWS are listed late from 2022)
+    nk = np.maximum(nx[keep], 0)
+    same_poss = r.posteam_is_home[idx] == r.posteam_is_home[nk]
+    off_next = np.where(same_poss, X[nk, 5], X[nk, 6])
+    def_next = np.where(same_poss, X[nk, 6], X[nk, 5])
+    u_off = (X[idx, 5] - off_next) > 0
+    u_def = (X[idx, 6] - def_next) > 0
+    to_used = np.where(
+        nx[keep] < 0, 0, np.where(u_off & u_def, 0, np.where(u_off, 1, np.where(u_def, 2, 0)))
+    )
+    to_used = to_used.astype(np.int8)
     fid = fine_id(X[idx, 2], X[idx, 3], X[idx, 4], mode)
 
     # coarser fallbacks for sparse cells

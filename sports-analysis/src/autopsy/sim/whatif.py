@@ -60,6 +60,25 @@ class WhatIfResult:
     param_p_alt_better: float | None = None  # share of parameter draws where the alternative wins
     param_wp_alt_ci95: tuple[float, float] | None = None
 
+    @property
+    def late_game_caveat(self) -> str | None:
+        """Label for decisions in the last ten minutes of a half, where the simulator's late-game
+        behavior model is used (docs/late-game-model.md): lowest confidence under 3 minutes."""
+        in_half = self.state.secs - 1800.0 if self.state.secs > 1800.0 else self.state.secs
+        if in_half <= 180.0:
+            return (
+                "LOW CONFIDENCE: under 3 minutes left in the half. Late-game behavior is the "
+                "simulator's weakest region (trailing teams ~1.6 pts too pessimistic vs the WP "
+                "model) and parameter intervals UNDERSTATE uncertainty: the call, timeout and "
+                "clock models are not resampled."
+            )
+        if in_half <= 600.0:
+            return (
+                "Late in a half: parameter intervals understate uncertainty (the late-game call, "
+                "timeout and clock models are not resampled)."
+            )
+        return None
+
 
 def _decision_at(
     con: duckdb.DuckDBPyConnection, game_id: str, play_index: int

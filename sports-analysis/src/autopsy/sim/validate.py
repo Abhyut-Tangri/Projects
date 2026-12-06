@@ -260,6 +260,17 @@ def validate_late(
         "end_of_first_half": gs > 1800,
     }
     return {
+        "_arrays": {
+            "pdiff": d,
+            "secs": gs,
+            "in_half": ih,
+            "down": X[pick, 2],
+            "to_pos": to_p,
+            "to_def": to_d,
+            "sim": S,
+            "wp": W,
+            "outcome": Y,
+        },
         "season": season,
         "window_in_half_secs": list(window),
         "trials_per_state": trials,
