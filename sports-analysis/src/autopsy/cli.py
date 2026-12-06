@@ -377,15 +377,41 @@ def fit_kernel_cmd(
     typer.echo(f"saved {out}: {k.meta}")
 
 
-def _load_sim(models_dir: Path):  # type: ignore[no-untyped-def]
+def _load_sim(models_dir: Path, late: bool = True):  # type: ignore[no-untyped-def]
     from autopsy.decisions.outcomes import OutcomeModels
     from autopsy.sim.game import Simulator
     from autopsy.sim.kernel import Kernel
+    from autopsy.sim.lategame import LateGameModel
 
+    lm = None
+    if late and (models_dir / "late_v1.joblib").exists():
+        lm = LateGameModel.load(models_dir / "late_v1.joblib")
     return Simulator(
         Kernel.load(models_dir / "kernel_v1.joblib"),
         OutcomeModels.load(models_dir / "outcomes_v2.joblib"),
+        lm,
     )
+
+
+@app.command("fit-late")
+def fit_late_cmd(
+    db: DbOpt = Path("data/autopsy.duckdb"),
+    models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
+    max_season: Annotated[int, typer.Option(help="last training season")] = 2022,
+    out: Annotated[Path, typer.Option()] = Path("docs/late_model_fit.json"),
+) -> None:
+    """Fit the pooled late-game behavior model and score it on the next season."""
+    import json
+
+    from autopsy.analytics.rows import load_rows
+    from autopsy.sim.late_eval import evaluate_late_model
+    from autopsy.sim.lategame import fit_late
+
+    r = load_rows(connect(db), 2010, max_season + 1)
+    model = fit_late(r, max_season)
+    model.save(models_dir / "late_v1.joblib")
+    out.write_text(json.dumps(evaluate_late_model(model, r, max_season + 1), indent=1))
+    typer.echo(f"wrote {models_dir / 'late_v1.joblib'} and {out}")
 
 
 @app.command("validate-sim")
@@ -415,6 +441,34 @@ def validate_sim_cmd(
     typer.echo(f"wrote {out}")
 
 
+@app.command("validate-late")
+def validate_late_cmd(
+    season: Annotated[int, typer.Option()] = 2023,
+    states: Annotated[int, typer.Option(help="late-game states to simulate from")] = 2400,
+    trials: Annotated[int, typer.Option(help="simulated games per state")] = 1000,
+    out: Annotated[Path, typer.Option()] = Path("docs/late_validation.json"),
+    db: DbOpt = Path("data/autopsy.duckdb"),
+    models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
+    late: Annotated[bool, typer.Option(help="use the pooled late-game model")] = True,
+) -> None:
+    """Late-game accuracy of the simulator, split by trailing / leading team."""
+    import json
+
+    from autopsy.analytics.wp_model import WPModel
+    from autopsy.sim.validate import validate_late
+
+    res = validate_late(
+        connect(db),
+        _load_sim(models_dir, late),
+        WPModel.load(models_dir / "wp_v2.joblib"),
+        season,
+        states,
+        trials,
+    )
+    out.write_text(json.dumps(res, indent=2))
+    typer.echo(f"wrote {out}")
+
+
 @app.command()
 def whatif(
     game_id: Annotated[str, typer.Argument(help="e.g. 2023_01_DET_KC")],
@@ -434,11 +488,12 @@ def whatif(
     from autopsy.sim.whatif import whatif as run_whatif
 
     con = connect(db)
+    sim = _load_sim(models_dir)
     params = None
     if param_draws > 0:
         om = OutcomeModels.load(models_dir / "outcomes_v2.joblib")
-        params = bootstrap_params(con, om, param_draws, seed)
-    r = run_whatif(con, _load_sim(models_dir), game_id, play, decision, n, seed, params=params)
+        params = bootstrap_params(con, om, param_draws, seed, late=sim.late)
+    r = run_whatif(con, sim, game_id, play, decision, n, seed, params=params)
     s = r.state
     typer.echo(
         f"{r.team}: 4th & {s.ytg:.0f} at yardline {s.yl:.0f}, margin {s.score_diff:+.0f}, "

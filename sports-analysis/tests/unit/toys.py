@@ -65,3 +65,61 @@ def toy_kernel():  # type: ignore[no-untyped-def]
         td=np.zeros(m, dtype=bool),
         policy=policy,
     )
+
+
+def toy_late():  # type: ignore[no-untyped-def]
+    """A small late-game behavior model fitted on synthetic plays with built-in structure:
+    leaders who can kneel the half out mostly kneel; trailing teams in the last minute often spike
+    or throw; nobody calls a timeout they do not have."""
+    from autopsy.sim.lategame import (
+        INCOMPLETE,
+        KNEEL,
+        PASS_IN,
+        PASS_OOB,
+        RUN_IN,
+        SPIKE,
+        LateData,
+        fit_late_data,
+        late_features,
+    )
+
+    rng = np.random.default_rng(3)
+    n = 6000
+    pdiff = rng.integers(-14, 15, n).astype(float)
+    in_half = rng.integers(1, 301, n).astype(float)
+    second = rng.random(n) < 0.5
+    pto, dto = rng.integers(0, 4, n).astype(float), rng.integers(0, 4, n).astype(float)
+    down = rng.integers(1, 5, n).astype(float)
+    ytg = rng.integers(1, 12, n).astype(float)
+    yl = rng.integers(5, 95, n).astype(float)
+    F = late_features(pdiff, in_half, second, pto, dto, down, ytg, yl)
+    can = F[:, 8] <= 0
+    u = rng.random(n)
+    cls = np.where(
+        u < 0.45, RUN_IN, np.where(u < 0.75, PASS_IN, np.where(u < 0.9, INCOMPLETE, PASS_OOB))
+    )
+    cls = np.where((pdiff > 0) & can & (down <= 3) & (rng.random(n) < 0.9), KNEEL, cls)
+    cls = np.where((pdiff < 0) & (in_half < 40) & (down <= 3) & (rng.random(n) < 0.3), SPIKE, cls)
+    yards = np.where(
+        np.isin(cls, (KNEEL, SPIKE, INCOMPLETE)), 0.0, rng.choice([-2.0, 0, 3, 5, 8, 14], n)
+    )
+    el = np.where(
+        np.isin(cls, (INCOMPLETE, SPIKE)), 5.0, np.where(cls == KNEEL, 38.0, 28.0)
+    ) + rng.normal(0, 2, n)
+    el = np.clip(el, 1.0, 60.0)
+    to = np.where(rng.random(n) < 0.08, rng.integers(1, 3, n), 0)
+    to = np.where((to == 1) & (pto == 0), 0, np.where((to == 2) & (dto == 0), 0, to))
+    d = LateData(
+        idx=np.arange(n),
+        season=np.full(n, 2020),
+        F=F,
+        cls=cls.astype(int),
+        yards=yards,
+        turnover=rng.random(n) < 0.02,
+        td=np.zeros(n, dtype=bool),
+        posture=(pdiff >= 0).astype(int),
+        first_down=yards >= ytg,
+        el=el,
+        to_lab=to.astype(int),
+    )
+    return fit_late_data(d, 2022)

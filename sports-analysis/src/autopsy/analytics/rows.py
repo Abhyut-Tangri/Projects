@@ -17,7 +17,7 @@ SELECT g.season, p.game_id, p.play_index, p.period, p.clock_seconds,
        s.posteam_is_home, s.down, s.ydstogo, s.yardline_100, s.posteam_timeouts,
        s.defteam_timeouts, s.receives_second_half_kickoff,
        s.yards_gained, s.is_touchdown, s.is_interception, s.is_fumble_lost, s.is_no_play,
-       p.is_penalty, g.home_score AS final_home, g.away_score AS final_away, g.status
+       p.is_penalty, p.description, g.home_score AS final_home, g.away_score AS final_away, g.status
 FROM plays p
 JOIN nfl_play_state s USING (game_id, play_index)
 JOIN games g USING (game_id)
@@ -48,6 +48,7 @@ class Rows:
     period: np.ndarray
     kind: np.ndarray
     play_type: np.ndarray
+    description: np.ndarray  # raw play text (object array; may contain None)
     home_score: np.ndarray
     away_score: np.ndarray
     posteam_is_home: np.ndarray  # float: 1 / 0 / NaN
@@ -134,6 +135,7 @@ def load_rows(
         period=period,
         kind=kind,
         play_type=np.asarray(c["play_type"], dtype=object),
+        description=np.asarray(c["description"], dtype=object),
         home_score=hs,
         away_score=as_,
         posteam_is_home=pih,

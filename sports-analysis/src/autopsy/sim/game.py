@@ -16,10 +16,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+from threadpoolctl import threadpool_limits
 
 from autopsy.decisions.framework import HALF_END, State
 from autopsy.decisions.outcomes import OutcomeModels, fg_features
 from autopsy.sim.kernel import Kernel, mode_of
+from autopsy.sim.lategame import APPLY_SECS, KNEEL, LateGameModel, late_features
 
 MAX_STEPS = 400
 FG_MAX_DIST = 66.0
@@ -38,8 +40,13 @@ class SimResult:
 
 
 class Simulator:
-    def __init__(self, kernel: Kernel, om: OutcomeModels) -> None:
-        self.k, self.om = kernel, om
+    def __init__(
+        self, kernel: Kernel, om: OutcomeModels, late: LateGameModel | None = None
+    ) -> None:
+        """``late``: the pooled late-game behavior model, used in the last five minutes of each
+        half for every scrimmage play (calls, kneels, spikes, timeouts, clock). Without it the
+        kernel's per-cell late-game pools and kneel table are used (the earlier design)."""
+        self.k, self.om, self.late = kernel, om, late
         # punt landing spots by punt yardline (1..99) and a per-situation elapsed-time table
         self._punt = {y: om.punt_samples(float(y)) for y in range(1, 100)}
         self._el = {
@@ -69,6 +76,11 @@ class Simulator:
         seed: int = 0,
         first: str | None = None,
     ) -> SimResult:
+        # boosted-tree prediction on small batches is ~5x slower with OpenMP threads than without
+        with threadpool_limits(limits=1):
+            return self._run(s, n, seed, first)
+
+    def _run(self, s: State, n: int, seed: int, first: str | None) -> SimResult:
         rng = np.random.default_rng(seed)
         diff = np.full(n, float(s.score_diff))
         secs = np.full(n, float(s.secs))
@@ -122,7 +134,7 @@ class Simulator:
                     (ch == 1) & (yl[four] < 30) & ~f, np.where(dist <= FG_MAX_DIST, 2, 0), ch
                 )
                 action[four] = ch
-            if self.k.kneel_p is not None:  # leading team late in a half may kneel
+            if self.late is None and self.k.kneel_p is not None:  # kernel kneel table
                 in_half = np.where(secs > HALF_END, secs - HALF_END, secs)
                 cand = live & (down <= 3) & (pdiff > 0) & (in_half <= 300.0) & (action == 0)
                 if cand.any():
@@ -132,7 +144,27 @@ class Simulator:
             forced[live] = False
 
             # ---- scrimmage plays (including go-for-it on 4th down)
-            sc = live & (action == 0)
+            lw = np.zeros(n, dtype=bool)
+            if self.late is not None:
+                in_half = np.where(secs > HALF_END, secs - HALF_END, secs)
+                lw = live & (action == 0) & (in_half > 0) & (in_half <= APPLY_SECS)
+                if lw.any():
+                    self._late_play(
+                        lw,
+                        diff,
+                        secs,
+                        pos,
+                        down,
+                        ytg,
+                        yl,
+                        pdiff,
+                        rng,
+                        tot,
+                        to_dec,
+                        to_opp,
+                        first_half,
+                    )
+            sc = live & (action == 0) & ~lw
             if sc.any():
                 self._scrimmage(
                     sc, diff, secs, pos, down, ytg, yl, pdiff, rng, tot, trail_has, to_dec, to_opp
@@ -177,7 +209,6 @@ class Simulator:
         to_dec: np.ndarray,
         to_opp: np.ndarray,
     ) -> None:
-        om = self.om
         idx = np.flatnonzero(m)
         mode = mode_of(pdiff[idx], secs[idx], trail_has[idx])
         yards, el, turnover, td, used = self.k.sample(down[idx], ytg[idx], yl[idx], mode, rng)
@@ -189,6 +220,72 @@ class Simulator:
             to_dec[ui] = np.where(dec_trails, np.maximum(to_dec[ui] - 1.0, 0.0), to_dec[ui])
             to_opp[ui] = np.where(dec_trails, to_opp[ui], np.maximum(to_opp[ui] - 1.0, 0.0))
         secs[idx] = np.maximum(secs[idx] - el, 0.0)
+        self._apply_play(idx, yards, turnover, td, diff, pos, down, ytg, yl, rng, tot)
+
+    def _late_play(
+        self,
+        m: np.ndarray,
+        diff: np.ndarray,
+        secs: np.ndarray,
+        pos: np.ndarray,
+        down: np.ndarray,
+        ytg: np.ndarray,
+        yl: np.ndarray,
+        pdiff: np.ndarray,
+        rng: np.random.Generator,
+        tot: np.ndarray,
+        to_dec: np.ndarray,
+        to_opp: np.ndarray,
+        first_half: np.ndarray,
+    ) -> None:
+        """One scrimmage play in the last five minutes of a half, from the pooled late-game
+        model: call (run / pass in bounds or out / incomplete / kneel / spike) -> yards ->
+        timeout after the play -> clock used. Rules: timeouts need a timeout left; kneels and
+        spikes need a down to spare; the kneel clock arithmetic enters as a model feature."""
+        late = self.late
+        assert late is not None
+        idx = np.flatnonzero(m)
+        pi = pos[idx]
+        in_half = np.where(secs[idx] > HALF_END, secs[idx] - HALF_END, secs[idx])
+        pto = np.where(pi, to_dec[idx], to_opp[idx])
+        dto = np.where(pi, to_opp[idx], to_dec[idx])
+        F = late_features(
+            pdiff[idx], in_half, ~first_half[idx], pto, dto, down[idx], ytg[idx], yl[idx]
+        )
+        cls = late.draw_class(F, down[idx], in_half, rng)
+        yards, turnover, td = late.draw_play(
+            cls, (pdiff[idx] >= 0).astype(int), down[idx], ytg[idx], yl[idx], rng
+        )
+        yards = np.where(cls == KNEEL, -1.0, yards)  # a kneel loses a yard; a spike gains none
+        new_yl = yl[idx] - yards
+        first_down = (yards >= ytg[idx]) & ~turnover
+        ends = turnover | td | (new_yl <= 0) | (new_yl >= 100)
+        to = late.draw_timeout(F, cls, yards, first_down, ends, rng)
+        el = late.draw_elapsed(F, cls, yards, first_down, ends, to, rng)
+        # a timeout is charged to the team that called it
+        off_to, def_to = to == 1, to == 2
+        dec_off = pi
+        to_dec[idx] -= np.where((off_to & dec_off) | (def_to & ~dec_off), 1.0, 0.0)
+        to_opp[idx] -= np.where((off_to & ~dec_off) | (def_to & dec_off), 1.0, 0.0)
+        secs[idx] = np.maximum(secs[idx] - el, 0.0)
+        self._apply_play(idx, yards, turnover, td, diff, pos, down, ytg, yl, rng, tot)
+
+    def _apply_play(
+        self,
+        idx: np.ndarray,
+        yards: np.ndarray,
+        turnover: np.ndarray,
+        td: np.ndarray,
+        diff: np.ndarray,
+        pos: np.ndarray,
+        down: np.ndarray,
+        ytg: np.ndarray,
+        yl: np.ndarray,
+        rng: np.random.Generator,
+        tot: np.ndarray,
+    ) -> None:
+        """Score, possession and down/distance after a scrimmage play with these results."""
+        om = self.om
         new_yl = yl[idx] - yards
         off_td = (td & ~turnover) | (new_yl <= 0)
         def_td = td & turnover

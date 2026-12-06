@@ -135,9 +135,9 @@ def test_parameter_draws_vary_and_widen_the_whatif_interval(sim) -> None:
 
     om = toy_models()
     draws = bootstrap_params(con, om, 4, seed=3, first=2023, last=2023)
-    fgs = {tuple(np.round(o.fg.beta, 6)) for _, o in draws}
+    fgs = {tuple(np.round(o.fg.beta, 6)) for _, o, _ in draws}
     assert len(draws) == 4 and len(fgs) == 4  # field-goal curve differs draw to draw
-    assert len({o.p_xp for _, o in draws}) == 4
+    assert len({o.p_xp for _, o, _ in draws}) == 4
 
     gid = con.execute("SELECT game_id FROM games").fetchone()[0]
     pi = con.execute(
