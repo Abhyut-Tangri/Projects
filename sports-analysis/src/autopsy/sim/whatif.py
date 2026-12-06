@@ -28,6 +28,7 @@ from autopsy.decisions.outcomes import OutcomeModels
 from autopsy.decisions.shortcomings import find_decisions
 from autopsy.sim.game import Simulator
 from autopsy.sim.kernel import Kernel
+from autopsy.sim.lategame import LateGameModel
 
 OPTIONS = ("go", "punt", "field_goal")
 
@@ -89,7 +90,7 @@ def whatif(
     n: int = 20000,
     seed: int = 0,
     n_boot: int = 2000,
-    params: list[tuple[Kernel, OutcomeModels]] | None = None,
+    params: list[tuple[Kernel, OutcomeModels, LateGameModel | None]] | None = None,
     n_draw: int = 8000,
 ) -> WhatIfResult:
     if alternative not in OPTIONS:
@@ -105,8 +106,8 @@ def whatif(
     pd: dict[str, object] = {}
     if params:
         d_b, a_b, v_b = [], [], []
-        for b, (k_b, om_b) in enumerate(params):
-            sb = Simulator(k_b, om_b)
+        for b, (k_b, om_b, lm_b) in enumerate(params):
+            sb = Simulator(k_b, om_b, lm_b)
             ra = sb.run(state, n=n_draw, seed=seed + 1000 + b, first=alternative)
             rc = sb.run(state, n=n_draw, seed=seed + 1000 + b, first=actual)
             dd = ra.win - rc.win

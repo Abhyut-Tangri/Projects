@@ -26,6 +26,7 @@ import numpy as np
 from autopsy.analytics.rows import Rows, load_rows
 from autopsy.decisions.outcomes import LogisticPosterior, OutcomeModels
 from autopsy.sim.kernel import Kernel, fit_kernel
+from autopsy.sim.lategame import LateGameModel, refit_pools
 
 
 def resample_games(r: Rows, rng: np.random.Generator) -> Rows:
@@ -44,12 +45,21 @@ def resample_games(r: Rows, rng: np.random.Generator) -> Rows:
 
 
 def draw_params(
-    r: Rows, om: OutcomeModels, rng: np.random.Generator, max_season: int
-) -> tuple[Kernel, OutcomeModels]:
-    kernel = fit_kernel(resample_games(r, rng), max_season=max_season)
+    r: Rows,
+    om: OutcomeModels,
+    rng: np.random.Generator,
+    max_season: int,
+    late: LateGameModel | None = None,
+) -> tuple[Kernel, OutcomeModels, LateGameModel | None]:
+    boot = resample_games(r, rng)
+    kernel = fit_kernel(boot, max_season=max_season)
+    # late-game model: yardage pools and clock-noise residuals are re-estimated on the bootstrap
+    # sample; the three boosted call / timeout / clock-mean models are held fixed (refitting
+    # them per draw would take minutes), so this part of the uncertainty is understated
+    late_b = refit_pools(late, boot, max_season) if late is not None else None
     fg = LogisticPosterior(om.fg.draw(1, rng)[0], om.fg.cov, om.fg.n)
     p_xp = float(rng.beta(1 + om.p_xp * om.n_xp, 1 + (1 - om.p_xp) * om.n_xp))
-    return kernel, replace(om, fg=fg, p_xp=p_xp)
+    return kernel, replace(om, fg=fg, p_xp=p_xp), late_b
 
 
 def bootstrap_params(
@@ -59,7 +69,8 @@ def bootstrap_params(
     seed: int = 0,
     first: int = 2010,
     last: int = 2022,
-) -> list[tuple[Kernel, OutcomeModels]]:
+    late: LateGameModel | None = None,
+) -> list[tuple[Kernel, OutcomeModels, LateGameModel | None]]:
     r = load_rows(con, first, last)
     rng = np.random.default_rng(seed)
-    return [draw_params(r, om, rng, last) for _ in range(n_draws)]
+    return [draw_params(r, om, rng, last, late) for _ in range(n_draws)]
