@@ -465,6 +465,9 @@ def validate_late_cmd(
         states,
         trials,
     )
+    import numpy as np
+
+    np.savez(out.with_suffix(".npz"), **res.pop("_arrays"))
     out.write_text(json.dumps(res, indent=2))
     typer.echo(f"wrote {out}")
 
@@ -523,6 +526,8 @@ def whatif(
         )
     else:
         typer.echo("Interval is Monte Carlo noise only: too narrow; rerun with --param-draws.")
+    if r.late_game_caveat:
+        typer.echo(r.late_game_caveat)
     typer.echo(
         f"What really happened: {'won' if r.real_outcome == 1 else 'lost' if r.real_outcome == 0 else 'tied'}."
     )

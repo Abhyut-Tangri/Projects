@@ -281,3 +281,32 @@ def test_bootstrap_refit_of_pools_keeps_the_model_usable(late) -> None:  # type:
         rng,
     )
     assert len(y) == len(cls) and np.isfinite(y).all()
+
+
+def test_late_game_what_ifs_carry_the_understated_label() -> None:
+    from autopsy.sim.whatif import WhatIfResult
+
+    def res(secs: float) -> WhatIfResult:
+        return WhatIfResult(
+            "g",
+            1,
+            State(0, secs, 4, 2, 50, 3, 3, False),
+            "T",
+            "go",
+            "punt",
+            10,
+            0,
+            0.5,
+            0.5,
+            0.0,
+            (0, 0),
+            (0, 0),
+            0.5,
+            (0, 0),
+            1.0,
+        )
+
+    assert "LOW CONFIDENCE" in (res(100.0).late_game_caveat or "")
+    assert "LOW CONFIDENCE" in (res(1800.0 + 150.0).late_game_caveat or "")  # end of first half
+    assert "understate" in (res(500.0).late_game_caveat or "")
+    assert res(3000.0).late_game_caveat is None

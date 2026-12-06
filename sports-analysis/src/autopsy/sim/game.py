@@ -47,6 +47,7 @@ class Simulator:
         half for every scrimmage play (calls, kneels, spikes, timeouts, clock). Without it the
         kernel's per-cell late-game pools and kneel table are used (the earlier design)."""
         self.k, self.om, self.late = kernel, om, late
+        self.trace: list[np.ndarray] | None = None  # diagnostics: late-play states when a list
         # punt landing spots by punt yardline (1..99) and a per-situation elapsed-time table
         self._punt = {y: om.punt_samples(float(y)) for y in range(1, 100)}
         self._el = {
@@ -212,13 +213,13 @@ class Simulator:
         idx = np.flatnonzero(m)
         mode = mode_of(pdiff[idx], secs[idx], trail_has[idx])
         yards, el, turnover, td, used = self.k.sample(down[idx], ytg[idx], yl[idx], mode, rng)
-        # a timeout charged between snaps: the trailing team (late in a half) spends one
-        u = used & (mode > 0)
-        if u.any():
-            ui = idx[u]
-            dec_trails = diff[ui] < 0
-            to_dec[ui] = np.where(dec_trails, np.maximum(to_dec[ui] - 1.0, 0.0), to_dec[ui])
-            to_opp[ui] = np.where(dec_trails, to_opp[ui], np.maximum(to_opp[ui] - 1.0, 0.0))
+        # a timeout charged between snaps, to the team that called it (if it had one left)
+        if used.any():
+            pi = pos[idx]
+            by_dec = ((used == 1) & pi) | ((used == 2) & ~pi)
+            by_opp = ((used == 1) & ~pi) | ((used == 2) & pi)
+            to_dec[idx] -= np.where(by_dec & (to_dec[idx] > 0), 1.0, 0.0)
+            to_opp[idx] -= np.where(by_opp & (to_opp[idx] > 0), 1.0, 0.0)
         secs[idx] = np.maximum(secs[idx] - el, 0.0)
         self._apply_play(idx, yards, turnover, td, diff, pos, down, ytg, yl, rng, tot)
 
@@ -252,6 +253,8 @@ class Simulator:
         F = late_features(
             pdiff[idx], in_half, ~first_half[idx], pto, dto, down[idx], ytg[idx], yl[idx]
         )
+        if self.trace is not None:
+            self.trace.append(F.copy())
         cls = late.draw_class(F, down[idx], in_half, rng)
         yards, turnover, td = late.draw_play(
             cls, (pdiff[idx] >= 0).astype(int), down[idx], ytg[idx], yl[idx], rng

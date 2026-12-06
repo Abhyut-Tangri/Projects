@@ -55,3 +55,33 @@ accuracy improved, but the trailing team is now 0.7 pt worse than before.
   clock-mean models are held fixed, so uncertainty there is understated.
 - Not modeled: onside kicks, penalties, two-point strategy, overtime.
 - Per-team shortcoming totals must exclude late-game clock decisions until the trailing target is met.
+
+## Diagnosis of the trailing-team bias (tuning split: models fit through 2021, scored on 2022)
+2023 is not used for any of this; it stays the final check.
+
+1. **State mix.** Simulated late windows (full games from kickoff) vs real 2023 late-window snaps:
+   close states are NOT over-produced (|margin| <= 8: 56% of simulated plays vs 60% real);
+   time-left, down, distance and field-position mixes agree within ~3 points. Team strength was
+   therefore not added: the condition for it (too many close late states) is not met.
+2. **One state-mix defect found and fixed:** the kernel never spent timeouts before the last five
+   minutes, so simulated windows started with too many (offense had 0-1 timeouts in 20% of
+   simulated late plays vs 29% real). Timeout use is now learned from count changes in every
+   mode, charged to the team that called it.
+3. **After that fix the bias remains** (2022, vs WP model, paired): trailing -1.6, leading +0.7,
+   tied -0.3, all 2,400 states +/- 0.1 (sim noise; the systematic part is larger because states
+   within a game are correlated). It has the same sign in every deficit x time cell, and is
+   largest in relative terms at long odds (down 17+: simulated 1.3% vs WP 2.1%).
+4. **Not the clock:** simulated clock use by group matches real within ~1 s on the 2023 holdout
+   (trailing last 2 min 12.4 s vs 12.0 s). **Not per-play outcomes:** first-down, yards, touchdown
+   and turnover rates drawn from the late model on real 2022 trailing states match real within
+   noise (e.g. trailing, last 2 min: first-down 30.5% vs 31.0%, TD 5.3% vs 5.3%, turnover 3.0% vs
+   3.5%). The remaining suspects are whole behaviors the simulator does not have.
+5. **Outcome comparisons are noisier than first reported.** States are sampled ~8 per game, so
+   they are correlated and the standard errors in the table above are too small. On the 2022
+   states the WP model itself is ~5 points off the realized outcomes for trailing teams. Quote
+   the paired comparison with the WP model, not the outcome comparison.
+
+Not modeled and plausibly responsible (counts from the database): onside kicks (~50 a season, most in
+the last 5 minutes, recovered 15% of the time), two-point strategy (~50 a season in the last
+5 minutes; the simulator always kicks the extra point), and accepted penalties (~8.5 a game,
+excluded from the play pools). All of them help the trailing team.
