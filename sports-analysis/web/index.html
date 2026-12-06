@@ -117,7 +117,7 @@ async function api(path, body) {
 }
 
 async function init() {
-  const games = await api("/games");
+  const games = (await api("/games")).reverse();   // newest first
   $("game").innerHTML = games.map(g => `<option value="${g.game_id}">${g.season} wk ${g.week ?? "?"}: ${g.away_team} @ ${g.home_team} (${g.away_score ?? "-"}-${g.home_score ?? "-"})</option>`).join("");
   $("game").onchange = load;
   if (games.length) load(); else $("status").textContent = "no games ingested";
