@@ -20,6 +20,7 @@ from threadpoolctl import threadpool_limits
 
 from autopsy.decisions.framework import HALF_END, State
 from autopsy.decisions.outcomes import OutcomeModels, fg_features
+from autopsy.sim.behavior import ONSIDE_WINDOW, Behavior, onside_features, try_features
 from autopsy.sim.kernel import Kernel, mode_of
 from autopsy.sim.lategame import APPLY_SECS, KNEEL, LateGameModel, late_features
 
@@ -41,12 +42,16 @@ class SimResult:
 
 class Simulator:
     def __init__(
-        self, kernel: Kernel, om: OutcomeModels, late: LateGameModel | None = None
+        self,
+        kernel: Kernel,
+        om: OutcomeModels,
+        late: LateGameModel | None = None,
+        behavior: Behavior | None = None,
     ) -> None:
         """``late``: the pooled late-game behavior model, used in the last five minutes of each
         half for every scrimmage play (calls, kneels, spikes, timeouts, clock). Without it the
         kernel's per-cell late-game pools and kneel table are used (the earlier design)."""
-        self.k, self.om, self.late = kernel, om, late
+        self.k, self.om, self.late, self.beh = kernel, om, late, behavior
         self.trace: list[np.ndarray] | None = None  # diagnostics: late-play states when a list
         # punt landing spots by punt yardline (1..99) and a per-situation elapsed-time table
         self._punt = {y: om.punt_samples(float(y)) for y in range(1, 100)}
@@ -76,20 +81,27 @@ class Simulator:
         n: int = 2000,
         seed: int = 0,
         first: str | None = None,
+        start_secs: np.ndarray | None = None,
     ) -> SimResult:
+        """``start_secs``: optional per-trial clock at the start (e.g. clock that would have run
+        before the next snap); defaults to ``s.secs`` for every trial."""
         # boosted-tree prediction on small batches is ~5x slower with OpenMP threads than without
         with threadpool_limits(limits=1):
-            return self._run(s, n, seed, first)
+            return self._run(s, n, seed, first, start_secs)
 
-    def _run(self, s: State, n: int, seed: int, first: str | None) -> SimResult:
+    def _run(
+        self, s: State, n: int, seed: int, first: str | None, start_secs: np.ndarray | None
+    ) -> SimResult:
         rng = np.random.default_rng(seed)
         diff = np.full(n, float(s.score_diff))
-        secs = np.full(n, float(s.secs))
+        secs = (
+            np.full(n, float(s.secs)) if start_secs is None else np.asarray(start_secs, dtype=float)
+        )
         pos = np.ones(n, dtype=bool)  # decider has the ball in the starting state
         down = np.full(n, float(max(s.down, 1)))
         ytg = np.full(n, float(s.ytg))
         yl = np.full(n, float(s.yl))
-        first_half = np.full(n, s.secs > HALF_END)
+        first_half = secs > HALF_END
         dec_gets_2h = np.full(n, bool(s.rec2h))  # decider receives the 2nd-half kickoff
         plays = np.zeros(n, dtype=int)
         tot = np.zeros(n)
@@ -168,7 +180,20 @@ class Simulator:
             sc = live & (action == 0) & ~lw
             if sc.any():
                 self._scrimmage(
-                    sc, diff, secs, pos, down, ytg, yl, pdiff, rng, tot, trail_has, to_dec, to_opp
+                    sc,
+                    diff,
+                    secs,
+                    pos,
+                    down,
+                    ytg,
+                    yl,
+                    pdiff,
+                    rng,
+                    tot,
+                    trail_has,
+                    to_dec,
+                    to_opp,
+                    first_half,
                 )
             # ---- kneels: lose a yard, burn the clock, use a down
             kn = live & (action == 3)
@@ -188,7 +213,9 @@ class Simulator:
             # ---- field goals
             fg = live & (action == 2)
             if fg.any():
-                self._field_goal(fg, diff, secs, pos, down, ytg, yl, rng, tot)
+                self._field_goal(
+                    fg, diff, secs, pos, down, ytg, yl, rng, tot, to_dec, to_opp, first_half
+                )
 
         win = np.where(diff > 0, 1.0, np.where(diff < 0, 0.0, 0.5))
         return SimResult(win=win, final_diff=diff, plays=plays, points=tot)
@@ -209,6 +236,7 @@ class Simulator:
         trail_has: np.ndarray,
         to_dec: np.ndarray,
         to_opp: np.ndarray,
+        first_half: np.ndarray,
     ) -> None:
         idx = np.flatnonzero(m)
         mode = mode_of(pdiff[idx], secs[idx], trail_has[idx])
@@ -221,7 +249,23 @@ class Simulator:
             to_dec[idx] -= np.where(by_dec & (to_dec[idx] > 0), 1.0, 0.0)
             to_opp[idx] -= np.where(by_opp & (to_opp[idx] > 0), 1.0, 0.0)
         secs[idx] = np.maximum(secs[idx] - el, 0.0)
-        self._apply_play(idx, yards, turnover, td, diff, pos, down, ytg, yl, rng, tot)
+        self._apply_play(
+            idx,
+            yards,
+            turnover,
+            td,
+            diff,
+            pos,
+            down,
+            ytg,
+            yl,
+            rng,
+            tot,
+            secs,
+            to_dec,
+            to_opp,
+            first_half,
+        )
 
     def _late_play(
         self,
@@ -271,7 +315,23 @@ class Simulator:
         to_dec[idx] -= np.where((off_to & dec_off) | (def_to & ~dec_off), 1.0, 0.0)
         to_opp[idx] -= np.where((off_to & ~dec_off) | (def_to & dec_off), 1.0, 0.0)
         secs[idx] = np.maximum(secs[idx] - el, 0.0)
-        self._apply_play(idx, yards, turnover, td, diff, pos, down, ytg, yl, rng, tot)
+        self._apply_play(
+            idx,
+            yards,
+            turnover,
+            td,
+            diff,
+            pos,
+            down,
+            ytg,
+            yl,
+            rng,
+            tot,
+            secs,
+            to_dec,
+            to_opp,
+            first_half,
+        )
 
     def _apply_play(
         self,
@@ -286,6 +346,10 @@ class Simulator:
         yl: np.ndarray,
         rng: np.random.Generator,
         tot: np.ndarray,
+        secs: np.ndarray,
+        to_dec: np.ndarray,
+        to_opp: np.ndarray,
+        first_half: np.ndarray,
     ) -> None:
         """Score, possession and down/distance after a scrimmage play with these results."""
         om = self.om
@@ -297,6 +361,24 @@ class Simulator:
         # touchdowns: 6 + extra point (empirical rate), then kickoff to the other team
         xp = rng.random(len(idx)) < om.p_xp
         pts = 6.0 + xp
+        scored = off_td | def_td
+        if self.beh is not None and scored.any():
+            # two-point strategy from observed behavior; conversion rates are the league rates
+            si = np.flatnonzero(scored)
+            gi = idx[si]
+            off_margin = np.where(pos[gi], diff[gi], -diff[gi])
+            sc_margin = np.where(off_td[si], off_margin, -off_margin) + 6.0
+            sc_is_dec = np.where(off_td[si], pos[gi], ~pos[gi])
+            F = try_features(
+                sc_margin,
+                secs[gi],
+                ~first_half[gi],
+                np.where(sc_is_dec, to_dec[gi], to_opp[gi]),
+                np.where(sc_is_dec, to_opp[gi], to_dec[gi]),
+            )
+            go2 = rng.random(len(si)) < self.beh.p_two(F)
+            ok = rng.random(len(si)) < np.where(go2, om.p_two, om.p_xp)
+            pts[si] = 6.0 + np.where(go2, 2.0 * ok, 1.0 * ok)
         # offense scored
         sgn = np.where(pos[idx], 1.0, -1.0)
         diff[idx] += np.where(off_td, sgn * pts, 0.0)
@@ -309,10 +391,21 @@ class Simulator:
         kick = off_td | def_td | safety
         k_idx = idx[kick]
         if len(k_idx):
-            pos[k_idx] = recv_dec[kick]
-            down[k_idx] = 1.0
-            yl[k_idx] = self._kickoff_yl(len(k_idx), rng)
-            ytg[k_idx] = np.minimum(10.0, yl[k_idx])
+            self._kickoff(
+                k_idx,
+                recv_dec[kick],
+                scored[kick],
+                diff,
+                secs,
+                pos,
+                down,
+                ytg,
+                yl,
+                to_dec,
+                to_opp,
+                first_half,
+                rng,
+            )
         # turnovers (not TD): opponent takes over at the spot
         t = turnover & ~def_td
         t_idx = idx[t]
@@ -340,6 +433,53 @@ class Simulator:
             down[flip] = 1.0
             yl[flip] = spot
             ytg[flip] = np.minimum(10.0, spot)
+
+    def _kickoff(
+        self,
+        g: np.ndarray,
+        recv_dec: np.ndarray,
+        onside_ok: np.ndarray,
+        diff: np.ndarray,
+        secs: np.ndarray,
+        pos: np.ndarray,
+        down: np.ndarray,
+        ytg: np.ndarray,
+        yl: np.ndarray,
+        to_dec: np.ndarray,
+        to_opp: np.ndarray,
+        first_half: np.ndarray,
+        rng: np.random.Generator,
+    ) -> None:
+        """Kickoff after a score. ``recv_dec``: the decider receives. With the behavior model,
+        the kicking team may try an onside kick (when teams do, in the last ten minutes of a
+        half) and recover it at the observed rate."""
+        new_pos = recv_dec.copy()
+        new_yl = self._kickoff_yl(len(g), rng)
+        b = self.beh
+        if b is not None and len(b.recover_yl) and len(b.fail_yl):
+            in_half = np.where(secs[g] > HALF_END, secs[g] - HALF_END, secs[g])
+            w = np.flatnonzero(onside_ok & (in_half > 0) & (in_half <= ONSIDE_WINDOW))
+            if len(w):
+                gw, rd = g[w], recv_dec[w]
+                F = onside_features(
+                    np.where(rd, diff[gw], -diff[gw]),
+                    in_half[w],
+                    ~first_half[gw],
+                    np.where(rd, to_dec[gw], to_opp[gw]),
+                    np.where(rd, to_opp[gw], to_dec[gw]),
+                )
+                on = rng.random(len(w)) < b.p_onside(F)
+                rec = on & (rng.random(len(w)) < b.p_recover)
+                fail = on & ~rec
+                if rec.any():
+                    new_pos[w[rec]] = ~recv_dec[w[rec]]  # the kicking team keeps the ball
+                    new_yl[w[rec]] = rng.choice(b.recover_yl, size=int(rec.sum()))
+                if fail.any():
+                    new_yl[w[fail]] = rng.choice(b.fail_yl, size=int(fail.sum()))
+        pos[g] = new_pos
+        down[g] = 1.0
+        yl[g] = np.clip(new_yl, 1.0, 99.0)
+        ytg[g] = np.minimum(10.0, yl[g])
 
     def _punt_play(
         self,
@@ -376,9 +516,13 @@ class Simulator:
         yl: np.ndarray,
         rng: np.random.Generator,
         tot: np.ndarray,
+        to_dec: np.ndarray,
+        to_opp: np.ndarray,
+        first_half: np.ndarray,
     ) -> None:
         om = self.om
         idx = np.flatnonzero(m)
+        pos_before = pos[idx].copy()
         dist = yl[idx] + 17.0
         p = om.fg.p(fg_features(dist))
         made = rng.random(len(idx)) < p
@@ -401,3 +545,19 @@ class Simulator:
         down[idx] = 1.0
         yl[idx] = new_yl
         ytg[idx] = np.minimum(10.0, new_yl)
+        if self.beh is not None and made.any():  # a trailing team may try an onside kick
+            self._kickoff(
+                idx[made],
+                ~pos_before[made],
+                np.ones(int(made.sum()), dtype=bool),
+                diff,
+                secs,
+                pos,
+                down,
+                ytg,
+                yl,
+                to_dec,
+                to_opp,
+                first_half,
+                rng,
+            )

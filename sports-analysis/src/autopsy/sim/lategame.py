@@ -359,6 +359,35 @@ class LateGameModel:
         el = np.rint(np.expm1(mu + r))  # the game clock runs in whole seconds
         return np.clip(el, 0.0, np.where(ends_poss, SCORING_MAX_SECS, MAX_PLAY_SECS))
 
+    def runoff_draws(
+        self,
+        F: np.ndarray,
+        cls: int,
+        yards: float,
+        first_down: bool,
+        ends_poss: bool,
+        caller: int,
+        n: int,
+        rng: np.random.Generator,
+    ) -> np.ndarray:
+        """Game-clock seconds a timeout (``caller`` 1 offense / 2 defense) saves after this play:
+        clock used until the next snap without a timeout minus clock used with one, from the
+        learned clock model with the same residual draw. One state ``F`` (1, n_features)."""
+        c = np.array([cls])
+        y = np.array([yards])
+        fd = np.array([first_down])
+        en = np.array([ends_poss])
+        mu0 = float(self.el_reg.predict(second_stage_features(F, c, y, fd, en, np.array([0])))[0])
+        mu1 = float(
+            self.el_reg.predict(second_stage_features(F, c, y, fd, en, np.array([caller])))[0]
+        )
+        key = int(_resid_group(c, en, F[:, 9], np.array([0]))[0])
+        pool = self.resid.get(key)
+        if pool is None or len(pool) < MIN_RESID:
+            pool = self.resid.get(10_000 + cls * 2 + int(ends_poss), self.resid[-1])
+        res = rng.choice(pool, size=n)
+        return np.clip(np.rint(np.expm1(mu0 + res) - np.expm1(mu1 + res)), 0.0, MAX_PLAY_SECS)
+
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         joblib.dump(self, path)

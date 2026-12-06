@@ -109,6 +109,8 @@ def toy_late():  # type: ignore[no-untyped-def]
     el = np.clip(el, 1.0, 60.0)
     to = np.where(rng.random(n) < 0.08, rng.integers(1, 3, n), 0)
     to = np.where((to == 1) & (pto == 0), 0, np.where((to == 2) & (dto == 0), 0, to))
+    el = np.where(to > 0, 5.0 + rng.normal(0, 1, n), el)  # a timeout leaves only the play itself
+    el = np.clip(el, 1.0, 60.0)
     d = LateData(
         idx=np.arange(n),
         season=np.full(n, 2020),

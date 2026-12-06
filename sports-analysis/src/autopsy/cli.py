@@ -377,7 +377,7 @@ def fit_kernel_cmd(
     typer.echo(f"saved {out}: {k.meta}")
 
 
-def _load_sim(models_dir: Path, late: bool = True):  # type: ignore[no-untyped-def]
+def _load_sim(models_dir: Path, late: bool = True, behavior: bool = True):  # type: ignore[no-untyped-def]
     from autopsy.decisions.outcomes import OutcomeModels
     from autopsy.sim.game import Simulator
     from autopsy.sim.kernel import Kernel
@@ -386,10 +386,16 @@ def _load_sim(models_dir: Path, late: bool = True):  # type: ignore[no-untyped-d
     lm = None
     if late and (models_dir / "late_v1.joblib").exists():
         lm = LateGameModel.load(models_dir / "late_v1.joblib")
+    bm = None
+    if behavior and (models_dir / "behavior_v1.joblib").exists():
+        from autopsy.sim.behavior import Behavior
+
+        bm = Behavior.load(models_dir / "behavior_v1.joblib")
     return Simulator(
         Kernel.load(models_dir / "kernel_v1.joblib"),
         OutcomeModels.load(models_dir / "outcomes_v2.joblib"),
         lm,
+        bm,
     )
 
 
@@ -450,6 +456,7 @@ def validate_late_cmd(
     db: DbOpt = Path("data/autopsy.duckdb"),
     models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
     late: Annotated[bool, typer.Option(help="use the pooled late-game model")] = True,
+    behavior: Annotated[bool, typer.Option(help="onside kicks and two-point tries")] = True,
 ) -> None:
     """Late-game accuracy of the simulator, split by trailing / leading team."""
     import json
@@ -459,7 +466,7 @@ def validate_late_cmd(
 
     res = validate_late(
         connect(db),
-        _load_sim(models_dir, late),
+        _load_sim(models_dir, late, behavior),
         WPModel.load(models_dir / "wp_v2.joblib"),
         season,
         states,
@@ -470,6 +477,53 @@ def validate_late_cmd(
     np.savez(out.with_suffix(".npz"), **res.pop("_arrays"))
     out.write_text(json.dumps(res, indent=2))
     typer.echo(f"wrote {out}")
+
+
+@app.command()
+def timeouts(
+    game_id: Annotated[str, typer.Argument(help="e.g. nfl:2023_01_DET_KC")],
+    missed: Annotated[
+        bool, typer.Option(help="also check the last two minutes for timeouts not called")
+    ] = False,
+    n: Annotated[int, typer.Option(help="simulated games per option")] = 10000,
+    seed: Annotated[int, typer.Option()] = 0,
+    param_draws: Annotated[int, typer.Option(help="parameter-uncertainty draws; 0 = off")] = 10,
+    db: DbOpt = Path("data/autopsy.duckdb"),
+    models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
+) -> None:
+    """Was each timeout worth it? Simulate calling it vs letting the clock run (late game only).
+
+    Low confidence under 3 minutes and NOT counted in per-team shortcoming totals."""
+    from autopsy.decisions.outcomes import OutcomeModels
+    from autopsy.sim.timeouts import evaluate_timeout, timeouts_in_game
+    from autopsy.sim.uncertainty import bootstrap_params
+
+    con = connect(db)
+    sim = _load_sim(models_dir)
+    if sim.late is None:
+        raise typer.BadParameter("late-game model missing: run `autopsy fit-late` first")
+    decs = timeouts_in_game(con, game_id, include_missed=missed)
+    if not decs:
+        typer.echo("No timeout decisions in the last five minutes of either half.")
+        return
+    params = None
+    if param_draws > 0:
+        om = OutcomeModels.load(models_dir / "outcomes_v2.joblib")
+        params = bootstrap_params(con, om, param_draws, seed, late=sim.late)
+    typer.echo("clock  team caller   did       call - no call (80% interval)   clock saved")
+    for dc in decs:
+        e = evaluate_timeout(sim, dc, n=n, seed=seed, params=params)
+        lo, hi = e.param_ci80 or e.delta_ci80
+        mm, ss = int(dc.in_half // 60), int(dc.in_half % 60)
+        typer.echo(
+            f"{mm}:{ss:02d}  {dc.team:<4} {dc.caller:<8} {dc.actual:<8} "
+            f"{e.delta * 100:+5.1f} pts [{lo * 100:+.1f}, {hi * 100:+.1f}]   "
+            f"{e.mean_runoff_secs:4.1f} s   {'LOW CONFIDENCE' if dc.in_half <= 180 else 'reduced'}"
+        )
+    typer.echo(
+        "Intervals understate uncertainty (call/timeout/clock models are not resampled). "
+        "These decisions are not counted in per-team shortcoming totals."
+    )
 
 
 @app.command()
