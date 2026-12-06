@@ -31,30 +31,62 @@ Sparsity was not a problem: 78k training plays in the last 3 minutes.
 Data note: from 2022 the timeout rows are listed after the snap they precede; counts at each snap
 are right in every season, so timeouts are labeled from count changes between snaps.
 
-## Late-game validation, 2023, 2,400 states in the last 5 min of either half, 1,000 trials each
-Bias of simulated win probability (points; vs WP model is paired and sharp, vs outcome has se ~1):
+## Late-game validation (paired comparison with the WP model)
+2,400 real states from the last 5 minutes of either half, 1,000 simulated games each. The
+simulator's win probability is compared with the win-probability model's on the same state
+(paired, so sampling noise is ~0.1 point). **Comparisons against realized outcomes are not used for
+bias claims**: states are sampled ~8 per game and are correlated, so outcome-based standard errors
+are far too small (on the 2022 states the WP model itself is ~5 points off realized outcomes for
+trailing teams). Bias = simulator minus WP model, in win-probability points; RMSE in brackets.
 
-| group | before: vs WP | after: vs WP | before: vs outcome | after: vs outcome |
-|---|---|---|---|---|
-| all (RMSE vs WP) | -1.0 (0.050) | -0.7 (0.041) | -1.5 | -1.3 |
-| possession team trailing | -1.2 | **-1.9** | -1.7 | -2.4 |
-| possession team leading | -0.1 | +0.8 | -1.2 | -0.3 |
-| tied | -4.2 | -1.1 | -1.8 | +1.3 |
-| trailing, last 2 min | -1.6 | **-2.1** | -3.6 | -4.1 |
-| leading, last 2 min | -0.7 | +0.5 | -1.6 | -0.3 |
+| 2023 | before the late model | pooled late model | **final** (+ timeout fix, onside kicks, two-point tries) |
+|---|---|---|---|
+| all states | -0.99 (0.050) | -0.75 (0.041) | **-0.64 (0.039)** |
+| possession team trailing | -1.23 | -1.92 | **-1.63** |
+| possession team leading | -0.09 | +0.82 | **+0.67** |
+| tied | -4.19 | -1.06 | **-0.74** |
+| trailing, last 2 min | -1.63 | -2.12 | **-1.92** |
+| leading, last 2 min | -0.75 | +0.49 | **+0.44** |
+| Brier, sim minus WP model | +0.0033 | +0.0011 | **+0.0014** |
 
-Brier (sim minus WP model): +0.0033 (se 0.0009) before, +0.0011 (se 0.0007) after.
+Process: diagnosis and the choice of onside kicks and two-point tries were made on a tuning split
+(models fit through 2021, scored on 2022), once; 2023 was run once at the end.
+Tuning split (2022): trailing -1.58 -> -1.34, leading +0.66 -> +0.47, tied -0.30 -> +0.03; trailing
+down 4-8 improved -1.5 -> -0.9; down 17+ barely moved (-0.89 -> -0.83); down 1-3 did not move.
 
-**Target (<~1 pt for both trailing and leading) is met for leading, NOT for trailing.** Aggregate
-accuracy improved, but the trailing team is now 0.7 pt worse than before.
+**Target (under ~1 point for trailing and leading) is met for leading and tied, NOT for trailing
+(-1.6).** Accepted as a documented limit; penalties were deliberately not added.
+The largest single cell is trailing by 1-3 (2023: simulated 40.7% vs WP 45.3%, -4.6; 2022: -2.6).
+Trailing down 17+: simulated 1.5% vs WP 2.4%.
+
+## Onside kicks and two-point tries (`sim/behavior.py`)
+Learned behavior, fit on all history through the training season; not decision rules.
+- Two-point: P(go for two | scorer's margin after the TD, clock, half, timeouts), boosted classifier;
+  conversion rate = league two-point rate. 2023 holdout: observed rate 9.6% vs predicted 6.6%
+  (attempts keep rising; sensible by situation, e.g. 83% observed vs 69% predicted when a
+  conversion ties the game).
+- Onside: P(attempt | receiver's margin, clock, half, timeouts) in the last ten minutes of a half;
+  recovery 11.2% (82 of 731 attempts, 2010-2022; the 2022-23 sample is 5.6% on 54, too small to
+  tell). 2023 holdout: 42 attempts observed vs 48.2 predicted.
 
 ## Limits
 - Simulated late windows run ~3 plays longer than real games and clock use is ~10% short, partly
   because simulated margins are narrower (no team strength), giving more close late games.
 - Parameter-uncertainty draws refit only yardage pools and clock residuals; call, timeout and
   clock-mean models are held fixed, so uncertainty there is understated.
-- Not modeled: onside kicks, penalties, two-point strategy, overtime.
+- Not modeled: **penalties** (about 8.5 accepted per game are excluded from the play pools; they
+  plausibly help trailing offenses and are the leading suspect for the remaining trailing bias),
+  overtime, team strength (simulated margin SD ~13.6 vs ~14.4 real).
 - Per-team shortcoming totals must exclude late-game clock decisions until the trailing target is met.
+
+## Timeout evaluator (`sim/timeouts.py`, `autopsy timeouts <game_id>`)
+For each timeout called in the last five minutes of a half (and with `--missed`, timeouts the
+trailing team could have called in the last two minutes): simulate calling it vs letting the clock
+run from the same post-play state. The clock a timeout saves is drawn per game from the learned
+clock model. Output: call minus no-call in win-probability points with interval. Labeled LOW
+CONFIDENCE under 3 minutes; intervals understate uncertainty (call/timeout/clock models are not
+resampled); **excluded from per-team shortcoming totals** (never written to `decision_evals`)
+until trailing and leading bias are both under ~1 point.
 
 ## Diagnosis of the trailing-team bias (tuning split: models fit through 2021, scored on 2022)
 2023 is not used for any of this; it stays the final check.

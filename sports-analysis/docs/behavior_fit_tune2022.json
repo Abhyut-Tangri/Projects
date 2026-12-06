@@ -1,0 +1,78 @@
+{
+ "season": 2022,
+ "two_point": {
+  "n_tries": 1385,
+  "rate_observed": 0.09241877256317689,
+  "rate_predicted": 0.06955975677089078,
+  "logloss_model": 0.15838487755356462,
+  "logloss_prior": 0.31160312001402385,
+  "by_scorer_margin_after_td": {
+   "down 2 after the TD (a two-pointer ties)": {
+    "n": 23,
+    "observed": 0.8260869565217391,
+    "predicted": 0.6885081216840415
+   },
+   "down 1 (a two-pointer leads)": {
+    "n": 113,
+    "observed": 0.05309734513274336,
+    "predicted": 0.023003009485945993
+   },
+   "down 8 (one score either way)": {
+    "n": 36,
+    "observed": 0.16666666666666666,
+    "predicted": 0.04024585662469063
+   },
+   "up 1 to 2": {
+    "n": 81,
+    "observed": 0.12345679012345678,
+    "predicted": 0.09895165701449829
+   },
+   "tied": {
+    "n": 29,
+    "observed": 0.0,
+    "predicted": 0.059574395808152374
+   },
+   "down 9 to 16": {
+    "n": 88,
+    "observed": 0.23863636363636365,
+    "predicted": 0.18951509177193238
+   },
+   "all other": {
+    "n": 1015,
+    "observed": 0.06502463054187192,
+    "predicted": 0.04929686270542777
+   }
+  }
+ },
+ "onside": {
+  "n_kickoffs": 944,
+  "attempts_observed": 54,
+  "attempts_predicted": 53.113303151228884,
+  "logloss_model": 0.03711231322611608,
+  "logloss_prior": 0.21942904625699922,
+  "recovery_rate_fit": 0.11669128508124077,
+  "recovery_n": 677,
+  "by_group": {
+   "kicker trailing 1-8, last 2 min": {
+    "n": 65,
+    "attempts_observed": 25,
+    "attempts_predicted": 24.337191628949803
+   },
+   "kicker trailing 1-8, 2-5 min": {
+    "n": 52,
+    "attempts_observed": 4,
+    "attempts_predicted": 4.444113374732572
+   },
+   "kicker trailing 9+, last 5 min": {
+    "n": 50,
+    "attempts_observed": 20,
+    "attempts_predicted": 18.276745933581246
+   },
+   "kicker leading or tied": {
+    "n": 686,
+    "attempts_observed": 0,
+    "attempts_predicted": 1.3949523931042798
+   }
+  }
+ }
+}
