@@ -158,10 +158,10 @@ def report(
 ) -> None:
     """Pivotal moments for one ingested game: biggest swings, momentum runs, decision points."""
     from autopsy.analytics import swings
-    from autopsy.analytics.values import compute_and_store
 
     gid = game_id if game_id.startswith("nfl:") else f"nfl:{game_id}"
-    con = connect(db)
+    eng = _engine(db, models_dir)
+    con = eng.con
     game = con.execute(
         "SELECT home_team, away_team, home_score, away_score, season, week FROM games "
         "WHERE game_id = ?",
@@ -172,9 +172,7 @@ def report(
             f"{gid} not ingested; run: autopsy ingest {game_id.removeprefix('nfl:')}", err=True
         )
         raise typer.Exit(1)
-    if con.execute("SELECT count(*) FROM play_values WHERE game_id = ?", [gid]).fetchone()[0] == 0:  # type: ignore[index]
-        wp, ep = _load_models(models_dir)
-        compute_and_store(con, wp, ep, game_id=gid)
+    eng._ensure_values(gid)
     home, away, hs, as_, season, week = game
     typer.echo(f"{away} @ {home}  {as_}-{hs}  (season {season}, week {week})")
     typer.echo("WP is the home team's win probability; swing = change from this one play.\n")
@@ -479,51 +477,55 @@ def validate_late_cmd(
     typer.echo(f"wrote {out}")
 
 
+def _engine(db: Path, models_dir: Path, cache_dir: Path | None = None):  # type: ignore[no-untyped-def]
+    from autopsy.service import Engine, model_signature
+
+    wp, ep = _load_models(models_dir)
+    return Engine(
+        con=connect(db),
+        sim=_load_sim(models_dir),
+        wp=wp,
+        ep=ep,
+        cache_dir=cache_dir or models_dir.parent / "cache",
+        signature=model_signature(models_dir),
+    )
+
+
 @app.command()
 def timeouts(
-    game_id: Annotated[str, typer.Argument(help="e.g. nfl:2023_01_DET_KC")],
+    game_id: Annotated[str, typer.Argument(help="e.g. 2023_01_DET_KC")],
     missed: Annotated[
         bool, typer.Option(help="also check the last two minutes for timeouts not called")
     ] = False,
     n: Annotated[int, typer.Option(help="simulated games per option")] = 10000,
     seed: Annotated[int, typer.Option()] = 0,
     param_draws: Annotated[int, typer.Option(help="parameter-uncertainty draws; 0 = off")] = 10,
+    as_json: Annotated[bool, typer.Option("--json", help="print the result as JSON")] = False,
     db: DbOpt = Path("data/autopsy.duckdb"),
     models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
 ) -> None:
     """Was each timeout worth it? Simulate calling it vs letting the clock run (late game only).
 
     Low confidence under 3 minutes and NOT counted in per-team shortcoming totals."""
-    from autopsy.decisions.outcomes import OutcomeModels
-    from autopsy.sim.timeouts import evaluate_timeout, timeouts_in_game
-    from autopsy.sim.uncertainty import bootstrap_params
+    import json
 
-    con = connect(db)
-    sim = _load_sim(models_dir)
-    if sim.late is None:
+    from autopsy.service import NotFound, format_timeouts
+
+    eng = _engine(db, models_dir)
+    if eng.sim.late is None:
         raise typer.BadParameter("late-game model missing: run `autopsy fit-late` first")
-    decs = timeouts_in_game(con, game_id, include_missed=missed)
-    if not decs:
+    try:
+        res = eng.timeouts(game_id, missed, n, seed, param_draws)
+    except NotFound as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(1) from e
+    if as_json:
+        typer.echo(json.dumps(res, sort_keys=True))
+    elif not res["decisions"]:
         typer.echo("No timeout decisions in the last five minutes of either half.")
-        return
-    params = None
-    if param_draws > 0:
-        om = OutcomeModels.load(models_dir / "outcomes_v2.joblib")
-        params = bootstrap_params(con, om, param_draws, seed, late=sim.late)
-    typer.echo("clock  team caller   did       call - no call (80% interval)   clock saved")
-    for dc in decs:
-        e = evaluate_timeout(sim, dc, n=n, seed=seed, params=params)
-        lo, hi = e.param_ci80 or e.delta_ci80
-        mm, ss = int(dc.in_half // 60), int(dc.in_half % 60)
-        typer.echo(
-            f"{mm}:{ss:02d}  {dc.team:<4} {dc.caller:<8} {dc.actual:<8} "
-            f"{e.delta * 100:+5.1f} pts [{lo * 100:+.1f}, {hi * 100:+.1f}]   "
-            f"{e.mean_runoff_secs:4.1f} s   {'LOW CONFIDENCE' if dc.in_half <= 180 else 'reduced'}"
-        )
-    typer.echo(
-        "Intervals understate uncertainty (call/timeout/clock models are not resampled). "
-        "These decisions are not counted in per-team shortcoming totals."
-    )
+    else:
+        for line in format_timeouts(res):
+            typer.echo(line)
 
 
 @app.command()
@@ -536,52 +538,40 @@ def whatif(
     param_draws: Annotated[
         int, typer.Option(help="parameter-uncertainty draws (~1 s each); 0 = Monte Carlo only")
     ] = 30,
+    as_json: Annotated[bool, typer.Option("--json", help="print the result as JSON")] = False,
     db: DbOpt = Path("data/autopsy.duckdb"),
     models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
 ) -> None:
     """Re-simulate the rest of a game if a 4th-down decision had gone differently."""
-    from autopsy.decisions.outcomes import OutcomeModels
-    from autopsy.sim.uncertainty import bootstrap_params
-    from autopsy.sim.whatif import whatif as run_whatif
+    import json
 
-    con = connect(db)
-    sim = _load_sim(models_dir)
-    params = None
-    if param_draws > 0:
-        om = OutcomeModels.load(models_dir / "outcomes_v2.joblib")
-        params = bootstrap_params(con, om, param_draws, seed, late=sim.late)
-    r = run_whatif(con, sim, game_id, play, decision, n, seed, params=params)
-    s = r.state
-    typer.echo(
-        f"{r.team}: 4th & {s.ytg:.0f} at yardline {s.yl:.0f}, margin {s.score_diff:+.0f}, "
-        f"{int(s.secs // 60)}:{int(s.secs % 60):02d} left. They chose: {r.actual}."
-    )
-    typer.echo(f"Simulated {r.n:,} games per option (seed {r.seed}); model-based estimate.")
-    typer.echo(
-        f"  win prob if {r.alternative:<10} {r.wp_alt * 100:5.1f}%  "
-        f"95% interval [{r.wp_alt_ci95[0] * 100:.1f}, {r.wp_alt_ci95[1] * 100:.1f}]"
-    )
-    typer.echo(f"  win prob if {r.actual:<10} {r.wp_actual * 100:5.1f}%  (what they did)")
-    typer.echo(
-        f"  difference        {r.delta * 100:+5.1f} pts  80% [{r.delta_ci80[0] * 100:+.1f}, "
-        f"{r.delta_ci80[1] * 100:+.1f}]  95% [{r.delta_ci95[0] * 100:+.1f}, "
-        f"{r.delta_ci95[1] * 100:+.1f}]  P(alternative better) {r.p_alt_better * 100:.0f}%"
-    )
-    if r.param_ci95 is not None and r.param_ci80 is not None and r.param_wp_alt_ci95 is not None:
-        typer.echo(
-            f"  with parameter uncertainty ({r.param_draws} draws): difference "
-            f"{(r.param_mean or 0) * 100:+.1f} pts  80% [{r.param_ci80[0] * 100:+.1f}, {r.param_ci80[1] * 100:+.1f}]  "
-            f"95% [{r.param_ci95[0] * 100:+.1f}, {r.param_ci95[1] * 100:+.1f}]  "
-            f"alternative better in {(r.param_p_alt_better or 0) * 100:.0f}% of draws; "
-            f"parameter sd {(r.param_sd or 0) * 100:.1f} pts"
-        )
-        typer.echo(
-            "Quote the parameter-uncertainty interval; it is still a lower bound (see docs)."
-        )
+    from autopsy.service import NotFound, format_whatif
+
+    eng = _engine(db, models_dir)
+    try:
+        res = eng.whatif(game_id, play, decision, n, seed, param_draws)
+    except NotFound as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(1) from e
+    if as_json:
+        typer.echo(json.dumps(res, sort_keys=True))
     else:
-        typer.echo("Interval is Monte Carlo noise only: too narrow; rerun with --param-draws.")
-    if r.late_game_caveat:
-        typer.echo(r.late_game_caveat)
-    typer.echo(
-        f"What really happened: {'won' if r.real_outcome == 1 else 'lost' if r.real_outcome == 0 else 'tied'}."
-    )
+        for line in format_whatif(res):
+            typer.echo(line)
+
+
+@app.command()
+def serve(
+    host: Annotated[str, typer.Option()] = "127.0.0.1",
+    port: Annotated[int, typer.Option()] = 8000,
+    db: DbOpt = Path("data/autopsy.duckdb"),
+    models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
+) -> None:
+    """Serve the API and the small web UI (local only). Holds the database open: stop it
+    before ingesting or running other commands that write."""
+    import uvicorn
+
+    from autopsy.api.app import create_app
+
+    typer.echo(f"Game Autopsy at http://{host}:{port}/  (model-based estimates; local use only)")
+    uvicorn.run(create_app(_engine(db, models_dir)), host=host, port=port, log_level="warning")

@@ -59,6 +59,8 @@ class WhatIfResult:
     param_sd: float | None = None  # sd of delta due to parameters alone (MC noise removed)
     param_p_alt_better: float | None = None  # share of parameter draws where the alternative wins
     param_wp_alt_ci95: tuple[float, float] | None = None
+    # 41 quantiles (0, 2.5, ..., 100 %) of the bootstrap distribution of the difference
+    delta_quantiles: tuple[float, ...] = ()
 
     @property
     def late_game_caveat(self) -> str | None:
@@ -163,5 +165,6 @@ def whatif(
         p_alt_better=float((bd > 0).mean()),
         wp_alt_ci95=(float(np.percentile(ba, 2.5)), float(np.percentile(ba, 97.5))),
         real_outcome=outcome,
+        delta_quantiles=tuple(float(x) for x in np.percentile(bd, np.linspace(0, 100, 41))),
         **pd,  # type: ignore[arg-type]
     )
