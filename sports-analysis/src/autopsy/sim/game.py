@@ -95,7 +95,7 @@ class Simulator:
         rng = np.random.default_rng(seed)
         diff = np.full(n, float(s.score_diff))
         secs = (
-            np.full(n, float(s.secs)) if start_secs is None else np.asarray(start_secs, dtype=float)
+            np.full(n, float(s.secs)) if start_secs is None else np.array(start_secs, dtype=float)
         )
         pos = np.ones(n, dtype=bool)  # decider has the ball in the starting state
         down = np.full(n, float(max(s.down, 1)))

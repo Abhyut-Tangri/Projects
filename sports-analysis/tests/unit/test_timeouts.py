@@ -92,3 +92,12 @@ def test_decisions_found_in_a_real_game_and_never_counted_in_team_totals(sim) ->
     # nothing is written to the shortcomings table
     assert con.execute("SELECT count(*) FROM decision_evals").fetchone()[0] == 0
     assert EXCLUDED_FROM_TIMEOUT_TOTALS_NOTE
+
+
+def test_the_simulator_does_not_modify_the_start_clock_it_is_given(sim) -> None:  # type: ignore[no-untyped-def]
+    start = np.full(300, 120.0)
+    sim.run(State(-3, 120, 1, 10, 60, 3, 3, False), n=300, seed=0, start_secs=start)
+    assert (start == 120.0).all()
+    dec = _dec(State(-2, 40, 3, 6, 30, 3, 3, False))
+    e = evaluate_timeout(sim, dec, n=1500, seed=0, n_boot=50)
+    assert 0 < e.mean_runoff_secs <= 50
