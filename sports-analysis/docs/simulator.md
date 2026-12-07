@@ -80,3 +80,15 @@ Run three times as the kernel changed (same 400 decisions, 1,500 games per optio
 - A what-if changes one decision and then assumes typical behavior; a team that goes for it may also change what it does later.
 - Selection bias in the historical 4th-down plays carries into both the kernel and the decision layer.
 - Win probability for the alternative is an estimate from a simulator that is weakest near the end of games; do not read differences under about 2 points as meaningful.
+
+## Penalties: tried, no help, off by default (`sim/penalty.py`)
+Accepted pre-snap penalties (about 9 per game, 6.7% of snaps) can be applied as field-position and down changes (`Simulator(..., penalties=True)`). Their clock is already inside the pooled elapsed times, so none is added. A/B on 2023, models fit through 2022, same seeds (`docs/backtests/penalty_ab.json`):
+
+| | off | on | real / target |
+|---|---|---|---|
+| Late bias vs WP model, trailing | -1.76 | -1.61 | under 1 |
+| Late bias, leading | +0.64 | +0.52 | under 1 |
+| Points per team | 22.46 | 22.71 | 21.9 |
+| Plays per game | 139.5 | 139.6 | 133.5 |
+
+The trailing bias moves by about its own standard error (0.18) and plays per game do not move, so **penalties are not the main cause of either**. Scoring gets worse. A likely reason: the pools hold only plays that counted, so plays wiped out by a penalty (holding on a long gain) are missing; the real cost of penalties is carried by those erased plays, which this model does not restore. The plays-per-game regression came in with the late-game model (134.4 before it), so look there next.

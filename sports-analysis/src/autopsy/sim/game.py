@@ -23,6 +23,7 @@ from autopsy.decisions.outcomes import OutcomeModels, fg_features
 from autopsy.sim.behavior import ONSIDE_WINDOW, Behavior, onside_features, try_features
 from autopsy.sim.kernel import Kernel, mode_of
 from autopsy.sim.lategame import APPLY_SECS, KNEEL, LateGameModel, late_features
+from autopsy.sim.penalty import apply_penalty
 
 MAX_STEPS = 400
 FG_MAX_DIST = 66.0
@@ -47,11 +48,13 @@ class Simulator:
         om: OutcomeModels,
         late: LateGameModel | None = None,
         behavior: Behavior | None = None,
+        penalties: bool = False,
     ) -> None:
         """``late``: the pooled late-game behavior model, used in the last five minutes of each
         half for every scrimmage play (calls, kneels, spikes, timeouts, clock). Without it the
         kernel's per-cell late-game pools and kneel table are used (the earlier design)."""
         self.k, self.om, self.late, self.beh = kernel, om, late, behavior
+        self.penalties = penalties and kernel.penalty is not None
         self.trace: list[np.ndarray] | None = None  # diagnostics: late-play states when a list
         # punt landing spots by punt yardline (1..99) and a per-situation elapsed-time table
         self._punt = {y: om.punt_samples(float(y)) for y in range(1, 100)}
@@ -129,6 +132,9 @@ class Simulator:
             if not live.any():
                 continue
             plays[live] += 1
+            if self.penalties:  # a penalty may nullify this snap and move the ball first
+                assert self.k.penalty is not None
+                apply_penalty(self.k.penalty, live & ~forced, down, ytg, yl, rng)
             pdiff = np.where(pos, diff, -diff)  # possession team's margin
             trail_has = np.where(diff < 0, to_dec > 0, np.where(diff > 0, to_opp > 0, True))
 

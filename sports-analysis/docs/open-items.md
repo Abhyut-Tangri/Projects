@@ -6,8 +6,7 @@
   late-game bias are both under ~1 point against the WP model.
 - **Trailing-team late-game bias** (about -1.6 points vs the WP model in 2023; trailing by 1-3 is the
   largest cell, -4.6). Leading team is within target (+0.7).
-- **Penalties** are not modeled (about 8.5 accepted per game excluded from the play pools); the
-  leading suspect for the remaining trailing bias.
+- **Penalties**: tried as a pre-snap event (`docs/simulator.md`, off by default); did not fix the trailing bias or plays per game. Plays erased by penalties are still missing from the pools.
 - **Rising two-point rate.** The two-point attempt model under-predicts 2022-23 (6.6% vs 9.6% in 2023).
 - **Parameter draws for the late-game boosted models** (call, timeout, clock mean) are not resampled
   (about 4 extra minutes per what-if); late-game intervals are labeled as understated.

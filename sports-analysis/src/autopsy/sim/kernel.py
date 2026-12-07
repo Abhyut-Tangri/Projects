@@ -13,7 +13,8 @@ Fourth-down behavior in the simulation follows the EMPIRICAL league policy for t
 (share who went / punted / kicked), so a what-if changes one decision and the rest of the game
 plays out the way teams typically behave.
 
-Not modeled (documented, see docs/simulator.md): penalties (excluded from the pools), kneels and
+Penalties come from ``sim/penalty.py`` (field position and downs only; their clock is already in the
+pooled elapsed times). Not modeled (documented, see docs/simulator.md): spikes and
 spikes, timeouts as decisions, team strength and matchups, overtime, injuries, weather.
 Special teams (punt, kickoff, field goal, extra point) come from ``OutcomeModels``.
 """
@@ -104,6 +105,8 @@ class Kernel:
     kneel_el: dict[int, np.ndarray] | None = None
     # per play: 0 none / 1 offense / 2 defense timeout between this snap and the next (None: off)
     to_used: np.ndarray | None = None
+    # accepted pre-snap penalties (None: not modeled, e.g. kernels fitted before this existed)
+    penalty: Any = None
 
     def kneel_prob(
         self, down: np.ndarray, in_half_secs: np.ndarray, lead: np.ndarray
@@ -258,7 +261,10 @@ def fit_kernel(
                 policy[y, z, md] = src / src.sum()
 
     kneel_p, kneel_el = _fit_kneels(r, X, base, nxt)
+    from autopsy.sim.penalty import fit_penalty  # local: penalty imports this module
+
     return Kernel(
+        penalty=fit_penalty(r, max_season),
         kneel_p=kneel_p,
         kneel_el=kneel_el,
         to_used=to_used,
