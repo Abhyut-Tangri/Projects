@@ -286,3 +286,15 @@ def test_recomputation_without_the_cache_gives_identical_numbers(
     assert ra["cached"] is False and rb["cached"] is False and ra == rb
     ta, tb = a.timeouts(GID, False, 400, 3, 0), b.timeouts(GID, False, 400, 3, 0)
     assert ta == tb
+
+
+def test_concurrent_requests_do_not_share_a_busy_connection(client: TestClient) -> None:
+    """The UI loads wp, decisions and key plays at once; a shared DuckDB connection used to fail
+    with 'connection is busy' (HTTP 500)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    gid = client.get("/games").json()[0]["game_id"]
+    paths = ["wp", "key-plays", "decisions", "report"] * 6
+    with ThreadPoolExecutor(8) as ex:
+        codes = list(ex.map(lambda p: client.get(f"/games/{gid}/{p}").status_code, paths))
+    assert set(codes) == {200}

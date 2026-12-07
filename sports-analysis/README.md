@@ -8,6 +8,23 @@ Python 3.12, DuckDB/Parquet, FastAPI, a CLI first and a small web UI.
 interval and a sample size, never a point estimate and never an observation. The intervals are a
 lower bound on the real uncertainty. Known limits are in `docs/limitations.md`.
 
+![Game Autopsy: win-probability chart with key plays and 4th-down decisions for 2023 week 1, DET @ KC](docs/img/ui-report.png)
+
+## Highlights
+- **Win-probability model** trained on 2010-2023 NFL play-by-play. In a rolling six-season backtest it is
+  statistically indistinguishable from nflfastR's own model in five of six seasons (mean Brier gap +0.0008).
+- **Decision layer** values 4th-down, extra-point vs two-point and timeout choices by expected win
+  probability, with verdicts (`optimal`, `clear_mistake`, `within_noise`, `assumption_sensitive`) that
+  must survive sensitivity checks. Predicted outcomes match the win-probability model to within 0.5
+  points across 5,412 decisions in 2023.
+- **Counterfactual simulator** replays the rest of a game from any state (20,000 games per option, same
+  random numbers for both options) and reports the difference with Monte Carlo and parameter
+  intervals. Scoring is within 0.6 points per team in three held-out seasons.
+- **Honest about limits:** the simulator's late-game play is its weakest region (trailing teams are about
+  1.7 win-probability points too pessimistic). I tried modeling penalties as a fix and it did not help
+  (`docs/simulator.md`); a bias in how game-ending kneels were labeled was found and fixed
+  (`docs/late-game-model.md`). `docs/limitations.md` lists everything a number does not cover.
+
 ## Quickstart (fresh clone)
 ```bash
 uv sync                                   # Python 3.12 environment from uv.lock
@@ -26,7 +43,7 @@ uv run autopsy fit-behavior               # onside-kick and two-point behavior
 uv run autopsy report 2023_01_DET_KC      # pivotal moments for one game
 uv run autopsy whatif 2023_01_DET_KC --play 16 --decision punt
 uv run autopsy timeouts 2023_01_DET_KC
-uv run autopsy serve                      # API + web UI at http://127.0.0.1:8000/
+uv run autopsy serve                      # API + web UI at http://127.0.0.1:8000/ (link a game: /#nfl:2023_01_DET_KC)
 ```
 Model files and the database live in `data/` (git-ignored). Tests that need them are marked `slow`
 (`make slow`); everything else runs offline from fixtures.
