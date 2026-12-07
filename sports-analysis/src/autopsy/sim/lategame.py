@@ -48,6 +48,7 @@ CLASSES = ("run_in", "run_oob", "pass_in", "pass_oob", "incomplete", "kneel", "s
 RUN_IN, RUN_OOB, PASS_IN, PASS_OOB, INCOMPLETE, KNEEL, SPIKE = range(7)
 N_CLASS = len(CLASSES)
 TRAIN_SECS = 600.0  # train on the last ten minutes of each half
+KNEEL_END_SECS = 45.0  # a kneel this close to the end of a half with no later snap ended it
 APPLY_SECS = 300.0  # the simulator uses the model in the last five minutes of each half
 MIN_POOL = 60
 MIN_RESID = 40
@@ -212,6 +213,13 @@ def build_late_data(r: Rows) -> LateData:
     # 2022 they are listed after the snap they precede.) Both teams' counts dropping = glitch.
     to_lab = np.where(used_off & used_def, -1, np.where(used_off, 1, np.where(used_def, 2, 0)))
     to_lab = np.where(has & ~np.isnan(X[idx, 5]) & ~np.isnan(X[idx, 6]), to_lab, -1)
+    # A kneel with no later snap in its half and under a kneel's burn left ran the clock out: no
+    # timeout followed and the clock used is what was left. Dropping these (next snap unknown) kept
+    # only kneels the defense stopped with a timeout, so the models learned that late kneels get
+    # timeouts and short clock use, and the simulator played too many kneels.
+    ended = (cls == KNEEL) & ~has & (in_half[idx] <= KNEEL_END_SECS)
+    el = np.where(ended, in_half[idx], el)
+    to_lab = np.where(ended, 0, to_lab)
     turnover = (r.is_int | r.is_fumble_lost)[idx]
     yards = np.where(np.isnan(r.yards_gained[idx]), 0.0, r.yards_gained[idx])
     yards = np.where(np.isin(cls, (KNEEL, SPIKE, INCOMPLETE)), 0.0, yards)
