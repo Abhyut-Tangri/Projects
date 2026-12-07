@@ -29,9 +29,13 @@ pick = [called[i] for i in rng.choice(len(called), 150, replace=False)] + [
 def run(i, d):  # type: ignore[no-untyped-def]
     e = evaluate_timeout(sim, d, n=4000, seed=i, n_boot=200)
     return {
-        "actual": d.actual, "caller": d.caller, "clock_in_half": d.in_half,
-        "margin": d.state.score_diff, "delta_pts": e.delta * 100,
-        "ci95": [e.delta_ci95[0] * 100, e.delta_ci95[1] * 100], "clock_saved_s": e.mean_runoff_secs,
+        "actual": d.actual,
+        "caller": d.caller,
+        "clock_in_half": d.in_half,
+        "margin": d.state.score_diff,
+        "delta_pts": e.delta * 100,
+        "ci95": [e.delta_ci95[0] * 100, e.delta_ci95[1] * 100],
+        "clock_saved_s": e.mean_runoff_secs,
         "wp_no_call_pts": e.wp_no_call * 100,
     }
 
