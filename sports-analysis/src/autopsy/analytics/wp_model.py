@@ -215,11 +215,14 @@ def _by_season(ds: Dataset, lo: int, hi: int) -> Dataset:
     return ds.subset((ds.season >= lo) & (ds.season <= hi))
 
 
-def train_and_evaluate(ds: Dataset, max_rounds: int = 2500) -> tuple[WPModel, dict[str, Any]]:
-    tr = _by_season(ds, *SPLITS["train"])
-    sel = _by_season(ds, *SPLITS["select"])
-    cal = _by_season(ds, *SPLITS["calibrate"])
-    te = _by_season(ds, *SPLITS["test"])
+def train_and_evaluate(
+    ds: Dataset, max_rounds: int = 2500, splits: dict[str, tuple[int, int]] | None = None
+) -> tuple[WPModel, dict[str, Any]]:
+    splits = splits or SPLITS
+    tr = _by_season(ds, *splits["train"])
+    sel = _by_season(ds, *splits["select"])
+    cal = _by_season(ds, *splits["calibrate"])
+    te = _by_season(ds, *splits["test"])
     if min(len(tr), len(sel), len(cal), len(te)) == 0:
         raise ValueError("dataset is missing one of the train/select/calibrate/test seasons")
 
@@ -252,7 +255,7 @@ def train_and_evaluate(ds: Dataset, max_rounds: int = 2500) -> tuple[WPModel, di
     bench = np.clip(te.source_wp[have], EPS, 1 - EPS)
 
     result: dict[str, Any] = {
-        "splits": SPLITS,
+        "splits": splits,
         "features": list(FEATURE_NAMES),
         "monotone": list(MONOTONE),
         "n_rounds": n_rounds,
@@ -277,7 +280,7 @@ def train_and_evaluate(ds: Dataset, max_rounds: int = 2500) -> tuple[WPModel, di
     model.meta = {
         "version": result["model_version"],
         "features": list(FEATURE_NAMES),
-        "splits": SPLITS,
+        "splits": splits,
         "n_rounds": n_rounds,
         "calibration_choice": kind,
         "calibration_cv_log_loss_select_vs_calibrate": cal_scores,
