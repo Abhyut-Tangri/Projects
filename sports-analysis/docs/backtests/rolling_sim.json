@@ -1,0 +1,710 @@
+{
+ "2021": {
+  "whole_game_and_states": {
+   "season": 2021,
+   "real": {
+    "plays_per_game_run_pass_punt_fg": 132.70877192982456,
+    "n_games": 285,
+    "points_per_team": 23.033333333333335,
+    "total_points_mean": 46.06666666666667,
+    "total_points_sd": 13.718438524684782,
+    "margin_sd": 15.283947930017472
+   },
+   "sim_games": {
+    "points_per_team": 22.478675,
+    "total_points_mean": 44.95735,
+    "total_points_sd": 12.546984935732569,
+    "margin_sd": 13.601501385416979,
+    "margin_mean": -0.09225,
+    "plays_per_game": 140.21215,
+    "opening_possession_wp": 0.500625
+   },
+   "states": {
+    "n": 400,
+    "trials_per_state": 500,
+    "corr_sim_vs_wp": 0.9950285654063419,
+    "mean_bias_sim_minus_wp": -0.005180229932929965,
+    "rmse_sim_vs_wp": 0.03216718879502534,
+    "brier_sim": 0.16164425000000002,
+    "brier_wp_model": 0.16147336206946897,
+    "brier_constant_half": 0.25,
+    "brier_sim_minus_wp_model": 0.0001708879305310492,
+    "brier_diff_se": 0.0013749673087007626,
+    "by_phase": {
+     "first_half": {
+      "n": 198,
+      "bias_sim_minus_wp": -0.0035987322452699735,
+      "rmse_sim_vs_wp": 0.02907234353939667
+     },
+     "third_quarter": {
+      "n": 106,
+      "bias_sim_minus_wp": -0.0017700109136242973,
+      "rmse_sim_vs_wp": 0.02783100732470163
+     },
+     "fourth_q_to_last_5min": {
+      "n": 58,
+      "bias_sim_minus_wp": -0.006780628570196681,
+      "rmse_sim_vs_wp": 0.03537143700875285
+     },
+     "last_5_min": {
+      "n": 38,
+      "bias_sim_minus_wp": -0.020490667755077588,
+      "rmse_sim_vs_wp": 0.049169808236998014
+     }
+    },
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.2,
+      "n": 92,
+      "mean_sim": 0.0673695652173913,
+      "frac_won": 0.06521739130434782
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.4,
+      "n": 73,
+      "mean_sim": 0.30349315068493155,
+      "frac_won": 0.3013698630136986
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.6000000000000001,
+      "n": 87,
+      "mean_sim": 0.5091954022988506,
+      "frac_won": 0.4942528735632184
+     },
+     {
+      "lo": 0.6000000000000001,
+      "hi": 0.8,
+      "n": 71,
+      "mean_sim": 0.6999154929577465,
+      "frac_won": 0.676056338028169
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0,
+      "n": 77,
+      "mean_sim": 0.9287922077922075,
+      "frac_won": 0.8831168831168831
+     }
+    ]
+   }
+  },
+  "late": {
+   "season": 2021,
+   "window_in_half_secs": [
+    30.0,
+    300.0
+   ],
+   "trials_per_state": 600,
+   "groups": {
+    "all": {
+     "n": 1200,
+     "bias_vs_outcome": 0.004784722222222224,
+     "bias_vs_outcome_se": 0.009886227158083714,
+     "bias_vs_wp_model": -0.005213236667779135,
+     "bias_vs_wp_model_se": 0.0011222292532543678,
+     "rmse_vs_wp_model": 0.03922315684370783,
+     "brier_sim": 0.11730787847222222,
+     "brier_wp_model": 0.11734734877907536,
+     "mean_sim": 0.5081180555555556,
+     "mean_wp_model": 0.5133312922233347,
+     "mean_outcome": 0.5033333333333333
+    },
+    "possession_team_trailing": {
+     "n": 603,
+     "bias_vs_outcome": 0.005071862907683804,
+     "bias_vs_outcome_se": 0.013880404625973413,
+     "bias_vs_wp_model": -0.015641968585525586,
+     "bias_vs_wp_model_se": 0.0017557221215048302,
+     "rmse_vs_wp_model": 0.04586343818881491,
+     "brier_sim": 0.11620310023954301,
+     "brier_wp_model": 0.11546568626115228,
+     "mean_sim": 0.18417634051962412,
+     "mean_wp_model": 0.1998183091051497,
+     "mean_outcome": 0.1791044776119403
+    },
+    "possession_team_tied": {
+     "n": 99,
+     "bias_vs_outcome": -0.03096801346801346,
+     "bias_vs_outcome_se": 0.04762525201922532,
+     "bias_vs_wp_model": -0.003259560090666354,
+     "bias_vs_wp_model_se": 0.004435379185714477,
+     "rmse_vs_wp_model": 0.044251677884239796,
+     "brier_sim": 0.2255073162177329,
+     "brier_wp_model": 0.22646225552226146,
+     "mean_sim": 0.6053956228956229,
+     "mean_wp_model": 0.6086551829862892,
+     "mean_outcome": 0.6363636363636364
+    },
+    "possession_team_leading": {
+     "n": 498,
+     "bias_vs_outcome": 0.01154451137884873,
+     "bias_vs_outcome_se": 0.013956529567616394,
+     "bias_vs_wp_model": 0.007025942780548063,
+     "bias_vs_wp_model_se": 0.001203677169782893,
+     "rmse_vs_wp_model": 0.027764825931845857,
+     "brier_sim": 0.09713606509370817,
+     "brier_wp_model": 0.09793422976448138,
+     "mean_sim": 0.8810224230254351,
+     "mean_wp_model": 0.873996480244887,
+     "mean_outcome": 0.8694779116465864
+    },
+    "trailing_last_2min": {
+     "n": 299,
+     "bias_vs_outcome": -0.003494983277591976,
+     "bias_vs_outcome_se": 0.020545037868738424,
+     "bias_vs_wp_model": -0.01712197482518852,
+     "bias_vs_wp_model_se": 0.0029007171896636144,
+     "rmse_vs_wp_model": 0.05299996156624052,
+     "brier_sim": 0.12621969063545152,
+     "brier_wp_model": 0.12382783004702615,
+     "mean_sim": 0.19048494983277592,
+     "mean_wp_model": 0.20760692465796443,
+     "mean_outcome": 0.1939799331103679
+    },
+    "leading_last_2min": {
+     "n": 216,
+     "bias_vs_outcome": 0.03561342592592593,
+     "bias_vs_outcome_se": 0.02271334570785028,
+     "bias_vs_wp_model": 0.006916669767421392,
+     "bias_vs_wp_model_se": 0.0017588813938178985,
+     "rmse_vs_wp_model": 0.02675951592042764,
+     "brier_sim": 0.11270186792695472,
+     "brier_wp_model": 0.11355282851868823,
+     "mean_sim": 0.8782060185185185,
+     "mean_wp_model": 0.8712893487510972,
+     "mean_outcome": 0.8425925925925926
+    },
+    "trailing_has_timeouts": {
+     "n": 403,
+     "bias_vs_outcome": 0.0017617866004962755,
+     "bias_vs_outcome_se": 0.01818843641521182,
+     "bias_vs_wp_model": -0.015775613723391646,
+     "bias_vs_wp_model_se": 0.0020705479927045508,
+     "rmse_vs_wp_model": 0.04445895962972008,
+     "brier_sim": 0.13332324924179764,
+     "brier_wp_model": 0.13235521707452189,
+     "mean_sim": 0.2201240694789082,
+     "mean_wp_model": 0.23589968320229987,
+     "mean_outcome": 0.21836228287841192
+    },
+    "leading_defense_has_timeouts": {
+     "n": 359,
+     "bias_vs_outcome": 0.008774373259052929,
+     "bias_vs_outcome_se": 0.0182004692950808,
+     "bias_vs_wp_model": 0.00667185838200409,
+     "bias_vs_wp_model_se": 0.001208257444094992,
+     "rmse_vs_wp_model": 0.02384560308849944,
+     "brier_sim": 0.11899828226555245,
+     "brier_wp_model": 0.11954712413360294,
+     "mean_sim": 0.8583565459610029,
+     "mean_wp_model": 0.8516846875789986,
+     "mean_outcome": 0.8495821727019499
+    },
+    "end_of_game": {
+     "n": 605,
+     "bias_vs_outcome": -0.00947382920110193,
+     "bias_vs_outcome_se": 0.009733534477480363,
+     "bias_vs_wp_model": -0.00885238687930073,
+     "bias_vs_wp_model_se": 0.0019216556492055606,
+     "rmse_vs_wp_model": 0.04808830227930304,
+     "brier_sim": 0.05740847796143251,
+     "brier_wp_model": 0.05708660041353316,
+     "mean_sim": 0.47482369146005504,
+     "mean_wp_model": 0.48367607833935583,
+     "mean_outcome": 0.484297520661157
+    },
+    "end_of_first_half": {
+     "n": 595,
+     "bias_vs_outcome": 0.019282913165266105,
+     "bias_vs_outcome_se": 0.01728856234607484,
+     "bias_vs_wp_model": -0.0015129242678286056,
+     "bias_vs_wp_model_se": 0.0011220699827721536,
+     "rmse_vs_wp_model": 0.027412011278853177,
+     "brier_sim": 0.17821399159663867,
+     "brier_wp_model": 0.17862088283143338,
+     "mean_sim": 0.5419719887955182,
+     "mean_wp_model": 0.5434849130633468,
+     "mean_outcome": 0.5226890756302521
+    }
+   },
+   "brier_sim_minus_wp_model": -3.947030685313611e-05,
+   "brier_diff_se": 0.0010975511206367564
+  },
+  "seconds": 529.3299577236176
+ },
+ "2022": {
+  "whole_game_and_states": {
+   "season": 2022,
+   "real": {
+    "plays_per_game_run_pass_punt_fg": 132.81338028169014,
+    "n_games": 284,
+    "points_per_team": 22.015845070422536,
+    "total_points_mean": 44.03169014084507,
+    "total_points_sd": 13.775963296592284,
+    "margin_sd": 12.397580309089886
+   },
+   "sim_games": {
+    "points_per_team": 22.4912,
+    "total_points_mean": 44.9824,
+    "total_points_sd": 12.639429980817964,
+    "margin_sd": 13.673875935885919,
+    "margin_mean": -0.2117,
+    "plays_per_game": 139.6882,
+    "opening_possession_wp": 0.49575
+   },
+   "states": {
+    "n": 400,
+    "trials_per_state": 500,
+    "corr_sim_vs_wp": 0.9958509565297667,
+    "mean_bias_sim_minus_wp": -0.0022606097722149905,
+    "rmse_sim_vs_wp": 0.02882469579283452,
+    "brier_sim": 0.20411130249999998,
+    "brier_wp_model": 0.20322458597979773,
+    "brier_constant_half": 0.25,
+    "brier_sim_minus_wp_model": 0.0008867165202022843,
+    "brier_diff_se": 0.0013200067033242908,
+    "by_phase": {
+     "first_half": {
+      "n": 195,
+      "bias_sim_minus_wp": -0.004072378071413607,
+      "rmse_sim_vs_wp": 0.028219719897189546
+     },
+     "third_quarter": {
+      "n": 91,
+      "bias_sim_minus_wp": 0.004507378521674803,
+      "rmse_sim_vs_wp": 0.022352649175740886
+     },
+     "fourth_q_to_last_5min": {
+      "n": 71,
+      "bias_sim_minus_wp": -0.005697913395166912,
+      "rmse_sim_vs_wp": 0.03225203135521888
+     },
+     "last_5_min": {
+      "n": 43,
+      "bias_sim_minus_wp": -0.0026918553343232305,
+      "rmse_sim_vs_wp": 0.036642653753096964
+     }
+    },
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.2,
+      "n": 74,
+      "mean_sim": 0.08136486486486487,
+      "frac_won": 0.2702702702702703
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.4,
+      "n": 62,
+      "mean_sim": 0.310532258064516,
+      "frac_won": 0.3870967741935484
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.6000000000000001,
+      "n": 99,
+      "mean_sim": 0.5118383838383839,
+      "frac_won": 0.47474747474747475
+     },
+     {
+      "lo": 0.6000000000000001,
+      "hi": 0.8,
+      "n": 72,
+      "mean_sim": 0.6959027777777779,
+      "frac_won": 0.6527777777777778
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0,
+      "n": 93,
+      "mean_sim": 0.9264301075268816,
+      "frac_won": 0.8817204301075269
+     }
+    ]
+   }
+  },
+  "late": {
+   "season": 2022,
+   "window_in_half_secs": [
+    30.0,
+    300.0
+   ],
+   "trials_per_state": 600,
+   "groups": {
+    "all": {
+     "n": 1200,
+     "bias_vs_outcome": -0.02012361111111111,
+     "bias_vs_outcome_se": 0.011543334249029273,
+     "bias_vs_wp_model": -0.004712778999453735,
+     "bias_vs_wp_model_se": 0.0010544062356537252,
+     "rmse_vs_wp_model": 0.036828484867561996,
+     "brier_sim": 0.16030323842592595,
+     "brier_wp_model": 0.15841713113478126,
+     "mean_sim": 0.4873763888888889,
+     "mean_wp_model": 0.4920891678883426,
+     "mean_outcome": 0.5075
+    },
+    "possession_team_trailing": {
+     "n": 655,
+     "bias_vs_outcome": -0.08122137404580151,
+     "bias_vs_outcome_se": 0.015657006967528517,
+     "bias_vs_wp_model": -0.013902942981699008,
+     "bias_vs_wp_model_se": 0.0015290008379594453,
+     "rmse_vs_wp_model": 0.0415280550589264,
+     "brier_sim": 0.16716483460559795,
+     "brier_wp_model": 0.16492296246569987,
+     "mean_sim": 0.20580152671755728,
+     "mean_wp_model": 0.21970446969925628,
+     "mean_outcome": 0.2870229007633588
+    },
+    "possession_team_tied": {
+     "n": 107,
+     "bias_vs_outcome": 0.004688473520249226,
+     "bias_vs_outcome_se": 0.04553566623758417,
+     "bias_vs_wp_model": -0.0020485495162200834,
+     "bias_vs_wp_model_se": 0.00386761516375192,
+     "rmse_vs_wp_model": 0.040059335865600315,
+     "brier_sim": 0.2218861500519211,
+     "brier_wp_model": 0.22020094393257938,
+     "mean_sim": 0.5934735202492213,
+     "mean_wp_model": 0.5955220697654412,
+     "mean_outcome": 0.5887850467289719
+    },
+    "possession_team_leading": {
+     "n": 438,
+     "bias_vs_outcome": 0.0651826484018265,
+     "bias_vs_outcome_se": 0.017277560256311143,
+     "bias_vs_wp_model": 0.008379652173296616,
+     "bias_vs_wp_model_se": 0.0012411805016838498,
+     "rmse_vs_wp_model": 0.027294143860623114,
+     "brier_sim": 0.13499794837645865,
+     "brier_wp_model": 0.13359478526465318,
+     "mean_sim": 0.8825342465753425,
+     "mean_wp_model": 0.8741545944020458,
+     "mean_outcome": 0.817351598173516
+    },
+    "trailing_last_2min": {
+     "n": 303,
+     "bias_vs_outcome": -0.06220847084708472,
+     "bias_vs_outcome_se": 0.022425065774701654,
+     "bias_vs_wp_model": -0.014634278737635203,
+     "bias_vs_wp_model_se": 0.0028219213186032985,
+     "rmse_vs_wp_model": 0.051254500411888705,
+     "brier_sim": 0.15624361707004034,
+     "brier_wp_model": 0.1549251358775826,
+     "mean_sim": 0.2150192519251925,
+     "mean_wp_model": 0.22965353066282776,
+     "mean_outcome": 0.27722772277227725
+    },
+    "leading_last_2min": {
+     "n": 204,
+     "bias_vs_outcome": 0.06562091503267974,
+     "bias_vs_outcome_se": 0.0248200606662969,
+     "bias_vs_wp_model": 0.0104311480474649,
+     "bias_vs_wp_model_se": 0.0021385245722057213,
+     "rmse_vs_wp_model": 0.032276298860888224,
+     "brier_sim": 0.12997732843137255,
+     "brier_wp_model": 0.12857319822046512,
+     "mean_sim": 0.884248366013072,
+     "mean_wp_model": 0.873817217965607,
+     "mean_outcome": 0.8186274509803921
+    },
+    "trailing_has_timeouts": {
+     "n": 465,
+     "bias_vs_outcome": -0.08996236559139785,
+     "bias_vs_outcome_se": 0.019772740024949338,
+     "bias_vs_wp_model": -0.015132617498870708,
+     "bias_vs_wp_model_se": 0.0018398939200718598,
+     "rmse_vs_wp_model": 0.04246314394421021,
+     "brier_sim": 0.18989020758661887,
+     "brier_wp_model": 0.1868348404277552,
+     "mean_sim": 0.2455215053763441,
+     "mean_wp_model": 0.2606541228752148,
+     "mean_outcome": 0.33548387096774196
+    },
+    "leading_defense_has_timeouts": {
+     "n": 285,
+     "bias_vs_outcome": 0.08976315789473685,
+     "bias_vs_outcome_se": 0.024183877679779715,
+     "bias_vs_wp_model": 0.008389068939868734,
+     "bias_vs_wp_model_se": 0.0016257813064467646,
+     "rmse_vs_wp_model": 0.028699798984479295,
+     "brier_sim": 0.1747425073099415,
+     "brier_wp_model": 0.17353613140788324,
+     "mean_sim": 0.8441491228070176,
+     "mean_wp_model": 0.8357600538671488,
+     "mean_outcome": 0.7543859649122807
+    },
+    "end_of_game": {
+     "n": 637,
+     "bias_vs_outcome": -0.027878074306645736,
+     "bias_vs_outcome_se": 0.013167984144094562,
+     "bias_vs_wp_model": -0.005838370482696178,
+     "bias_vs_wp_model_se": 0.0017719546882434445,
+     "rmse_vs_wp_model": 0.04510159738459298,
+     "brier_sim": 0.11123031571603,
+     "brier_wp_model": 0.10960661438843411,
+     "mean_sim": 0.47133699633699633,
+     "mean_wp_model": 0.4771753668196925,
+     "mean_outcome": 0.49921507064364207
+    },
+    "end_of_first_half": {
+     "n": 563,
+     "bias_vs_outcome": -0.011349911190053281,
+     "bias_vs_outcome_se": 0.019573490557448954,
+     "bias_vs_wp_model": -0.00343924121113147,
+     "bias_vs_wp_model_se": 0.0010128839263933518,
+     "rmse_vs_wp_model": 0.024278161724627146,
+     "brier_sim": 0.21582624333925401,
+     "brier_wp_model": 0.2136432397802931,
+     "mean_sim": 0.5055239786856128,
+     "mean_wp_model": 0.5089632198967443,
+     "mean_outcome": 0.5168738898756661
+    }
+   },
+   "brier_sim_minus_wp_model": 0.0018861072911446589,
+   "brier_diff_se": 0.0008989391897553669
+  },
+  "seconds": 604.4624917507172
+ },
+ "2023": {
+  "whole_game_and_states": {
+   "season": 2023,
+   "real": {
+    "plays_per_game_run_pass_punt_fg": 133.49473684210525,
+    "n_games": 285,
+    "points_per_team": 21.9,
+    "total_points_mean": 43.8,
+    "total_points_sd": 13.680002051913256,
+    "margin_sd": 14.378871165022018
+   },
+   "sim_games": {
+    "points_per_team": 22.464225,
+    "total_points_mean": 44.92845,
+    "total_points_sd": 12.599120231091534,
+    "margin_sd": 13.590793283598277,
+    "margin_mean": 0.06315,
+    "plays_per_game": 139.54925,
+    "opening_possession_wp": 0.499275
+   },
+   "states": {
+    "n": 400,
+    "trials_per_state": 500,
+    "corr_sim_vs_wp": 0.9952248127935676,
+    "mean_bias_sim_minus_wp": -0.0007062816879113887,
+    "rmse_sim_vs_wp": 0.030021009099435603,
+    "brier_sim": 0.1428006625,
+    "brier_wp_model": 0.14041477813022746,
+    "brier_constant_half": 0.25,
+    "brier_sim_minus_wp_model": 0.002385884369772555,
+    "brier_diff_se": 0.0012509528122459613,
+    "by_phase": {
+     "first_half": {
+      "n": 187,
+      "bias_sim_minus_wp": 0.0008767086193074894,
+      "rmse_sim_vs_wp": 0.03164178207843528
+     },
+     "third_quarter": {
+      "n": 107,
+      "bias_sim_minus_wp": -0.005400149397562382,
+      "rmse_sim_vs_wp": 0.02405546131534231
+     },
+     "fourth_q_to_last_5min": {
+      "n": 61,
+      "bias_sim_minus_wp": 0.0019497746291676694,
+      "rmse_sim_vs_wp": 0.030052870263658195
+     },
+     "last_5_min": {
+      "n": 45,
+      "bias_sim_minus_wp": 0.0002760565818864678,
+      "rmse_sim_vs_wp": 0.035361214487256425
+     }
+    },
+    "reliability": [
+     {
+      "lo": 0.0,
+      "hi": 0.2,
+      "n": 74,
+      "mean_sim": 0.062364864864864866,
+      "frac_won": 0.013513513513513514
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.4,
+      "n": 60,
+      "mean_sim": 0.31758333333333333,
+      "frac_won": 0.21666666666666667
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.6000000000000001,
+      "n": 90,
+      "mean_sim": 0.5147222222222223,
+      "frac_won": 0.43333333333333335
+     },
+     {
+      "lo": 0.6000000000000001,
+      "hi": 0.8,
+      "n": 82,
+      "mean_sim": 0.6878170731707317,
+      "frac_won": 0.7073170731707317
+     },
+     {
+      "lo": 0.8,
+      "hi": 1.0,
+      "n": 94,
+      "mean_sim": 0.9259680851063831,
+      "frac_won": 0.9468085106382979
+     }
+    ]
+   }
+  },
+  "late": {
+   "season": 2023,
+   "window_in_half_secs": [
+    30.0,
+    300.0
+   ],
+   "trials_per_state": 600,
+   "groups": {
+    "all": {
+     "n": 1200,
+     "bias_vs_outcome": -0.015493055555555552,
+     "bias_vs_outcome_se": 0.010138597263611033,
+     "bias_vs_wp_model": -0.006606885629706418,
+     "bias_vs_wp_model_se": 0.0011873266959787038,
+     "rmse_vs_wp_model": 0.04165746700538173,
+     "brier_sim": 0.12358942013888888,
+     "brier_wp_model": 0.12189787894135826,
+     "mean_sim": 0.5153402777777778,
+     "mean_wp_model": 0.5219471634074843,
+     "mean_outcome": 0.5308333333333334
+    },
+    "possession_team_trailing": {
+     "n": 599,
+     "bias_vs_outcome": -0.023117696160267105,
+     "bias_vs_outcome_se": 0.014652255891534252,
+     "bias_vs_wp_model": -0.017625681694621125,
+     "bias_vs_wp_model_se": 0.0017930919459806123,
+     "rmse_vs_wp_model": 0.04729224791144617,
+     "brier_sim": 0.12913290089964757,
+     "brier_wp_model": 0.12718901437077704,
+     "mean_sim": 0.2072662771285476,
+     "mean_wp_model": 0.2248919588231687,
+     "mean_outcome": 0.2303839732888147
+    },
+    "possession_team_tied": {
+     "n": 105,
+     "bias_vs_outcome": 0.007579365079365081,
+     "bias_vs_outcome_se": 0.04827351254654509,
+     "bias_vs_wp_model": -0.005320740878114039,
+     "bias_vs_wp_model_se": 0.004196316714245935,
+     "rmse_vs_wp_model": 0.043327393759021705,
+     "brier_sim": 0.2447423082010582,
+     "brier_wp_model": 0.24168466076552533,
+     "mean_sim": 0.5885317460317461,
+     "mean_wp_model": 0.5938524869098601,
+     "mean_outcome": 0.580952380952381
+    },
+    "possession_team_leading": {
+     "n": 496,
+     "bias_vs_outcome": -0.011169354838709677,
+     "bias_vs_outcome_se": 0.013554157628402931,
+     "bias_vs_wp_model": 0.006427819297645816,
+     "bias_vs_wp_model_se": 0.0014609775981655267,
+     "rmse_vs_wp_model": 0.033166350566870895,
+     "brier_sim": 0.0912474882392473,
+     "brier_wp_model": 0.09014989060716594,
+     "mean_sim": 0.8718951612903225,
+     "mean_wp_model": 0.8654673419926768,
+     "mean_outcome": 0.8830645161290323
+    },
+    "trailing_last_2min": {
+     "n": 281,
+     "bias_vs_outcome": -0.03127817319098458,
+     "bias_vs_outcome_se": 0.021756479900140624,
+     "bias_vs_wp_model": -0.022087052772944336,
+     "bias_vs_wp_model_se": 0.003207207913274203,
+     "rmse_vs_wp_model": 0.05812275983214341,
+     "brier_sim": 0.1339881054764729,
+     "brier_wp_model": 0.12998339744997314,
+     "mean_sim": 0.22494958481613286,
+     "mean_wp_model": 0.2470366375890772,
+     "mean_outcome": 0.25622775800711745
+    },
+    "leading_last_2min": {
+     "n": 253,
+     "bias_vs_outcome": -0.016554677206851116,
+     "bias_vs_outcome_se": 0.01928730554692932,
+     "bias_vs_wp_model": 0.003269625155376595,
+     "bias_vs_wp_model_se": 0.00166895145445922,
+     "rmse_vs_wp_model": 0.026746894863966593,
+     "brier_sim": 0.09439009661835748,
+     "brier_wp_model": 0.09263502531585213,
+     "mean_sim": 0.8648682476943347,
+     "mean_wp_model": 0.861598622538958,
+     "mean_outcome": 0.8814229249011858
+    },
+    "trailing_has_timeouts": {
+     "n": 428,
+     "bias_vs_outcome": -0.02772001557632399,
+     "bias_vs_outcome_se": 0.01855055800632181,
+     "bias_vs_wp_model": -0.01797811100470281,
+     "bias_vs_wp_model_se": 0.001755176794789876,
+     "rmse_vs_wp_model": 0.04051825247900124,
+     "brier_sim": 0.14805312986760125,
+     "brier_wp_model": 0.14567960595820148,
+     "mean_sim": 0.23629867601246107,
+     "mean_wp_model": 0.2542767870171639,
+     "mean_outcome": 0.26401869158878505
+    },
+    "leading_defense_has_timeouts": {
+     "n": 340,
+     "bias_vs_outcome": -0.0038897058823529405,
+     "bias_vs_outcome_se": 0.018100430198255343,
+     "bias_vs_wp_model": 0.007006493928216671,
+     "bias_vs_wp_model_se": 0.0016934840388773712,
+     "rmse_vs_wp_model": 0.03200270210065328,
+     "brier_sim": 0.11140782475490196,
+     "brier_wp_model": 0.10905884511072521,
+     "mean_sim": 0.846110294117647,
+     "mean_wp_model": 0.8391038001894304,
+     "mean_outcome": 0.85
+    },
+    "end_of_game": {
+     "n": 591,
+     "bias_vs_outcome": -0.012680485053581497,
+     "bias_vs_outcome_se": 0.011260393458298325,
+     "bias_vs_wp_model": -0.008259100375830542,
+     "bias_vs_wp_model_se": 0.0021419569578429317,
+     "rmse_vs_wp_model": 0.05272294271079553,
+     "brier_sim": 0.07509750305508554,
+     "brier_wp_model": 0.07175141909051018,
+     "mean_sim": 0.49324168076706154,
+     "mean_wp_model": 0.5015007811428921,
+     "mean_outcome": 0.505922165820643
+    },
+    "end_of_first_half": {
+     "n": 609,
+     "bias_vs_outcome": -0.01822249589490969,
+     "bias_vs_outcome_se": 0.016723189175868264,
+     "bias_vs_wp_model": -0.005003504816965273,
+     "bias_vs_wp_model_se": 0.001069669371299637,
+     "rmse_vs_wp_model": 0.026867235285127498,
+     "brier_sim": 0.17064807858967343,
+     "brier_wp_model": 0.17056217741730442,
+     "mean_sim": 0.5367857142857143,
+     "mean_wp_model": 0.5417892191026795,
+     "mean_outcome": 0.555008210180624
+    }
+   },
+   "brier_sim_minus_wp_model": 0.001691541197530629,
+   "brier_diff_se": 0.0010323839049679792
+  },
+  "seconds": 650.4785480499268
+ }
+}

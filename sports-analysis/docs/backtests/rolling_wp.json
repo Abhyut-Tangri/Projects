@@ -1,0 +1,128 @@
+[
+ {
+  "test_season": 2018,
+  "train": [
+   2010,
+   2015
+  ],
+  "n_rounds": 275,
+  "calibration": "none",
+  "brier_ours": 0.15799235717816137,
+  "brier_nflfastR": 0.15465880845783248,
+  "brier_diff": {
+   "n_games": 265,
+   "mean_diff": 0.003333548720328935,
+   "ci95_lo": 0.00020223549389199606,
+   "ci95_hi": 0.006459265767757295,
+   "frac_boot_a_worse": 0.98075
+  },
+  "cal_slope_ours": 1.122148268852751,
+  "cal_slope_nflfastR": 1.0528067170745075,
+  "n_test": 43008
+ },
+ {
+  "test_season": 2019,
+  "train": [
+   2010,
+   2016
+  ],
+  "n_rounds": 2438,
+  "calibration": "none",
+  "brier_ours": 0.15397568770286496,
+  "brier_nflfastR": 0.1536305201606077,
+  "brier_diff": {
+   "n_games": 266,
+   "mean_diff": 0.0003451675422572665,
+   "ci95_lo": -0.0026593942361387273,
+   "ci95_hi": 0.0033408256318731336,
+   "frac_boot_a_worse": 0.5885
+  },
+  "cal_slope_ours": 1.1435047465402672,
+  "cal_slope_nflfastR": 1.1031477486640764,
+  "n_test": 43607
+ },
+ {
+  "test_season": 2020,
+  "train": [
+   2010,
+   2017
+  ],
+  "n_rounds": 1195,
+  "calibration": "platt",
+  "brier_ours": 0.16020938087875913,
+  "brier_nflfastR": 0.16058938603193734,
+  "brier_diff": {
+   "n_games": 268,
+   "mean_diff": -0.0003800051531782354,
+   "ci95_lo": -0.0035223380501005017,
+   "ci95_hi": 0.002836617017363588,
+   "frac_boot_a_worse": 0.41225
+  },
+  "cal_slope_ours": 0.9284886167481625,
+  "cal_slope_nflfastR": 0.9936619295222698,
+  "n_test": 43997
+ },
+ {
+  "test_season": 2021,
+  "train": [
+   2010,
+   2018
+  ],
+  "n_rounds": 1546,
+  "calibration": "none",
+  "brier_ours": 0.15477295337582628,
+  "brier_nflfastR": 0.1561030692193857,
+  "brier_diff": {
+   "n_games": 284,
+   "mean_diff": -0.0013301158435593955,
+   "ci95_lo": -0.004279859693293251,
+   "ci95_hi": 0.0016992591804127033,
+   "frac_boot_a_worse": 0.191
+  },
+  "cal_slope_ours": 1.0975193741687475,
+  "cal_slope_nflfastR": 1.06436269886526,
+  "n_test": 45737
+ },
+ {
+  "test_season": 2022,
+  "train": [
+   2010,
+   2019
+  ],
+  "n_rounds": 737,
+  "calibration": "none",
+  "brier_ours": 0.19051519877437442,
+  "brier_nflfastR": 0.188539145493582,
+  "brier_diff": {
+   "n_games": 282,
+   "mean_diff": 0.0019760532807924095,
+   "ci95_lo": -0.0011890117612945118,
+   "ci95_hi": 0.005084949434983718,
+   "frac_boot_a_worse": 0.87975
+  },
+  "cal_slope_ours": 0.7289348274277405,
+  "cal_slope_nflfastR": 0.7430281046213326,
+  "n_test": 45151
+ },
+ {
+  "test_season": 2023,
+  "train": [
+   2010,
+   2020
+  ],
+  "n_rounds": 2488,
+  "calibration": "none",
+  "brier_ours": 0.1594561702099724,
+  "brier_nflfastR": 0.15834666138228956,
+  "brier_diff": {
+   "n_games": 285,
+   "mean_diff": 0.0011095088276828302,
+   "ci95_lo": -0.0019229777952488333,
+   "ci95_hi": 0.004119665801479333,
+   "frac_boot_a_worse": 0.769
+  },
+  "cal_slope_ours": 1.0763209534046163,
+  "cal_slope_nflfastR": 1.084613490519061,
+  "n_test": 45932
+ }
+]
