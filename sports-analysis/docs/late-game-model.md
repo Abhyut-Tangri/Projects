@@ -117,3 +117,10 @@ Not modeled and plausibly responsible (counts from the database): onside kicks (
 the last 5 minutes, recovered 15% of the time), two-point strategy (~50 a season in the last
 5 minutes; the simulator always kicks the extra point), and accepted penalties (~8.5 a game,
 excluded from the play pools). All of them help the trailing team.
+
+## Kneel censoring fix (plays-per-game investigation)
+Like-for-like (counting kneels and spikes, which the simulator counts), real 2023 games have 135.3 plays, not 133.5, so the plays gap was 4.2, not 6.5: 2.8 late (last 5 minutes of each half) and 1.5 earlier. From real 4th-quarter states the simulator plays 1.5-2.3 extra plays, about 0.6 of them kneels.
+
+Cause found: kneels that ended a half have no next snap, so the timeout and clock models were trained only on kneels the defense stopped with a timeout. The simulator then gave leaders' kneels a timeout 31% of the time (real: about 4-7%) and too little clock. Fix (`build_late_data`): a kneel with no later snap and 45 s or less left ran the clock out, so it is labeled no timeout, clock used = clock left. After refitting, timeouts after kneels are 7% (real 4%), and from real states the extra plays shrink from +1.36 to +0.94 (leading) and +0.99 to +0.56 (trailing). Full-game plays 139.5 to 139.0; trailing bias -1.76 to -1.66, leading +0.64 to +0.70 (2023). A modest gain.
+
+Still open: simulated kneels run about 0.4 per state above real (1.9 vs 1.3 per game), in-bounds passes about +0.2-0.4 per late state, and 1.5 extra plays per game outside the late windows. Run `autopsy fit-late` to refit the saved model.
