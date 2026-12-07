@@ -418,6 +418,27 @@ def fit_late_cmd(
     typer.echo(f"wrote {models_dir / 'late_v1.joblib'} and {out}")
 
 
+@app.command("fit-behavior")
+def fit_behavior_cmd(
+    db: DbOpt = Path("data/autopsy.duckdb"),
+    models_dir: Annotated[Path, typer.Option()] = Path("data/models"),
+    max_season: Annotated[int, typer.Option(help="last training season")] = 2022,
+    out: Annotated[Path, typer.Option()] = Path("docs/behavior_fit.json"),
+) -> None:
+    """Fit the onside-kick and two-point behavior models and score them on the next season."""
+    import json
+
+    from autopsy.analytics.rows import load_rows
+    from autopsy.sim.behavior import build_behavior_data, evaluate_behavior, fit_behavior_data
+
+    r = load_rows(connect(db), 2010, max_season + 1)
+    d = build_behavior_data(r)
+    model = fit_behavior_data(d, max_season)
+    model.save(models_dir / "behavior_v1.joblib")
+    out.write_text(json.dumps(evaluate_behavior(model, d, max_season + 1), indent=1))
+    typer.echo(f"wrote {models_dir / 'behavior_v1.joblib'} and {out}")
+
+
 @app.command("validate-sim")
 def validate_sim_cmd(
     season: Annotated[int, typer.Option()] = 2023,

@@ -28,12 +28,22 @@ con.close()
 inb = (RUN_IN, PASS_IN)
 cats = {
     "A defense stops clock while leader runs (last 2 min)": [
-        d for d in decs if d.actual == "call" and d.caller == "defense" and d.state.score_diff > 0
-        and d.in_half <= 120 and d.cls in inb
+        d
+        for d in decs
+        if d.actual == "call"
+        and d.caller == "defense"
+        and d.state.score_diff > 0
+        and d.in_half <= 120
+        and d.cls in inb
     ],
     "B trailing offense calls after in-bounds play (last 2 min)": [
-        d for d in decs if d.actual == "call" and d.caller == "offense" and d.state.score_diff < 0
-        and d.in_half <= 120 and d.cls in inb
+        d
+        for d in decs
+        if d.actual == "call"
+        and d.caller == "offense"
+        and d.state.score_diff < 0
+        and d.in_half <= 120
+        and d.cls in inb
     ],
     "C timeout after incomplete pass (clock already stopped)": [
         d for d in decs if d.actual == "call" and d.cls == INCOMPLETE
@@ -56,12 +66,24 @@ def run(i: int, k: str, d):  # type: ignore[no-untyped-def]
     e = evaluate_timeout(sim, d, n=6000, seed=i, n_boot=200, params=params, n_draw=3000)
     lo, hi = e.param_ci80 or e.delta_ci80
     return {
-        "category": k, "game": d.game_id, "team": d.team, "caller": d.caller, "actual": d.actual,
-        "clock_in_half": d.in_half, "margin_decider_view": d.state.score_diff,
-        "delta_pts": e.delta * 100, "mc_ci80": [e.delta_ci80[0] * 100, e.delta_ci80[1] * 100],
-        "param_mean_pts": (e.param_mean or 0) * 100, "param_ci80": [lo * 100, hi * 100],
-        "param_ci95": [(e.param_ci95 or e.delta_ci95)[0] * 100, (e.param_ci95 or e.delta_ci95)[1] * 100],
-        "clock_saved_s": e.mean_runoff_secs, "wp_call": e.wp_call * 100, "wp_no_call": e.wp_no_call * 100,
+        "category": k,
+        "game": d.game_id,
+        "team": d.team,
+        "caller": d.caller,
+        "actual": d.actual,
+        "clock_in_half": d.in_half,
+        "margin_decider_view": d.state.score_diff,
+        "delta_pts": e.delta * 100,
+        "mc_ci80": [e.delta_ci80[0] * 100, e.delta_ci80[1] * 100],
+        "param_mean_pts": (e.param_mean or 0) * 100,
+        "param_ci80": [lo * 100, hi * 100],
+        "param_ci95": [
+            (e.param_ci95 or e.delta_ci95)[0] * 100,
+            (e.param_ci95 or e.delta_ci95)[1] * 100,
+        ],
+        "clock_saved_s": e.mean_runoff_secs,
+        "wp_call": e.wp_call * 100,
+        "wp_no_call": e.wp_no_call * 100,
     }
 
 

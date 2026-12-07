@@ -1,0 +1,92 @@
+[
+ {
+  "season": 2023,
+  "note": "realized = WP model value from the chooser's side; one noisy draw per decision, so the mean over many decisions is what matters (se is not clustered by game). Bias = realized minus predicted, in win-probability units.",
+  "groups": {
+   "all": {
+    "n": 5412,
+    "predicted": 0.5149522338473989,
+    "realized_after_row": 0.5230936383377983,
+    "bias_after_row": 0.008141404490399476,
+    "se_after_row": 0.0006118226920273862,
+    "n_after_row": 5412,
+    "realized_next_snap": 0.5179084919746405,
+    "bias_next_snap": 0.002797102863195526,
+    "se_next_snap": 0.0005791529286395191,
+    "n_next_snap": 5362
+   },
+   "4th down: go": {
+    "n": 812,
+    "predicted": 0.35121824583299416,
+    "realized_after_row": 0.3538698638881417,
+    "bias_after_row": 0.0026516180551475256,
+    "se_after_row": 0.0029222130477033815,
+    "n_after_row": 812,
+    "realized_next_snap": 0.3486424850378635,
+    "bias_next_snap": 0.00037179056757162776,
+    "se_next_snap": 0.0028647485255438795,
+    "n_next_snap": 798
+   },
+   "4th down: punt": {
+    "n": 2237,
+    "predicted": 0.47768248813449404,
+    "realized_after_row": 0.480727735053398,
+    "bias_after_row": 0.0030452469189041036,
+    "se_after_row": 0.0005712121105295285,
+    "n_after_row": 2237,
+    "realized_next_snap": 0.4811983392708504,
+    "bias_next_snap": 0.003494580093550718,
+    "se_next_snap": 0.0005617799834137893,
+    "n_next_snap": 2233
+   },
+   "4th down: field goal": {
+    "n": 992,
+    "predicted": 0.5655760185694415,
+    "realized_after_row": 0.5802900615358167,
+    "bias_after_row": 0.014714042966375138,
+    "se_after_row": 0.0016770942062396357,
+    "n_after_row": 992,
+    "realized_next_snap": 0.5708875730264465,
+    "bias_next_snap": 0.0038940189167240907,
+    "se_next_snap": 0.001536118461600275,
+    "n_next_snap": 966
+   },
+   "tries: extra point": {
+    "n": 1241,
+    "predicted": 0.6606133004011774,
+    "realized_after_row": 0.6744783705921074,
+    "bias_after_row": 0.013865070190929977,
+    "se_after_row": 0.0004555072935506755,
+    "n_after_row": 1241,
+    "realized_next_snap": 0.6633396588434227,
+    "bias_next_snap": 0.002009641113683839,
+    "se_next_snap": 0.0004131566565675572,
+    "n_next_snap": 1236
+   },
+   "tries: two-point": {
+    "n": 130,
+    "predicted": 0.40218485992401015,
+    "realized_after_row": 0.42751614572466756,
+    "bias_after_row": 0.02533128580065737,
+    "se_after_row": 0.004919161457852296,
+    "n_after_row": 130,
+    "realized_next_snap": 0.41029089489907117,
+    "bias_next_snap": 0.005057679384223274,
+    "se_next_snap": 0.004732982473279243,
+    "n_next_snap": 129
+   },
+   "last 5 min of game": {
+    "n": 628,
+    "predicted": 0.49811933780400575,
+    "realized_after_row": 0.504504650385864,
+    "bias_after_row": 0.006385312581858332,
+    "se_after_row": 0.003097851975456853,
+    "n_after_row": 628,
+    "realized_next_snap": 0.4951877845957158,
+    "bias_next_snap": -0.002209142123026261,
+    "se_next_snap": 0.0029173999008139393,
+    "n_next_snap": 623
+   }
+  }
+ }
+]

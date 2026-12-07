@@ -57,13 +57,21 @@ def rolling_wp(
 
 
 def decision_calibration(con: duckdb.DuckDBPyConnection, season: int) -> dict[str, Any]:
-    """Predicted E[WP] of the option actually chosen vs the WP model's value right after the real
-    play, from the chooser's side. Bias = realized minus predicted (points of win probability)."""
+    """Predicted E[WP] of the option actually chosen vs what the WP model says happened, from the
+    chooser's side, in two ways: right after the real play (for kicks this is the kickoff state,
+    before the return) and at the next real snap (includes the return; this matches what the
+    decision layer's option values are defined on). Bias = realized minus predicted."""
     q = """
-    SELECT e.decision, e.actual, e.wp_actual, e.verdict, e.ytg, e.score_diff,
-           e.secs, s.posteam_is_home, v.wp_home_after
+    SELECT e.decision, e.actual, e.wp_actual, e.secs, s.posteam_is_home, v.wp_home_after,
+           (SELECT v2.wp_home_before FROM plays p2
+              JOIN play_values v2 USING (game_id, play_index)
+             WHERE p2.game_id = e.game_id AND p2.play_index > e.play_index
+               AND p2.kind = 'scrimmage' AND NOT p2.is_deleted
+               AND (p2.period <= 2) = (p0.period <= 2)
+             ORDER BY p2.play_index LIMIT 1) AS wp_home_next_snap
     FROM decision_evals e
     JOIN games g USING (game_id)
+    JOIN plays p0 USING (game_id, play_index)
     JOIN nfl_play_state s USING (game_id, play_index)
     JOIN play_values v USING (game_id, play_index)
     WHERE g.season = ? AND v.wp_home_after IS NOT NULL AND e.wp_actual IS NOT NULL
@@ -74,23 +82,25 @@ def decision_calibration(con: duckdb.DuckDBPyConnection, season: int) -> dict[st
     dec = np.array([r[0] for r in rows])
     act = np.array([r[1] for r in rows])
     pred = np.array([r[2] for r in rows], dtype=float)
-    home = np.array([bool(r[7]) for r in rows])
-    after_home = np.array([r[8] for r in rows], dtype=float)
-    # the value right after the play, from the chooser's side; after a punt/kick/turnover the
-    # chooser's side is still the original posteam
-    realized = np.where(home, after_home, 1.0 - after_home)
-    gap = realized - pred
-    secs = np.array([r[6] for r in rows], dtype=float)
+    secs = np.array([r[3] for r in rows], dtype=float)
+    home = np.array([bool(r[4]) for r in rows])
+    after_home = np.array([r[5] for r in rows], dtype=float)
+    next_home = np.array([np.nan if r[6] is None else r[6] for r in rows], dtype=float)
+    realized = {
+        "after_row": np.where(home, after_home, 1.0 - after_home),
+        "next_snap": np.where(home, next_home, 1.0 - next_home),
+    }
 
     def stat(m: np.ndarray) -> dict[str, float]:
-        n = int(m.sum())
-        return {
-            "n": n,
-            "predicted": float(pred[m].mean()),
-            "realized": float(realized[m].mean()),
-            "bias_realized_minus_predicted": float(gap[m].mean()),
-            "se": float(gap[m].std() / np.sqrt(n)),
-        }
+        out: dict[str, float] = {"n": int(m.sum()), "predicted": float(pred[m].mean())}
+        for name, real in realized.items():
+            ok = m & ~np.isnan(real)
+            gap = real[ok] - pred[ok]
+            out[f"realized_{name}"] = float(real[ok].mean())
+            out[f"bias_{name}"] = float(gap.mean())
+            out[f"se_{name}"] = float(gap.std() / np.sqrt(max(int(ok.sum()), 1)))
+            out[f"n_{name}"] = int(ok.sum())
+        return out
 
     groups = {
         "all": np.ones(len(rows), dtype=bool),
@@ -103,7 +113,8 @@ def decision_calibration(con: duckdb.DuckDBPyConnection, season: int) -> dict[st
     }
     return {
         "season": season,
-        "note": "realized = WP model value right after the real play; one noisy draw per decision, "
-        "so the mean over many decisions is what matters (se is not clustered by game)",
+        "note": "realized = WP model value from the chooser's side; one noisy draw per decision, "
+        "so the mean over many decisions is what matters (se is not clustered by game). "
+        "Bias = realized minus predicted, in win-probability units.",
         "groups": {k: stat(m) for k, m in groups.items() if m.sum() >= 20},
     }
