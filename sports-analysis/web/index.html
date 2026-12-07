@@ -119,7 +119,9 @@ async function api(path, body) {
 async function init() {
   const games = (await api("/games")).reverse();   // newest first
   $("game").innerHTML = games.map(g => `<option value="${g.game_id}">${g.season} wk ${g.week ?? "?"}: ${g.away_team} @ ${g.home_team} (${g.away_score ?? "-"}-${g.home_score ?? "-"})</option>`).join("");
-  $("game").onchange = load;
+  const want = decodeURIComponent(location.hash.slice(1));   // #nfl:2023_01_DET_KC links to a game
+  if (games.some(g => g.game_id === want)) $("game").value = want;
+  $("game").onchange = () => { location.hash = $("game").value; load(); };
   if (games.length) load(); else $("status").textContent = "no games ingested";
 }
 
@@ -127,8 +129,10 @@ async function load() {
   game = $("game").value; selected = null; $("whatif").hidden = true; $("to-out").innerHTML = "";
   $("status").textContent = "loading…";
   try {
-    [series, decisions, keyplays] = await Promise.all([
+    let kp;
+    [series, decisions, kp] = await Promise.all([
       api(`/games/${game}/wp`), api(`/games/${game}/decisions`), api(`/games/${game}/key-plays?top=10`)]);
+    keyplays = kp.plays;   // the endpoint returns {game, plays}
     $("status").textContent = "";
     draw(); renderKP();
   } catch (e) { $("status").textContent = e.message; }

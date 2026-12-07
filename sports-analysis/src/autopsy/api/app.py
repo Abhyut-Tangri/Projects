@@ -3,6 +3,7 @@ calls, so the numbers are identical). Local use only: no auth, binds to localhos
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Literal
 
@@ -201,8 +202,11 @@ def create_app(engine: Engine, web_dir: Path | None = None) -> FastAPI:
     )
 
     def guard(fn: Any, *a: Any, **k: Any) -> Any:
+        # one DuckDB cursor per request: the UI fires several requests at once and a connection
+        # refuses concurrent calls ("connection is busy"); cursors share the same database
+        eng = replace(engine, con=engine.con.cursor())
         try:
-            return fn(*a, **k)
+            return getattr(eng, fn.__name__)(*a, **k)
         except NotFound as e:
             raise HTTPException(404, str(e)) from e
         except ValueError as e:
@@ -214,7 +218,7 @@ def create_app(engine: Engine, web_dir: Path | None = None) -> FastAPI:
 
     @app.get("/games", response_model=list[Game])
     def games() -> Any:
-        return engine.games()
+        return guard(engine.games)
 
     @app.get("/games/{game_id}/wp", response_model=WPResponse)
     def wp(game_id: str) -> Any:
