@@ -1,9 +1,22 @@
 ---
 name: claude-branch
-description: Save or resume a compact handoff of unfinished work to conserve context. Use when the user says "branch this", "handoff", "save my progress for a new chat", or "resume branch".
+description: Save or resume a rolling project handoff so a long chat can continue in a fresh one with small context. Use when the user says "branch", "branch this", "handoff", or "resume".
 ---
 # claude-branch
 
-**Save** ("branch this"/"handoff"): output ONE code block, max 40 lines, from the current conversation only (no questions, no re-reading). Sections: Goal / Done / In progress / Next steps (ordered) / Key files (path:line) / Decisions & gotchas / Commands to run & test / State. Nothing outside the block except one line: "Paste this into a new chat and say 'resume branch'."
+**Branch** (user says "branch"): output ONE code block, max 40 lines, built from this chat only (no questions, no tools). If the user pasted a previous STATE block, MERGE it with new progress and rewrite it; never let it grow past 40 lines (drop what is obsolete).
 
-**Resume** ("resume branch" with a handoff pasted or attached): reply with a 3-line recap, then continue from the first "Next steps" item. Do not ask the user to re-explain.
+Template:
+```
+STATE: <project name> (updated <date>)
+Goal:
+Hypotheses & status:
+Data & files:
+Results so far:
+Decisions & why:
+Open questions:
+Next steps (ordered):
+```
+After the block add one line: "Replace the STATE in your Project knowledge with this, then start a new chat and say 'resume'."
+
+**Resume** (user says "resume", STATE is in Project knowledge or pasted): reply with a 3-line recap, then continue from the first Next step. Do not ask the user to re-explain.
