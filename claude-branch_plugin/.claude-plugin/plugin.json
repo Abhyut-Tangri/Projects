@@ -1,5 +1,5 @@
 {
-  "name": "claude-branch",
+  "name": "branch-handoff",
   "version": "0.1.0",
   "description": "Save a compact handoff of an unfinished project and resume it in a fresh session to conserve context.",
   "author": { "name": "Abhyut Tangri" }
