@@ -1,0 +1,14 @@
+{
+  "runs": 3,
+  "champion_frequency": {
+    "Houston": 1,
+    "Iowa State": 1,
+    "UConn": 1
+  },
+  "final_four_frequency": {
+    "UConn": 3,
+    "Purdue": 3,
+    "Iowa State": 3,
+    "Houston": 3
+  }
+}

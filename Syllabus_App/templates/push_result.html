@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Push Result{% endblock %}
+{% block content %}
+  <h1>Push to Calendar — done</h1>
+  <p>
+    {{ results.created|length }} created,
+    {{ results.updated|length }} updated,
+    {{ results.skipped|length }} skipped (unchanged)
+  </p>
+
+  {% for label in ["created", "updated"] %}
+    {% if results[label] %}
+      <h2>{{ label|capitalize }}</h2>
+      <ul>
+        {% for a in results[label] %}
+          <li>{{ a.title }} — {{ a.due_at }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endfor %}
+
+  <p><a href="{{ url_for('index') }}">Back to upload</a></p>
+{% endblock %}

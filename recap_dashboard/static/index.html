@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recap Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <h1 class="brand">Recap</h1>
+    <nav id="nav"></nav>
+    <div id="voice-bar">
+      <button id="voice-btn" title="Voice command (Cmd+Shift+Space)">🎤 Voice</button>
+      <span id="voice-indicator" class="idle"></span>
+      <button id="voice-history-btn" title="Voice command history">🕘</button>
+      <div id="voice-history-panel" hidden>
+        <div id="voice-history-list"></div>
+        <button id="voice-history-clear">Clear history</button>
+      </div>
+    </div>
+  </aside>
+  <div id="toast" hidden></div>
+  <main id="main">
+    <header id="panel-header">
+      <h2 id="panel-title">&nbsp;</h2>
+      <button id="refresh-btn" hidden>Refresh</button>
+    </header>
+    <section id="panel-body">
+      <div class="empty-state">Loading…</div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

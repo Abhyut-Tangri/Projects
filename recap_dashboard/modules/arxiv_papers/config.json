@@ -1,0 +1,14 @@
+{
+  "categories": ["cs.AI", "cs.LG", "cs.CL", "cs.SE", "cs.HC"],
+  "keywords": [
+    "agent", "tool use", "function calling", "multi-agent", "autonomous",
+    "reasoning", "chain-of-thought", "planning", "test-time compute", "search",
+    "quantization", "distillation", "small language model", "on-device",
+    "local inference", "efficient inference"
+  ],
+  "lookback_days": 7,
+  "top_n": 8,
+  "max_results_per_category": 75,
+  "prefilter_pool": 30,
+  "scorer": "rules"
+}

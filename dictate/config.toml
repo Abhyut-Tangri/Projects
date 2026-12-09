@@ -1,0 +1,38 @@
+# dictate configuration
+#
+# hotkey uses pynput GlobalHotKeys syntax, e.g. "<cmd>+<shift>+d", "<f19>"
+hotkey = "<cmd>+<shift>+d"
+
+# model_path may be absolute or relative to this project folder.
+# Accuracy upgrades: ggml-small.en.bin (best balance),
+# ggml-large-v3-turbo.bin (near-large quality at usable speed).
+model_path = "models/ggml-base.en.bin"
+
+# only "whispercpp" exists in v1; the seam is ready for mlx-whisper etc.
+backend = "whispercpp"
+
+language = "en"
+
+# safety cap on a single recording, in seconds
+max_seconds = 120
+
+
+# ── lecture_notes app (python -m lecture_notes) ──
+# A separate app for capturing a whole lecture and saving a local transcript.
+# The dictate app above ignores this table; lecture_notes reads only this table.
+[lecture]
+# different hotkey from dictation's ⌘⇧D so the two never collide
+hotkey = "<cmd>+<shift>+l"
+
+# larger model than dictation — lecture audio is distant/noisy and processing
+# is post-hoc, so accuracy matters more than speed. ggml-medium.en.bin is a
+# drop-in upgrade. Auto-downloaded to models/ on first run if missing.
+model_path = "models/ggml-small.en.bin"
+
+language = "en"
+
+# safety cap on a single recording, in minutes (lectures run long)
+max_minutes = 120
+
+# where timestamped transcripts are written (gitignored — personal data)
+notes_dir = "notes"

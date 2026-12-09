@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+recap_state.db
+voice_history.db
+.DS_Store

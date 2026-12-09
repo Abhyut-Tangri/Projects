@@ -1,0 +1,11 @@
+{
+  "finnhub_api_key": "${FINNHUB_API_KEY}",
+  "watchlist": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA", "META", "TSLA", "NFLX", "UBER", "COIN"],
+  "scan_tickers": ["JPM", "GS", "BAC", "XOM", "CVX", "UNH", "JNJ", "PFE", "WMT", "COST", "HD", "DIS", "BA", "CAT", "INTC", "AMD", "CRM", "ORCL", "PLTR", "AVGO"],
+  "index_symbols": ["SPY", "QQQ", "DIA"],
+  "index_names": {"SPY": "S&P 500 (SPY)", "QQQ": "Nasdaq-100 (QQQ)", "DIA": "Dow Jones (DIA)"},
+  "index_threshold_pct": 1.0,
+  "stock_threshold_pct": 3.0,
+  "top_n": 8,
+  "scorer": "rules"
+}

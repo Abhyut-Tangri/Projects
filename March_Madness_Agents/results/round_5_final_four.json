@@ -1,0 +1,93 @@
+{
+  "round_number": 5,
+  "round_name": "Final Four",
+  "regional_champions": {
+    "East": {
+      "team": "UConn",
+      "seed": 2
+    },
+    "West": {
+      "team": "Purdue",
+      "seed": 2
+    },
+    "Midwest": {
+      "team": "Iowa State",
+      "seed": 2
+    },
+    "South": {
+      "team": "Houston",
+      "seed": 2
+    }
+  },
+  "matchups": [
+    {
+      "region": "Final Four",
+      "round": 5,
+      "seed1": 2,
+      "team1": "UConn",
+      "seed2": 2,
+      "team2": "Purdue"
+    },
+    {
+      "region": "Final Four",
+      "round": 5,
+      "seed1": 2,
+      "team1": "Iowa State",
+      "seed2": 2,
+      "team2": "Houston"
+    }
+  ],
+  "results": [
+    {
+      "winner": "UConn",
+      "loser": "Purdue",
+      "winner_score": 78,
+      "loser_score": 68,
+      "confidence": 0.62,
+      "key_factors": [
+        "strong rebounding",
+        "accurate three-point shooting",
+        "effective defense"
+      ],
+      "margin_type": "comfortable",
+      "region": "Final Four",
+      "round": 5,
+      "seed1": 2,
+      "team1": "UConn",
+      "seed2": 2,
+      "team2": "Purdue",
+      "winner_seed": 2
+    },
+    {
+      "winner": "Iowa State",
+      "loser": "Houston",
+      "winner_score": 82,
+      "loser_score": 75,
+      "confidence": 0.62,
+      "key_factors": [
+        "Iowa State's 3-point shooting",
+        "Houston's struggles with rebounding",
+        "Cyclones' clutch free throw shooting"
+      ],
+      "margin_type": "comfortable",
+      "region": "Final Four",
+      "round": 5,
+      "seed1": 2,
+      "team1": "Iowa State",
+      "seed2": 2,
+      "team2": "Houston",
+      "winner_seed": 2
+    }
+  ],
+  "finalists": [
+    {
+      "team": "UConn",
+      "seed": 2
+    },
+    {
+      "team": "Iowa State",
+      "seed": 2
+    }
+  ],
+  "analysis": "The Final Four matchups yielded two relatively comfortable victories, with UConn and Iowa State emerging as the last two teams standing. UConn's 10-point win over Purdue was a testament to their balanced offense and stifling defense, which held the Boilermakers to a season-low shooting percentage. Meanwhile, Iowa State's high-powered offense proved too much for Houston to handle, as the Cyclones shot over 50% from the field to secure an 7-point win. As the stage is set for the championship game, UConn's experience and cohesion will be pitted against Iowa State's explosive scoring ability, making for a thrilling conclusion to the tournament. UConn's defense will be the key factor in determining whether they can contain Iowa State's potent offense and claim the national title."
+}

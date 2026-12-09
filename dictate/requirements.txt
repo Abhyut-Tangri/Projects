@@ -1,0 +1,7 @@
+# voicecore (the reusable pipeline)
+numpy
+sounddevice     # PortAudio capture (brew: portaudio)
+soundfile       # WAV I/O for transcribe_file + fixtures
+
+# dictate app layer only — voicecore must never import this
+pynput          # global hotkey + paste keystroke synthesis

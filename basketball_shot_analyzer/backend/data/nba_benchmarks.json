@@ -1,0 +1,107 @@
+{
+  "Klay Thompson": {
+    "position": "SG",
+    "height_cm": 200,
+    "career_3p_percentage": 0.414,
+    "shooting_style": "Pure, high release, minimal leg drive",
+    "sample_sources": [
+      "YouTube: Klay Thompson shooting mechanics breakdown",
+      "ESPN stats: career shooting percentages",
+      "Public basketball biomechanics research: release height studies"
+    ],
+    "optimal_form": {
+      "release_height_percent":       { "value": 0.89, "min": 0.87, "max": 0.91 },
+      "elbow_angle_degrees":          { "value": 47,   "min": 45,   "max": 50   },
+      "wrist_elevation_degrees":      { "value": 37,   "min": 35,   "max": 40   },
+      "hip_shoulder_separation":      { "value": 18,   "min": 15,   "max": 20   },
+      "leg_drive_angle":              { "value": 25,   "min": 20,   "max": 30   },
+      "release_distance_inches":      { "value": 14,   "min": 12,   "max": 16   },
+      "release_consistency_variance": { "value": 0.08, "min": 0.05, "max": 0.15 },
+      "follow_through_duration":      { "value": 0.42, "min": 0.35, "max": 0.50 }
+    }
+  },
+  "Steph Curry": {
+    "position": "PG",
+    "height_cm": 188,
+    "career_3p_percentage": 0.403,
+    "shooting_style": "Quick release, deep range, high leg drive",
+    "sample_sources": [
+      "YouTube: Steph Curry shooting form analysis",
+      "ESPN stats: three-point shooting records",
+      "NBA biomechanics: quick release mechanics study"
+    ],
+    "optimal_form": {
+      "release_height_percent":       { "value": 0.87, "min": 0.85, "max": 0.90 },
+      "elbow_angle_degrees":          { "value": 46,   "min": 44,   "max": 49   },
+      "wrist_elevation_degrees":      { "value": 36,   "min": 34,   "max": 39   },
+      "hip_shoulder_separation":      { "value": 16,   "min": 13,   "max": 18   },
+      "leg_drive_angle":              { "value": 38,   "min": 35,   "max": 42   },
+      "release_distance_inches":      { "value": 13,   "min": 11,   "max": 15   },
+      "release_consistency_variance": { "value": 0.06, "min": 0.04, "max": 0.10 },
+      "follow_through_duration":      { "value": 0.38, "min": 0.30, "max": 0.45 }
+    }
+  },
+  "Ray Allen": {
+    "position": "SG",
+    "height_cm": 198,
+    "career_3p_percentage": 0.400,
+    "shooting_style": "Textbook form, high release, smooth rhythm",
+    "sample_sources": [
+      "YouTube: Ray Allen shooting form breakdown",
+      "ESPN stats: career three-point percentage",
+      "Basketball: most-studied shooting mechanics in sport"
+    ],
+    "optimal_form": {
+      "release_height_percent":       { "value": 0.90, "min": 0.88, "max": 0.92 },
+      "elbow_angle_degrees":          { "value": 48,   "min": 46,   "max": 51   },
+      "wrist_elevation_degrees":      { "value": 38,   "min": 36,   "max": 41   },
+      "hip_shoulder_separation":      { "value": 19,   "min": 16,   "max": 22   },
+      "leg_drive_angle":              { "value": 28,   "min": 23,   "max": 33   },
+      "release_distance_inches":      { "value": 14,   "min": 12,   "max": 16   },
+      "release_consistency_variance": { "value": 0.05, "min": 0.03, "max": 0.08 },
+      "follow_through_duration":      { "value": 0.45, "min": 0.38, "max": 0.52 }
+    }
+  },
+  "Damian Lillard": {
+    "position": "PG",
+    "height_cm": 190,
+    "career_3p_percentage": 0.373,
+    "shooting_style": "High release, quick tempo, good balance",
+    "sample_sources": [
+      "YouTube: Damian Lillard shooting mechanics",
+      "ESPN stats: three-point shooting percentage",
+      "NBA: deep-range shooting analysis"
+    ],
+    "optimal_form": {
+      "release_height_percent":       { "value": 0.88, "min": 0.86, "max": 0.91 },
+      "elbow_angle_degrees":          { "value": 46,   "min": 44,   "max": 49   },
+      "wrist_elevation_degrees":      { "value": 36,   "min": 34,   "max": 39   },
+      "hip_shoulder_separation":      { "value": 17,   "min": 14,   "max": 19   },
+      "leg_drive_angle":              { "value": 32,   "min": 28,   "max": 37   },
+      "release_distance_inches":      { "value": 14,   "min": 12,   "max": 16   },
+      "release_consistency_variance": { "value": 0.07, "min": 0.05, "max": 0.11 },
+      "follow_through_duration":      { "value": 0.40, "min": 0.32, "max": 0.48 }
+    }
+  },
+  "Kawhi Leonard": {
+    "position": "SF",
+    "height_cm": 200,
+    "career_3p_percentage": 0.372,
+    "shooting_style": "Efficient, compact form, high release",
+    "sample_sources": [
+      "YouTube: Kawhi Leonard shooting breakdown",
+      "ESPN stats: shooting percentages",
+      "NBA: efficient wing shooter mechanics"
+    ],
+    "optimal_form": {
+      "release_height_percent":       { "value": 0.88, "min": 0.86, "max": 0.91 },
+      "elbow_angle_degrees":          { "value": 45,   "min": 43,   "max": 48   },
+      "wrist_elevation_degrees":      { "value": 35,   "min": 33,   "max": 38   },
+      "hip_shoulder_separation":      { "value": 16,   "min": 13,   "max": 18   },
+      "leg_drive_angle":              { "value": 30,   "min": 25,   "max": 35   },
+      "release_distance_inches":      { "value": 13,   "min": 11,   "max": 15   },
+      "release_consistency_variance": { "value": 0.06, "min": 0.04, "max": 0.09 },
+      "follow_through_duration":      { "value": 0.41, "min": 0.33, "max": 0.49 }
+    }
+  }
+}
