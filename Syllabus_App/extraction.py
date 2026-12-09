@@ -1,7 +1,9 @@
+import json
 from datetime import date, datetime, time
 
-import anthropic
 import pdfplumber
+from groq import Groq
+from pydantic import ValidationError
 
 import config
 from models import ExtractionResult
@@ -12,7 +14,11 @@ and required reading that has an explicit due/exam date. Do not invent items tha
 the text. Classify each item's type as exactly one of: assignment, exam, reading (quizzes and
 projects count as assignment; midterms/finals count as exam). Normalize dates to ISO
 YYYY-MM-DD. Only set due_time if the syllabus states a specific time (e.g., "in class 2pm",
-"11:59pm") - otherwise leave it null; do not guess a time."""
+"11:59pm") - otherwise leave it null; do not guess a time.
+
+Respond with JSON only, matching exactly this schema and nothing else:
+{"items": [{"course": string, "title": string, "due_date": "YYYY-MM-DD",
+"due_time": "HH:MM" or null, "type": "assignment" | "exam" | "reading"}]}"""
 
 
 def pdf_to_text(path: str) -> str:
@@ -25,19 +31,29 @@ def pdf_to_text(path: str) -> str:
     return "\n\n".join(chunks)
 
 
+class ExtractionError(Exception):
+    pass
+
+
 def extract_assignments(syllabus_text: str, course_hint: str) -> ExtractionResult:
-    client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
-    response = client.messages.parse(
-        model="claude-opus-5",
-        max_tokens=16000,
-        system=EXTRACTION_SYSTEM,
-        messages=[{
-            "role": "user",
-            "content": f"Course: {course_hint}\n\nSyllabus text:\n\n{syllabus_text}",
-        }],
-        output_format=ExtractionResult,
+    client = Groq(api_key=config.GROQ_API_KEY)
+    response = client.chat.completions.create(
+        model=config.GROQ_MODEL,
+        max_tokens=3000,
+        response_format={"type": "json_object"},
+        messages=[
+            {"role": "system", "content": EXTRACTION_SYSTEM},
+            {
+                "role": "user",
+                "content": f"Course: {course_hint}\n\nSyllabus text:\n\n{syllabus_text}",
+            },
+        ],
     )
-    return response.parsed_output
+    raw = response.choices[0].message.content
+    try:
+        return ExtractionResult.model_validate_json(raw)
+    except (json.JSONDecodeError, ValidationError) as e:
+        raise ExtractionError(f"Groq returned an invalid extraction response: {e}") from e
 
 
 class InvalidDueDate(ValueError):

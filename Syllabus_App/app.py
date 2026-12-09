@@ -7,12 +7,40 @@ from werkzeug.utils import secure_filename
 import config
 import db
 from calendar_sync import get_calendar_service, push_assignment
-from extraction import InvalidDueDate, combine_due_at, extract_assignments, pdf_to_text
+from canvas_sync import sync_all_canvas_courses
+from extraction import (
+    ExtractionError,
+    InvalidDueDate,
+    combine_due_at,
+    extract_assignments,
+    pdf_to_text,
+)
 
 app = Flask(__name__)
 app.secret_key = config.FLASK_SECRET_KEY
 
 UPLOAD_DIR = "data/uploads"
+
+# Google Calendar's actual eventColor palette, keyed by colorId (1-11), so the UI's
+# course color swatches match what the pushed events will really look like.
+GOOGLE_CALENDAR_COLORS = {
+    1: "#7986cb",   # Lavender
+    2: "#33b679",   # Sage
+    3: "#8e24aa",   # Grape
+    4: "#e67c73",   # Flamingo
+    5: "#f6bf26",   # Banana
+    6: "#f4511e",   # Tangerine
+    7: "#039be5",   # Peacock
+    8: "#616161",   # Graphite
+    9: "#3f51b5",   # Blueberry
+    10: "#0b8043",  # Basil
+    11: "#d60000",  # Tomato
+}
+
+
+@app.context_processor
+def inject_calendar_colors():
+    return {"calendar_colors": GOOGLE_CALENDAR_COLORS}
 
 
 @app.route("/")
@@ -27,17 +55,23 @@ def courses_list():
     return render_template("courses.html", courses=db.list_courses())
 
 
+def _parse_canvas_course_id():
+    raw = request.form.get("canvas_course_id", "").strip()
+    return int(raw) if raw else None
+
+
 @app.route("/courses", methods=["POST"])
 def courses_create():
     name = request.form["name"].strip()
     color_id = int(request.form["color_id"])
+    canvas_course_id = _parse_canvas_course_id()
     if not name:
         flash("Course name is required.")
         return redirect(url_for("courses_list"))
     if db.get_course_by_name(name):
         flash(f"A course named '{name}' already exists.")
         return redirect(url_for("courses_list"))
-    db.create_course(name, color_id)
+    db.create_course(name, color_id, canvas_course_id)
     return redirect(url_for("courses_list"))
 
 
@@ -45,7 +79,8 @@ def courses_create():
 def courses_edit(course_id):
     name = request.form["name"].strip()
     color_id = int(request.form["color_id"])
-    db.update_course(course_id, name, color_id)
+    canvas_course_id = _parse_canvas_course_id()
+    db.update_course(course_id, name, color_id, canvas_course_id)
     return redirect(url_for("courses_list"))
 
 
@@ -70,6 +105,9 @@ def extract():
     try:
         text = pdf_to_text(path)
         result = extract_assignments(text, course["name"])
+    except ExtractionError as e:
+        flash(f"Extraction failed: {e}")
+        return redirect(url_for("index"))
     finally:
         os.remove(path)
 
@@ -94,6 +132,26 @@ def extract():
             created += 1
 
     flash(f"Extraction complete: {created} new, {updated} updated, {skipped} skipped.")
+    return redirect(url_for("review"))
+
+
+@app.route("/canvas/sync", methods=["POST"])
+def canvas_sync():
+    results = sync_all_canvas_courses()
+    if not results:
+        flash("No courses are mapped to a Canvas course ID yet.")
+        return redirect(url_for("review"))
+
+    summary_parts = []
+    for course_name, counts in results.items():
+        if "error" in counts:
+            summary_parts.append(f"{course_name}: error ({counts['error']})")
+        else:
+            summary_parts.append(
+                f"{course_name}: {counts['created']} new, {counts['updated']} updated, "
+                f"{counts['skipped']} skipped"
+            )
+    flash("Canvas sync complete — " + "; ".join(summary_parts))
     return redirect(url_for("review"))
 
 

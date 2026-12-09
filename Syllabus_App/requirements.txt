@@ -1,5 +1,5 @@
 flask>=3.0
-anthropic>=0.68
+groq>=0.11
 pdfplumber>=0.11
 pydantic>=2.7
 python-dotenv>=1.0
@@ -7,3 +7,4 @@ google-auth>=2.29
 google-auth-oauthlib>=1.2
 google-auth-httplib2>=0.2
 google-api-python-client>=2.130
+requests>=2.31

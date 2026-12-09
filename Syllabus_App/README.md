@@ -1,13 +1,13 @@
 # Syllabus → Calendar Auto-Scheduler
 
-Upload a syllabus PDF, extract assignments/exams/readings with Claude, review and correct them,
+Upload a syllabus PDF, extract assignments/exams/readings with Groq, review and correct them,
 then push them into a single Google Calendar with type-specific reminders.
 
 ## One-time setup
 
 1. `pip install -r requirements.txt`
 2. Copy `.env.example` to `.env` and fill in:
-   - `ANTHROPIC_API_KEY`
+   - `GROQ_API_KEY` (get one free at [console.groq.com](https://console.groq.com))
    - `GOOGLE_CALENDAR_ID` (see step 5 below)
    - `TIMEZONE` (IANA name, e.g. `America/Chicago`)
 3. Google Cloud Console (do this once):
@@ -37,6 +37,11 @@ then upload a syllabus PDF for a course.
 2. **Review** the extracted table — fix any bad extractions, change type/course, or discard rows.
 3. **Push** to Calendar — creates new events, updates changed ones, and skips unchanged ones
    (safe to re-run after editing or re-uploading a syllabus).
+
+## iOS "Due Soon" widget
+
+See `widget/README.md` for a Scriptable home-screen widget that shows upcoming due dates
+via the calendar's free secret ICS feed.
 
 ## Tests
 

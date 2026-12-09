@@ -4,23 +4,26 @@
   <h1>Review extracted assignments</h1>
 
   {% if not assignments %}
-    <p>Nothing to review right now.</p>
+    <div class="card empty-state">Nothing to review right now.</div>
   {% else %}
     <form id="review-form" method="post">
       <table>
         <thead>
-          <tr><th>Course</th><th>Title</th><th>Due</th><th>Type</th><th>Discard</th></tr>
+          <tr><th>Course</th><th>Title</th><th>Due</th><th>Type</th><th>Source</th><th>Discard</th></tr>
         </thead>
         <tbody>
           {% for a in assignments %}
             <tr>
               <td>
                 <input type="hidden" name="assignment_id" value="{{ a.id }}">
-                <select name="course_id_{{ a.id }}">
-                  {% for course in courses %}
-                    <option value="{{ course.id }}" {% if course.id == a.course_id %}selected{% endif %}>{{ course.name }}</option>
-                  {% endfor %}
-                </select>
+                <span class="course-cell">
+                  <span class="color-dot" style="background: {{ calendar_colors[a.course_color_id] }}"></span>
+                  <select name="course_id_{{ a.id }}">
+                    {% for course in courses %}
+                      <option value="{{ course.id }}" {% if course.id == a.course_id %}selected{% endif %}>{{ course.name }}</option>
+                    {% endfor %}
+                  </select>
+                </span>
               </td>
               <td><input type="text" name="title_{{ a.id }}" value="{{ a.title }}" required></td>
               <td><input type="datetime-local" name="due_at_{{ a.id }}" value="{{ a.due_at }}" required></td>
@@ -31,13 +34,16 @@
                   {% endfor %}
                 </select>
               </td>
+              <td><span class="badge badge-source-{{ a.source }}">{{ a.source }}</span></td>
               <td><input type="checkbox" name="discard_{{ a.id }}" value="1"></td>
             </tr>
           {% endfor %}
         </tbody>
       </table>
-      <button type="submit" formaction="{{ url_for('review_save') }}">Save changes</button>
-      <button type="submit" formaction="{{ url_for('push') }}">Save &amp; push to Calendar</button>
+      <div class="actions">
+        <button type="submit" formaction="{{ url_for('review_save') }}" class="secondary">Save changes</button>
+        <button type="submit" formaction="{{ url_for('push') }}">Save &amp; push to Calendar</button>
+      </div>
     </form>
   {% endif %}
 {% endblock %}

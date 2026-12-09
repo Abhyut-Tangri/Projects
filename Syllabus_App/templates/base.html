@@ -7,19 +7,24 @@
 </head>
 <body>
   <nav>
-    <a href="{{ url_for('index') }}">Upload</a>
-    <a href="{{ url_for('courses_list') }}">Courses</a>
-    <a href="{{ url_for('review') }}">Review</a>
+    <div class="page">
+      <span class="brand">Syllabus Scheduler</span>
+      <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Upload</a>
+      <a class="nav-link {% if request.endpoint == 'courses_list' %}active{% endif %}" href="{{ url_for('courses_list') }}">Courses</a>
+      <a class="nav-link {% if request.endpoint == 'review' %}active{% endif %}" href="{{ url_for('review') }}">Review</a>
+    </div>
   </nav>
-  {% with messages = get_flashed_messages() %}
-    {% if messages %}
-      <ul class="flashes">
-        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
-      </ul>
-    {% endif %}
-  {% endwith %}
-  <main>
-    {% block content %}{% endblock %}
-  </main>
+  <div class="page">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
 </body>
 </html>

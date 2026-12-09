@@ -3,41 +3,55 @@
 {% block content %}
   <h1>Courses</h1>
 
-  <table>
-    <thead><tr><th>Name</th><th>Color</th><th></th></tr></thead>
-    <tbody>
-      {% for course in courses %}
-        <tr>
-          <form action="{{ url_for('courses_edit', course_id=course.id) }}" method="post">
-            <td><input type="text" name="name" value="{{ course.name }}" required></td>
-            <td>
-              <select name="color_id" class="swatch-select" data-color="{{ course.color_id }}">
-                {% for cid in range(1, 12) %}
-                  <option value="{{ cid }}" {% if cid == course.color_id %}selected{% endif %}>{{ cid }}</option>
-                {% endfor %}
-              </select>
-            </td>
-            <td><button type="submit">Save</button></td>
-          </form>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  {% if not courses %}
+    <div class="card empty-state">No courses yet — add one below.</div>
+  {% else %}
+    <table>
+      <thead><tr><th>Name</th><th>Color</th><th>Canvas Course ID</th><th></th></tr></thead>
+      <tbody>
+        {% for course in courses %}
+          <tr>
+            <form action="{{ url_for('courses_edit', course_id=course.id) }}" method="post">
+              <td><input type="text" name="name" value="{{ course.name }}" required></td>
+              <td>
+                <span class="course-cell">
+                  <span class="color-dot" style="background: {{ calendar_colors[course.color_id] }}"></span>
+                  <select name="color_id">
+                    {% for cid in range(1, 12) %}
+                      <option value="{{ cid }}" {% if cid == course.color_id %}selected{% endif %}>{{ cid }}</option>
+                    {% endfor %}
+                  </select>
+                </span>
+              </td>
+              <td><input type="text" name="canvas_course_id" value="{{ course.canvas_course_id or '' }}" placeholder="optional"></td>
+              <td><button type="submit">Save</button></td>
+            </form>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
 
   <h2>Add a course</h2>
-  <form action="{{ url_for('courses_create') }}" method="post">
-    <label>
-      Name
-      <input type="text" name="name" required>
-    </label>
-    <label>
-      Color (Google Calendar colorId 1-11)
-      <select name="color_id" required>
-        {% for cid in range(1, 12) %}
-          <option value="{{ cid }}">{{ cid }}</option>
-        {% endfor %}
-      </select>
-    </label>
-    <button type="submit">Add course</button>
-  </form>
+  <div class="card">
+    <form class="stacked" action="{{ url_for('courses_create') }}" method="post">
+      <label>
+        Name
+        <input type="text" name="name" required>
+      </label>
+      <label>
+        Color (Google Calendar colorId 1-11)
+        <select name="color_id" required>
+          {% for cid in range(1, 12) %}
+            <option value="{{ cid }}">{{ cid }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Canvas Course ID (optional)
+        <input type="text" name="canvas_course_id" placeholder="optional">
+      </label>
+      <button type="submit">Add course</button>
+    </form>
+  </div>
 {% endblock %}

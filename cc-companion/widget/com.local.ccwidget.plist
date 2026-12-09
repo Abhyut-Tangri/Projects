@@ -6,7 +6,7 @@
     <string>com.local.ccwidget</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/abhyuttangri/Desktop/Dev/cc-companion/widget/build/CCStatus.app/Contents/MacOS/CCStatus</string>
+        <string>/Users/abhyuttangri/dev/Projects/cc-companion/widget/build/CCStatus.app/Contents/MacOS/CCStatus</string>
     </array>
     <key>RunAtLoad</key>
     <true/>

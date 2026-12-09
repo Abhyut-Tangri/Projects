@@ -4,26 +4,37 @@
   <h1>Upload a syllabus</h1>
 
   {% if not courses %}
-    <p>No courses yet — <a href="{{ url_for('courses_list') }}">create one first</a>.</p>
+    <div class="card empty-state">
+      No courses yet — <a href="{{ url_for('courses_list') }}">create one first</a>.
+    </div>
   {% else %}
-    <form action="{{ url_for('extract') }}" method="post" enctype="multipart/form-data">
-      <label>
-        Course
-        <select name="course_id" required>
-          {% for course in courses %}
-            <option value="{{ course.id }}">{{ course.name }}</option>
-          {% endfor %}
-        </select>
-      </label>
-      <label>
-        Syllabus PDF
-        <input type="file" name="syllabus" accept="application/pdf" required>
-      </label>
-      <button type="submit">Extract assignments</button>
-    </form>
+    <div class="card">
+      <form action="{{ url_for('extract') }}" method="post" enctype="multipart/form-data">
+        <label>
+          Course
+          <select name="course_id" required>
+            {% for course in courses %}
+              <option value="{{ course.id }}">{{ course.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Syllabus PDF
+          <input type="file" name="syllabus" accept="application/pdf" required>
+        </label>
+        <button type="submit">Extract assignments</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <p class="muted" style="margin-top: 0;">Already mapped a course to Canvas? Pull its assignments directly.</p>
+      <form action="{{ url_for('canvas_sync') }}" method="post">
+        <button type="submit" class="secondary">Sync Canvas</button>
+      </form>
+    </div>
   {% endif %}
 
   {% if pending_count %}
-    <p><a href="{{ url_for('review') }}">{{ pending_count }} assignment(s) awaiting review</a></p>
+    <p><a href="{{ url_for('review') }}">{{ pending_count }} assignment(s) awaiting review →</a></p>
   {% endif %}
 {% endblock %}
