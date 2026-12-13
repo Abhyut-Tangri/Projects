@@ -35,3 +35,5 @@
 - Optional future: resume `python -m src.preprocess --n 2000 --workers 8` then retrain all three views + multiple seeds; try predict.py on a held-out kepid.
 - [x] predict.py verified on kepid 10098844; saliency fixed (smoothed grad x input) and analysed; findings in README. Idea not done: circular padding on global branch, multi-seed runs, full 2000 stars.
 - [x] Seed study (3 seeds) + circular padding experiment: zeros mean AUC 0.945, circular 0.943 -> no benefit. train.py now has --circular and --tag. Remaining undone: more stars (1,002 of 2,000 target).
+- [ ] Scale-up #2 started 2026-12-13: preprocess --n 2000 (progress: outputs/progress.log). Then retrain views both/global/local x seeds 0-2 (+ analyze), update README numbers, commit/push.
+- [x] FINAL: data frozen at 1,378 stars (MAST became unresponsive, so the 2,000 target was not reached). Retrained all variants via run_all.sh: both AUC 0.949 (seeds mean 0.951), global 0.909, local 0.901, LogReg 0.880; circular mean 0.936 (no gain). README updated.

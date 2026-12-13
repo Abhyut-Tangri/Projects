@@ -10,39 +10,40 @@ A 1D CNN that reads NASA Kepler light curves and separates real planet transits 
 5. **Evaluation** — split **by star** so no star appears in two splits; compared to a logistic-regression baseline and view ablations.
 
 ## Results
-Trained on **1,002 Kepler stars** (1,152 labeled signals; split by star: 907 train / 115 val / 130 test signals, 56 of the test signals are confirmed planets). Held-out test set:
+Trained on **1,378 Kepler stars** (1,581 labeled signals; split by star: 1,273 train / 149 val / 159 test signals, 62 of the test signals are confirmed planets). Held-out test set, seed 0:
 
 | model | AUC | AP | precision | recall |
 |---|---|---|---|---|
-| CNN both | 0.952 | 0.940 | 0.852 | 0.821 |
-| CNN global | 0.863 | 0.741 | 0.679 | 0.946 |
-| CNN local | 0.905 | 0.885 | 0.770 | 0.839 |
-| LogReg baseline | 0.874 | 0.813 | 0.730 | 0.821 |
+| CNN both views | 0.949 | 0.926 | 0.904 | 0.758 |
+| CNN global (whole-orbit) only | 0.909 | 0.887 | 0.712 | 0.839 |
+| CNN local (transit zoom) only | 0.901 | 0.814 | 0.640 | 0.919 |
+| LogReg baseline | 0.880 | 0.821 | 0.738 | 0.726 |
 
-- The two-view CNN reaches **AUC 0.95**, ahead of the logistic-regression baseline (0.87) and either single view, so both the whole-orbit view (secondary eclipses) and the zoomed-in transit shape (V vs. flat-bottomed) carry signal.
-- The whole-orbit view alone catches most planets (recall 0.95) but raises many false alarms (precision 0.68).
-- With 130 test signals the uncertainty is roughly a few AUC points; the table above is seed 0; see the seed study below.
+- The two-view CNN is ahead of both single views and the logistic-regression baseline (AUC 0.95 vs 0.88). Each single view trades precision for recall; combining them gives the best precision.
+- **Across 3 training seeds** (same split) the two-view CNN scores AUC 0.949 / 0.949 / 0.956 (mean **0.951**).
+- 159 test signals is still small; treat differences of ~0.02 AUC as noise. The star count stopped at 1,378 of the planned 2,000 because the MAST download server became unresponsive.
 
+Plots: `outputs/curves.png` (ROC/PR), `outputs/examples_saliency.png` (two confident correct + two worst test predictions, with gradient x input saliency).
 
-## Error analysis (saliency: gradient x input, smoothed)
-`outputs/examples_saliency.png` shows the two most confident correct and two worst test predictions.
-- **Correct non-planet** (K03751.01, P=0.00): attention concentrates on the transit dip, and the model rejects it from the dip shape and the wide out-of-transit variation.
-- **Worst false alarm** (K00081.01, labeled false positive, P=0.95): the signal has a clean secondary eclipse at phase 0.5, the classic eclipsing-binary giveaway, and the model's attention does land on it, yet it still says "planet" because the primary dip is shallow and flat-bottomed. The secondary sits at the *edge* of the global view, where zero-padded convolutions see less context. I tested circular padding (phase wraps around) as a fix; see below.
-- **Missed planet** (K01360.03, P=0.12): a transit buried in noise; attention is spread across the baseline. Small planets on noisy stars are the hard case.
-
-## Seed study and circular-padding experiment
-Same data split, three training seeds, test AUC (n=130 signals):
+## Circular-padding experiment
+Hypothesis: a secondary eclipse sits at the edge of the global view (phase 0.5), where zero-padded convolutions see less context, so wrap-around padding might help (`--circular`).
 
 | global-branch padding | seed 0 | seed 1 | seed 2 | mean |
 |---|---|---|---|---|
-| zeros (default) | 0.952 | 0.946 | 0.937 | **0.945** |
-| circular (`--circular`) | 0.940 | 0.940 | 0.950 | **0.943** |
+| zeros (default) | 0.949 | 0.949 | 0.956 | **0.951** |
+| circular | 0.945 | 0.906 | 0.958 | **0.936** |
 
-Seed-to-seed spread (~0.015) is larger than the difference between the two, so **circular padding gave no measurable benefit**; the hypothesis that edge padding hurts secondary-eclipse detection is not supported at this data size. A realistic claim is "AUC ~0.94-0.95 across seeds".
+No benefit (and one noticeably worse seed), so the default stays. An earlier run on 1,002 stars also showed no gain (0.945 vs 0.943).
 
-Demo: `python predict.py 10098844` scores each signal for a star (K02964.01 confirmed -> 0.90, K02964.02 false positive -> 0.03).
+## Error analysis
+Saliency is smoothed gradient x input. In the example plot, the two correctly rejected non-planets (K07172.01, K07295.01, P=0.00) draw attention to the dip itself. The two worst errors are *confirmed planets scored near 0*:
+- **K01426.03** (P=0.01): a very noisy transit; the local view is jagged and the whole-orbit view is dominated by stellar variability.
+- **K00192.01** (P=0.02): a clean flat-bottomed local dip that looks planet-like, but in the global view the dip spans only a few bins (long period, few in-transit points), so the global branch sees a sparse spike. This is a failure of the global view for long-period signals, not of the local shape.
+These are hypotheses read from the plots, not tested.
 
-Plots: `outputs/curves.png` (ROC/PR), `outputs/examples_saliency.png` (best/worst examples with gradient saliency).
+(On the earlier 1,002-star run, the worst false alarm was a false positive with a clean secondary eclipse at the view edge, which motivated the circular-padding experiment above.)
+
+Demo: `python predict.py <kepid>` scores each signal for a star and saves a plot to `outputs/` (checked on kepid 10098844 with the 1,002-star model).
 
 ## Run it
 ```bash
@@ -56,4 +57,4 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python torch nu
 ## Limits
 - Labels come from the catalog and are imperfect; this is a classifier of known signals, not a planet-discovery pipeline.
 - Kepler only; the test set is a few hundred signals, so small AUC differences are within noise.
-- Trained on a subset of stars (see Results for the count).
+- Trained on a subset of stars (1,378; see Results). `./run_all.sh` reproduces every number.
