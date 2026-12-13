@@ -99,6 +99,7 @@ def main():
     ids = ids[: a.n]
     groups = {k: df[df.kepid == k] for k in ids}
     stats = {}
+    prog = open('outputs/progress.log', 'a')  # own handle: libs may close sys.stdout
     with ThreadPoolExecutor(a.workers) as ex:
         futs = {ex.submit(process_star, k, groups[k]): k for k in ids}
         for i, fu in enumerate(as_completed(futs), 1):
@@ -108,8 +109,8 @@ def main():
                 s = f"err {type(e).__name__}"
             stats[s.split()[0]] = stats.get(s.split()[0], 0) + 1
             if i % 25 == 0:
-                print(i, len(ids), stats, flush=True)
-    print("done", stats)
+                prog.write(f'{i} {len(ids)} {stats}\n'); prog.flush()
+    prog.write(f"done {stats}\n"); prog.flush()
 
 
 if __name__ == "__main__":
