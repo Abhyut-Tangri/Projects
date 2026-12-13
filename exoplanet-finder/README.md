@@ -24,6 +24,14 @@ Trained on **1,002 Kepler stars** (1,152 labeled signals; split by star: 907 tra
 - With 130 test signals the uncertainty is roughly a few AUC points; single seed. More stars and multiple seeds would tighten this.
 
 
+## Error analysis (saliency: gradient x input, smoothed)
+`outputs/examples_saliency.png` shows the two most confident correct and two worst test predictions.
+- **Correct non-planet** (K03751.01, P=0.00): attention concentrates on the transit dip, and the model rejects it from the dip shape and the wide out-of-transit variation.
+- **Worst false alarm** (K00081.01, labeled false positive, P=0.95): the signal has a clean secondary eclipse at phase 0.5, the classic eclipsing-binary giveaway, and the model's attention does land on it, yet it still says "planet" because the primary dip is shallow and flat-bottomed. The secondary sits at the *edge* of the global view, where zero-padded convolutions see less context. Circular padding (phase wraps around) is a natural fix to try.
+- **Missed planet** (K01360.03, P=0.12): a transit buried in noise; attention is spread across the baseline. Small planets on noisy stars are the hard case.
+
+Demo: `python predict.py 10098844` scores each signal for a star (K02964.01 confirmed -> 0.90, K02964.02 false positive -> 0.03).
+
 Plots: `outputs/curves.png` (ROC/PR), `outputs/examples_saliency.png` (best/worst examples with gradient saliency).
 
 ## Run it

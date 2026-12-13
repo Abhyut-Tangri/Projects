@@ -33,3 +33,4 @@
 - [ ] NEXT: preprocessing still running (target 2000). Retrain all 3 variants when >=1000 stars (CNN should beat LogReg with more data), rerun analyze, write README (M10), commit+push as Abhyut-Tangri (no Claude trailer).
 - [x] M5-M10 DONE on 1,002 stars (preprocess stopped there so all ablations share one split; fixed stdout-closed crash via outputs/progress.log). Test (n=130): CNN both AUC 0.952, local 0.905, global 0.863, LogReg 0.874. README written with results.
 - Optional future: resume `python -m src.preprocess --n 2000 --workers 8` then retrain all three views + multiple seeds; try predict.py on a held-out kepid.
+- [x] predict.py verified on kepid 10098844; saliency fixed (smoothed grad x input) and analysed; findings in README. Idea not done: circular padding on global branch, multi-seed runs, full 2000 stars.

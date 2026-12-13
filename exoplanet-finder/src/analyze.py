@@ -9,6 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
+from scipy.ndimage import uniform_filter1d
 from sklearn.metrics import precision_recall_curve, roc_curve
 
 from src.model import ExoNet
@@ -48,9 +49,11 @@ for r, i in enumerate(picks):
     g = torch.from_numpy(G[j:j + 1]).unsqueeze(1).to(DEV).requires_grad_(True)
     l = torch.from_numpy(L[j:j + 1]).unsqueeze(1).to(DEV).requires_grad_(True)
     model(g, l).sum().backward()
-    sal = g.grad.abs().squeeze().cpu().numpy(); sal /= sal.max() + 1e-9
-    ax[r, 0].plot(G[j], ".", ms=1); ax[r, 0].fill_between(range(len(sal)), -1, 1, alpha=0.3 * 1, where=sal > 0.5, color="r")
-    ax[r, 0].set_title(f"{N[j]} true={y[i]} P(planet)={p[i]:.2f} (red = high saliency)", fontsize=8)
+    sal = (g.grad * g.detach()).abs().squeeze().cpu().numpy()      # gradient x input
+    sal = uniform_filter1d(sal, 51); sal /= sal.max() + 1e-9  # smooth so regions, not spikes
+    ax[r, 0].imshow(sal[None], aspect="auto", cmap="Reds", alpha=0.5, extent=(0, len(sal), -1.1, 1.1))
+    ax[r, 0].plot(G[j], ".", ms=1, color="k")
+    ax[r, 0].set_title(f"{N[j]} true={y[i]} P(planet)={p[i]:.2f} (red = model attention)", fontsize=8)
     ax[r, 1].plot(L[j])
 plt.tight_layout(); plt.savefig("outputs/examples_saliency.png", dpi=90)
 print("saved outputs/curves.png, examples_saliency.png, results_table.md")
