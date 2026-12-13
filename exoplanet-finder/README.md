@@ -21,14 +21,24 @@ Trained on **1,002 Kepler stars** (1,152 labeled signals; split by star: 907 tra
 
 - The two-view CNN reaches **AUC 0.95**, ahead of the logistic-regression baseline (0.87) and either single view, so both the whole-orbit view (secondary eclipses) and the zoomed-in transit shape (V vs. flat-bottomed) carry signal.
 - The whole-orbit view alone catches most planets (recall 0.95) but raises many false alarms (precision 0.68).
-- With 130 test signals the uncertainty is roughly a few AUC points; single seed. More stars and multiple seeds would tighten this.
+- With 130 test signals the uncertainty is roughly a few AUC points; the table above is seed 0; see the seed study below.
 
 
 ## Error analysis (saliency: gradient x input, smoothed)
 `outputs/examples_saliency.png` shows the two most confident correct and two worst test predictions.
 - **Correct non-planet** (K03751.01, P=0.00): attention concentrates on the transit dip, and the model rejects it from the dip shape and the wide out-of-transit variation.
-- **Worst false alarm** (K00081.01, labeled false positive, P=0.95): the signal has a clean secondary eclipse at phase 0.5, the classic eclipsing-binary giveaway, and the model's attention does land on it, yet it still says "planet" because the primary dip is shallow and flat-bottomed. The secondary sits at the *edge* of the global view, where zero-padded convolutions see less context. Circular padding (phase wraps around) is a natural fix to try.
+- **Worst false alarm** (K00081.01, labeled false positive, P=0.95): the signal has a clean secondary eclipse at phase 0.5, the classic eclipsing-binary giveaway, and the model's attention does land on it, yet it still says "planet" because the primary dip is shallow and flat-bottomed. The secondary sits at the *edge* of the global view, where zero-padded convolutions see less context. I tested circular padding (phase wraps around) as a fix; see below.
 - **Missed planet** (K01360.03, P=0.12): a transit buried in noise; attention is spread across the baseline. Small planets on noisy stars are the hard case.
+
+## Seed study and circular-padding experiment
+Same data split, three training seeds, test AUC (n=130 signals):
+
+| global-branch padding | seed 0 | seed 1 | seed 2 | mean |
+|---|---|---|---|---|
+| zeros (default) | 0.952 | 0.946 | 0.937 | **0.945** |
+| circular (`--circular`) | 0.940 | 0.940 | 0.950 | **0.943** |
+
+Seed-to-seed spread (~0.015) is larger than the difference between the two, so **circular padding gave no measurable benefit**; the hypothesis that edge padding hurts secondary-eclipse detection is not supported at this data size. A realistic claim is "AUC ~0.94-0.95 across seeds".
 
 Demo: `python predict.py 10098844` scores each signal for a star (K02964.01 confirmed -> 0.90, K02964.02 false positive -> 0.03).
 

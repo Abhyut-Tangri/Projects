@@ -3,11 +3,11 @@ import torch
 import torch.nn as nn
 
 
-def conv_branch(chans, k=5, pool=5, stride=2):
+def conv_branch(chans, k=5, pool=5, stride=2, pm="zeros"):
     layers, cin = [], 1
     for cout in chans:
-        layers += [nn.Conv1d(cin, cout, k, padding=k // 2), nn.BatchNorm1d(cout), nn.ReLU(),
-                   nn.Conv1d(cout, cout, k, padding=k // 2), nn.BatchNorm1d(cout), nn.ReLU(),
+        layers += [nn.Conv1d(cin, cout, k, padding=k // 2, padding_mode=pm), nn.BatchNorm1d(cout), nn.ReLU(),
+                   nn.Conv1d(cout, cout, k, padding=k // 2, padding_mode=pm), nn.BatchNorm1d(cout), nn.ReLU(),
                    nn.MaxPool1d(pool, stride, padding=pool // 2)]
         cin = cout
     layers += [nn.AdaptiveAvgPool1d(1), nn.Flatten()]  # size 1 divides any length (MPS-safe)
@@ -15,12 +15,12 @@ def conv_branch(chans, k=5, pool=5, stride=2):
 
 
 class ExoNet(nn.Module):
-    def __init__(self, use_global=True, use_local=True, dropout=0.4):
+    def __init__(self, use_global=True, use_local=True, dropout=0.4, circular=False):
         super().__init__()
         self.use_global, self.use_local = use_global, use_local
         n = 0
         if use_global:
-            self.g, d = conv_branch([16, 32, 64, 128]); n += d
+            self.g, d = conv_branch([16, 32, 64, 128], pm="circular" if circular else "zeros"); n += d
         if use_local:
             self.l, d = conv_branch([16, 32, 64]); n += d
         self.head = nn.Sequential(nn.Linear(n, 128), nn.ReLU(), nn.Dropout(dropout),

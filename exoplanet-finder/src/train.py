@@ -72,7 +72,10 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--patience", type=int, default=8)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--circular", action="store_true", help="wrap padding on global branch")
+    ap.add_argument("--tag", default="")
     a = ap.parse_args()
+    name = a.views + a.tag
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     os.makedirs("outputs", exist_ok=True); os.makedirs("checkpoints", exist_ok=True)
 
@@ -88,11 +91,11 @@ def main():
     res["logreg_test"] = metrics(Y[sp["test"]], lr.predict_proba(X[sp["test"]])[:, 1])
     print("logreg test", {k: round(v, 3) for k, v in res["logreg_test"].items() if isinstance(v, float)})
 
-    model = ExoNet(a.views in ("both", "global"), a.views in ("both", "local")).to(DEV)
+    model = ExoNet(a.views in ("both", "global"), a.views in ("both", "local"), circular=a.circular).to(DEV)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     ytr = Y[sp["train"]]
     pos_w = torch.tensor((ytr == 0).sum() / max(1, (ytr == 1).sum()), dtype=torch.float32, device=DEV)
-    best, bad, path = -1, 0, f"checkpoints/{a.views}.pt"
+    best, bad, path = -1, 0, f"checkpoints/{name}.pt"
     Gtr, Ltr = G[sp["train"]], L[sp["train"]]
     for ep in range(a.epochs):
         model.train(); perm = np.random.permutation(len(ytr)); tot = 0
@@ -120,8 +123,8 @@ def main():
     res["cnn_test"] = metrics(Y[sp["test"]], pt)
     print("CNN test", {k: round(v, 3) for k, v in res["cnn_test"].items() if isinstance(v, float)},
           res["cnn_test"]["confusion"])
-    json.dump(res, open(f"outputs/{a.views}_metrics.json", "w"), indent=1)
-    np.savez(f"outputs/{a.views}_test_preds.npz", p=pt, y=Y[sp["test"]], name=N[sp["test"]],
+    json.dump(res, open(f"outputs/{name}_metrics.json", "w"), indent=1)
+    np.savez(f"outputs/{name}_test_preds.npz", p=pt, y=Y[sp["test"]], name=N[sp["test"]],
              kepid=K[sp["test"]], idx=sp["test"])
 
 

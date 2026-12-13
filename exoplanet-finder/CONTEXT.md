@@ -34,3 +34,4 @@
 - [x] M5-M10 DONE on 1,002 stars (preprocess stopped there so all ablations share one split; fixed stdout-closed crash via outputs/progress.log). Test (n=130): CNN both AUC 0.952, local 0.905, global 0.863, LogReg 0.874. README written with results.
 - Optional future: resume `python -m src.preprocess --n 2000 --workers 8` then retrain all three views + multiple seeds; try predict.py on a held-out kepid.
 - [x] predict.py verified on kepid 10098844; saliency fixed (smoothed grad x input) and analysed; findings in README. Idea not done: circular padding on global branch, multi-seed runs, full 2000 stars.
+- [x] Seed study (3 seeds) + circular padding experiment: zeros mean AUC 0.945, circular 0.943 -> no benefit. train.py now has --circular and --tag. Remaining undone: more stars (1,002 of 2,000 target).
