@@ -29,3 +29,5 @@
 - [ ] NEXT: wait for preprocess (check `ls data/processed | wc -l`), then `python -m src.train --views both|global|local` (ablation), then analysis plots, predict.py, README.
 - [x] M8/M9 code written (untested until real data): src/analyze.py (results table, ROC/PR, saliency examples), predict.py <kepid>.
 - Preprocess rate ~6 stars/min (2000 stars ~5.5h). Plan: once >=400 stars done, run train for both/global/local, then analyze, then README (M10). Preprocess keeps running in background (PID via `pgrep -f src.preprocess`).
+- [x] First real training on 392 stars (test n=51 KOIs, too small to be conclusive): CNN both AUC 0.889, global 0.789, local 0.828, LogReg baseline 0.881. analyze.py works (outputs/results_table.md, curves.png, examples_saliency.png).
+- [ ] NEXT: preprocessing still running (target 2000). Retrain all 3 variants when >=1000 stars (CNN should beat LogReg with more data), rerun analyze, write README (M10), commit+push as Abhyut-Tangri (no Claude trailer).
