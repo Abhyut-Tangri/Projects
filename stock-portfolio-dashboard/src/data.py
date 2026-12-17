@@ -26,10 +26,15 @@ def fetch_prices(tickers, years=3, refresh=False, cache=CACHE):
             raw = yf.download(tickers, period=f"{years}y", auto_adjust=True, progress=False)["Close"]
             if isinstance(raw, pd.Series):
                 raw = raw.to_frame(tickers[0])
+            missing = [t for t in tickers if t not in raw or raw[t].isna().all()]
+            if missing:  # unknown ticker: retrying won't help
+                raise ValueError(f"No price data for: {', '.join(missing)}")
             prices = raw[tickers].dropna(how="all").ffill().dropna()
             if not prices.empty:
                 break
             last = "no price data returned"
+        except ValueError:
+            raise
         except Exception as exc:
             last = exc
         time.sleep(10 * (attempt + 1))
