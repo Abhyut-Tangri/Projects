@@ -4,4 +4,5 @@ Stock portfolio dashboard: pandas/NumPy/Matplotlib + yfinance. Run `./run_all.sh
 - `src/metrics.py`  pure functions on returns DataFrames (252 trading days, risk-free = 0).
 - `src/dashboard.py`  build_dashboard(prices) -> 2x3 figure; equal-weight "Portfolio" column added.
 - `tests/test_metrics.py`  synthetic-data tests (no network).
-Status: complete. Ideas next: custom weights, benchmark (SPY) line, risk-free rate option.
+- `app.py`  Streamlit UI (sidebar controls + tabs), reuses src/dashboard.py panel functions. `./run_app.sh`.
+Status: complete (CLI + UI). Ideas next: benchmark (SPY) line, risk-free rate option.

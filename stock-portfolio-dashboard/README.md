@@ -4,13 +4,19 @@ One image that shows how a handful of stocks (and an equal-weight portfolio of t
 
 ![dashboard](outputs/dashboard.png)
 
-## Run it
+## Interactive UI (Streamlit)
+```bash
+./run_app.sh        # opens http://localhost:8501
+```
+Sidebar: type any tickers, pick 1-10 years, set a risk-free rate, optionally set custom portfolio weights, or refresh prices. The page shows portfolio metric cards plus tabs for Growth, Risk vs Return, Correlation, Drawdowns, Rolling volatility, and the Full dashboard. Bad tickers show a clear error. Per-request prices are cached in `data/cache/` (git-ignored).
+
+## Static image (CLI)
 ```bash
 ./run_all.sh                                   # venv + tests + dashboard with default tickers
 .venv/bin/python main.py --tickers AAPL TSLA KO --years 5
 .venv/bin/python main.py --refresh             # ignore cached prices
 ```
-Default tickers: AAPL MSFT JNJ XOM JPM NVDA, last 3 years. Output: `outputs/dashboard.png`. Prices are cached in `data/prices.csv`.
+Defaults: AAPL MSFT JNJ XOM JPM NVDA, last 3 years. Output: `outputs/dashboard.png`. Prices are cached in `data/prices.csv`.
 
 ## What each panel means
 | Metric | Plain meaning |
@@ -26,4 +32,4 @@ Default tickers: AAPL MSFT JNJ XOM JPM NVDA, last 3 years. Output: `outputs/dash
 Assumptions: 252 trading days/year, adjusted close prices, portfolio rebalanced to equal weights daily, past performance says nothing certain about the future.
 
 ## Layout
-`src/data.py` (loading) · `src/metrics.py` (math) · `src/dashboard.py` (plots) · `tests/` (synthetic checks) · `main.py` (CLI)
+`src/data.py` (loading) · `src/metrics.py` (math) · `src/dashboard.py` (plots) · `tests/` (synthetic checks) · `main.py` (CLI image) · `app.py` (Streamlit UI)
