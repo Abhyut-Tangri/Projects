@@ -73,7 +73,7 @@ with tabs[0]:
 with tabs[1]:
     show(d.plot_risk_return)
     st.dataframe(c.table.style.format({"Return": "{:.1%}", "Volatility": "{:.1%}", "Sharpe": "{:.2f}",
-                                       "Max Drawdown": "{:.1%}"}), use_container_width=True)
+                                       "Max Drawdown": "{:.1%}"}), width="stretch")
 with tabs[2]:
     show(d.plot_correlation, needs_fig=True, size=(7, 6))
 with tabs[3]:
