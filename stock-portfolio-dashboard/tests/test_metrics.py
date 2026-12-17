@@ -35,3 +35,16 @@ def test_portfolio_is_average_and_summary_shape():
     r = pd.DataFrame({"A": [0.02, 0.0], "B": [0.0, 0.02]})
     assert list(m.with_portfolio(r)["Portfolio"]) == [0.01, 0.01]
     assert list(m.summary_table(m.with_portfolio(r)).columns) == ["Return", "Volatility", "Sharpe", "Max Drawdown"]
+
+
+def test_custom_weights_are_rescaled():
+    r = pd.DataFrame({"A": [0.10, 0.10], "B": [0.0, 0.0]})
+    p = m.with_portfolio(r, {"A": 3, "B": 1})["Portfolio"]  # 75% A, 25% B
+    assert list(p) == pytest.approx([0.075, 0.075])
+    with pytest.raises(ValueError):
+        m.with_portfolio(r, {"A": 0, "B": 0})
+
+
+def test_risk_free_lowers_sharpe():
+    r = pd.DataFrame({"A": [0.01, -0.005, 0.02, 0.0] * 10})
+    assert m.summary_table(r, risk_free=0.05)["Sharpe"]["A"] < m.summary_table(r)["Sharpe"]["A"]

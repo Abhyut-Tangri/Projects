@@ -10,10 +10,19 @@ def daily_returns(prices):
     return prices.pct_change().dropna()
 
 
-def with_portfolio(returns):
-    """Add an equal-weight 'Portfolio' column (average of all stocks each day)."""
+def with_portfolio(returns, weights=None):
+    """Add a 'Portfolio' column: the weighted average of all stocks each day.
+
+    weights = dict/Series of ticker -> weight (rescaled to sum to 1). Default: equal weight.
+    """
     out = returns.copy()
-    out["Portfolio"] = returns.mean(axis=1)
+    if weights is None:
+        out["Portfolio"] = returns.mean(axis=1)
+    else:
+        w = pd.Series(weights, dtype=float).reindex(returns.columns).fillna(0.0)
+        if w.sum() <= 0:
+            raise ValueError("weights must sum to more than 0")
+        out["Portfolio"] = returns.mul(w / w.sum(), axis=1).sum(axis=1)
     return out
 
 
@@ -56,13 +65,13 @@ def correlations(returns):
     return returns.corr()
 
 
-def summary_table(returns):
+def summary_table(returns, risk_free=0.0):
     """One row per stock: the risk/return numbers shown on the dashboard."""
     return pd.DataFrame(
         {
             "Return": annualized_return(returns),
             "Volatility": annualized_volatility(returns),
-            "Sharpe": sharpe_ratio(returns),
+            "Sharpe": sharpe_ratio(returns, risk_free),
             "Max Drawdown": max_drawdown(returns),
         }
     )
