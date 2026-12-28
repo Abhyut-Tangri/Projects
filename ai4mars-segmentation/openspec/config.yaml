@@ -1,24 +1,22 @@
 schema: spec-driven
 
-
 context: |
   Project: Mars Rover Terrain Semantic Segmentation (AI4Mars / MSL Curiosity Navcam).
-  Goal: Classify rover imagery pixels into 4 terrain classes (0: soil, 1: bedrock, 2: sand, 3: big rock) while ignoring unlabeled/null mask regions (255).
+  Goal: Classify rover imagery pixels into 4 terrain classes (soil, bedrock, sand, big rock) while ignoring unlabeled/null mask regions.
   Stack: Python 3.11+, PyTorch, Torchvision / Segmentation Models PyTorch (smp), Albumentations, OpenCV, pytest.
   Key ML Constraints:
   - AI4Mars masks have multiple crowdsourced labelers per image and null regions (ignore_index = 255). Never compute loss or IoU on ignored pixels.
-  - Rover safety critical: False negatives on "sand" (entrapment risk) and "big rock" (collision risk) are worse than false positives. Track per-class IoU alongside mIoU.
+  - Rover safety critical: False negatives on sand (entrapment risk) and big rock (collision risk) are worse than false positives. Track per-class IoU alongside mIoU.
   - Prevent data leakage: Train/val/test splits must group by rover Sol or sequence, not random image shuffles.
 
 rules:
   proposal:
-    - Keep under 250 words.
-    - State which pipeline stage is affected (data, model, training, evaluation, or inference).
+    - "Keep under 250 words."
+    - "State which pipeline stage is affected (data, model, training, evaluation, or inference)."
   specs:
-    - Include exact tensor shapes, data types, and class ID mappings (0: soil, 1: bedrock, 2: sand, 3: big rock, 255: ignore).
-    - Include at least one edge-case scenario per requirement (e.g., masks with 100% ignore pixels).
+    - "Include exact tensor shapes, data types, and class ID mappings (0 = soil, 1 = bedrock, 2 = sand, 3 = big rock, 255 = ignore)."
+    - "Include at least one edge-case scenario per requirement (e.g., masks with 100% ignore pixels)."
   design:
-    - Keep compute and memory constraints realistic for local Apple Silicon (MPS) or single-GPU training.
+    - "Keep compute and memory constraints realistic for local Apple Silicon (MPS) or single-GPU training."
   tasks:
-    - End every task with a concrete verification command (e.g., `pytest tests/test_dataset.py`).
-EOF
+    - "End every task with a concrete verification command (e.g., pytest tests/test_dataset.py)."
