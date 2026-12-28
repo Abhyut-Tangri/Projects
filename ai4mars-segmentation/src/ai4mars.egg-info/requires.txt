@@ -1,0 +1,8 @@
+numpy
+pillow
+torch
+albumentations
+opencv-python-headless
+
+[dev]
+pytest
