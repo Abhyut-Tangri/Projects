@@ -22,7 +22,7 @@ See proposal.md for motivation. Verified on the downloaded release (Zenodo 15995
 
 ## Decisions
 
-- **Vote consensus, 3 voters and a 2/3 share.** A sweep on 120 images showed (3, 2/3) labels 1.02x the release's pixels with 0 missing and 0 class mismatches; 0.5 labeled 1.15x. Chosen for comparability with published numbers. Cost: roughly half the big-rock pixels of the lenient rule. Alternative kept available: a lower `min_fraction`, where hazards win exact ties.
+- **Vote consensus, 3 voters and a 2/3 share.** A sweep on 120 images showed (3, 2/3) labels 1.02x the release's pixels with 0 missing and 0 class mismatches; 0.5 labeled 1.15x. Chosen for comparability with published numbers. Cost: about 40% fewer big-rock pixels than the lenient rule (8.9M vs 15.2M on 1,500 images). Alternative kept available: a lower `min_fraction`, where hazards win exact ties.
 - **Streaming accumulation.** Votes are counted in a `(4, H, W)` `uint16` array, one pass over the masks, so an image with 319 labelers costs the same memory as one with 10.
 - **Ignore masks at full resolution, before resize.** Then nearest resize cannot smear 255 across a boundary.
 - **Test labels from expert gold, default `min2`.** The expert set is the evaluation benchmark; we never re-derive it from volunteer votes.
@@ -34,7 +34,7 @@ See proposal.md for motivation. Verified on the downloaded release (Zenodo 15995
 
 ## Risks / Trade-offs
 
-- [2/3 rule halves big-rock labels versus a lenient rule] -> `min_fraction` is configurable; per-class thresholds are a future option.
+- [2/3 rule gives about 40% fewer big-rock labels than a lenient rule] -> `min_fraction` is configurable; per-class thresholds are a future option.
 - [Dropping train images that share a sequence with test] -> Only 9 images; count reported.
 - [Nearest downscale deletes small hazard regions in a few images] -> Measured, reported, and 384 px is slightly worse than 512.
 - [Far-field labels overwritten by the range mask] -> Counted warning per image.
