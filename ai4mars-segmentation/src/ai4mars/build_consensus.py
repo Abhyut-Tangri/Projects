@@ -1,6 +1,6 @@
 """Build consensus masks for the AI4Mars MSL Navcam train set.
 
-python -m ai4mars.build_consensus --src DIR --out DIR [--min-voters 3 --min-fraction 0.5]
+python -m ai4mars.build_consensus --src DIR --out DIR [--min-voters 3 --min-fraction 0.667]
 """
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ def main(argv=None):
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--min-voters", type=int, default=3)
-    ap.add_argument("--min-fraction", type=float, default=0.5)
+    ap.add_argument("--min-fraction", type=float, default=2 / 3)
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     a = ap.parse_args(argv)
     cfg = ConsensusConfig(a.min_voters, a.min_fraction)

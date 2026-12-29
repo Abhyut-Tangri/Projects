@@ -22,7 +22,7 @@ HAZARD_TIE_ORDER = (2, 3, 1, 0)
 @dataclass(frozen=True)
 class ConsensusConfig:
     min_voters: int = 3        # labelers that must have labeled the pixel
-    min_fraction: float = 0.5  # winning class share of those voters (>=)
+    min_fraction: float = 2 / 3  # winning class share of those voters (>=); matches the release
 
 
 def vote_consensus(masks: Iterable[np.ndarray], cfg: ConsensusConfig = ConsensusConfig()):
@@ -52,7 +52,7 @@ def vote_consensus(masks: Iterable[np.ndarray], cfg: ConsensusConfig = Consensus
     # Winner: argmax with ties resolved by HAZARD_TIE_ORDER (first max wins).
     order = list(HAZARD_TIE_ORDER)
     winner = np.asarray(order, dtype=np.uint8)[counts[order].argmax(axis=0)]
-    ok = (voters >= cfg.min_voters) & (top >= np.ceil(cfg.min_fraction * voters))
+    ok = (voters >= cfg.min_voters) & (top >= np.ceil(cfg.min_fraction * voters - 1e-9))
     out = np.where(ok, winner, IGNORE).astype(np.uint8)
     out[voters == 0] = IGNORE
     return out, {"n_labelers": n, "n_pixels": out.size,

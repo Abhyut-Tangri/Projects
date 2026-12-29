@@ -32,12 +32,24 @@ def test_all_ignored_returns_all_255():
     assert (out == F).all() and info["n_labeled"] == 0
 
 
-def test_exact_tie_prefers_hazard():
-    # soil vs sand 2-2 with min_fraction 0.5 -> sand wins
-    out, _ = vote_consensus([m([0]), m([0]), m([2]), m([2])])
+def test_exact_tie_prefers_hazard_when_threshold_allows():
+    lenient = ConsensusConfig(min_voters=3, min_fraction=0.5)
+    out, _ = vote_consensus([m([0]), m([0]), m([2]), m([2])], lenient)
     assert out.tolist() == [[2]]
-    out, _ = vote_consensus([m([0]), m([0]), m([3]), m([3])])
+    out, _ = vote_consensus([m([0]), m([0]), m([3]), m([3])], lenient)
     assert out.tolist() == [[3]]
+
+
+def test_default_two_thirds_rule():
+    # 2-2 tie is below 2/3 -> ignore under the default
+    out, _ = vote_consensus([m([0]), m([0]), m([2]), m([2])])
+    assert out.tolist() == [[F]]
+    # 2 of 3 meets 2/3 exactly (no float round-up to 3)
+    out, _ = vote_consensus([m([1]), m([1]), m([0])])
+    assert out.tolist() == [[1]]
+    # 4 of 6 also meets 2/3
+    out, _ = vote_consensus([m([1])] * 4 + [m([0])] * 2)
+    assert out.tolist() == [[1]]
 
 
 def test_low_agreement_becomes_ignore():
