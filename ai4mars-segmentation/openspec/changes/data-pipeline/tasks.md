@@ -28,7 +28,7 @@
 
 - [x] 5.1 Load real batches from train, val and test; verify with `python -m ai4mars.smoke --split train --batches 3`
 - [x] 5.2 Benchmark the loader on this machine (about 150 img/s with 4 workers); verify with `python -m ai4mars.bench_loader --workers 0 4`
-- [ ] 5.3 Comment on issue #4 with results and close it; verify with `gh issue view 4 --json state`
+- [x] 5.3 Comment on issue #4 with results and close it; verify with `gh issue view 4 --json state`
 
 ## Workflow follow-up
 
