@@ -2,21 +2,21 @@
 
 ## Why
 
-Training a terrain segmenter on AI4Mars needs clean `{0,1,2,3,255}` masks, splits that don't leak near-identical Navcam frames, and a PyTorch loader. None exists yet (GitHub issue #4). The public release ships pre-merged labels, not per-labeler masks, so "consensus" is a normalization step.
+Training a terrain segmenter on AI4Mars needs clean `{0,1,2,3,255}` masks, splits that don't leak near-identical Navcam frames, and a PyTorch loader (GitHub issue #4). The release ships the raw per-labeler masks (median 10 per image), so we build the consensus ourselves.
 
 ## What Changes
 
-- Normalize shipped labels to `{0 soil, 1 bedrock, 2 sand, 3 big rock, 255 ignore}`: force rover-mask and \>30 m range-mask pixels to 255, with a counted warning when a labeled pixel is overwritten.
-- Make the agreement level (`min1`/`min2`/`min3`) configurable; log per-class pixel counts per level.
-- Split by sequence ID: shipped test set kept as test, shipped train split into train/val (\~85/15, seeded, saved manifest), train images sharing a sequence with test dropped, zero overlap asserted.
-- Add a PyTorch `Dataset` with Albumentations: 512x512 resize (configurable), nearest-neighbor masks, mask padding 255, ImageNet normalization.
+- Per-pixel vote consensus over the unmerged volunteer masks: at least 3 voters and a winning share of at least 2/3 (the release's rule); otherwise 255. A 255 in a volunteer mask means "not labeled", not a vote.
+- Force rover-mask and >30 m range-mask pixels to 255, warning when labeled pixels are overwritten.
+- Test labels are the expert gold masks (`min1`/`min2`/`min3`, default `min2`).
+- Split by sequence ID: the 322 expert-labeled images are test; train images sharing a sequence with test are dropped; all-ignore images are excluded; the rest is split ~85/15 by whole sequences (seeded, manifest saved).
+- A PyTorch `Dataset` with Albumentations: 512x512, nearest-neighbor masks, mask padding 255, ImageNet normalization.
 - Out of scope: model training.
 
 ## Capabilities
 
 ### New Capabilities
-
-- `terrain-label-normalization`: converts shipped labels plus rover/range masks into final ignore-aware masks.
+- `terrain-label-consensus`: builds final ignore-aware masks from volunteer votes, rover/range masks and expert test labels.
 - `sequence-grouped-splits`: leakage-free train/val/test split keyed on sequence ID.
 - `segmentation-dataset`: PyTorch Dataset yielding normalized image and `int64` mask tensors.
 
@@ -24,4 +24,4 @@ Training a terrain segmenter on AI4Mars needs clean `{0,1,2,3,255}` masks, split
 
 ## Impact
 
-Pipeline stage: **data** only. New Python package and `pytest` tests inside `ai4mars-segmentation/`. Depends on PyTorch, Albumentations, OpenCV, NumPy. Assumptions to verify after download: folder layout, `minN` availability per split, filename/sequence-ID format, train/test sequence overlap, image counts.
+Pipeline stage: **data** only. New package `src/ai4mars/` and `pytest` tests inside `ai4mars-segmentation/`. Depends on PyTorch, Albumentations, OpenCV, NumPy, Pillow. Raw data (about 18 GB) lives in the gitignored `data/`.
