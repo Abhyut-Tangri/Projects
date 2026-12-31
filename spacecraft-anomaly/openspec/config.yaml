@@ -1,0 +1,11 @@
+schema: spec-driven
+
+context: |
+  Project: LSTM anomaly detection on NASA SMAP and MSL (Curiosity) telemetry with JPL expert labels.
+  Stack: Python 3.12, uv, PyTorch (MPS or CPU), NumPy, pytest, ruff. Local and free only.
+  Constraints:
+  - Never choose models, thresholds or settings using test labels.
+  - Compare against simple baselines and report spread over seeds.
+  - Headline scores never use point adjustment.
+  - Data and model files are never committed.
+  - Explain results in plain language.
