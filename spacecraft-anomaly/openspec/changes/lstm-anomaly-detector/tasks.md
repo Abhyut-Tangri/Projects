@@ -6,20 +6,20 @@
 
 ## 2. Data
 
-- [ ] 2.1 Document the Kaggle download in README.md; user places it in `data/`; verify `scripts/check_data.py` reports 81 channels and writes checksums
-- [ ] 2.2 Loader, label validation and time splits; verify `pytest tests/test_data.py` covers every telemetry-data scenario
+- [x] 2.1 Document the Kaggle download in README.md; user places it in `data/`; verify `scripts/check_data.py` reports 81 channels and writes checksums
+- [x] 2.2 Loader, label validation and time splits; verify `pytest tests/test_data.py` covers every telemetry-data scenario
 
 ## 3. Model and flags
 
-- [ ] 3.1 LSTM training per channel; verify `pytest tests/test_model.py` (repeatability, constant channel)
-- [ ] 3.2 Error smoothing, both thresholds, intervals; verify `pytest tests/test_detect.py` (spike, zero error)
-- [ ] 3.3 Time 3 channels and record the projected full-run time in CONTEXT.md
+- [x] 3.1 LSTM training per channel; verify `pytest tests/test_model.py` (repeatability, constant channel)
+- [x] 3.2 Error smoothing, both thresholds, intervals; verify `pytest tests/test_detect.py` (spike, zero error)
+- [x] 3.3 Time 3 channels and record the projected full-run time in CONTEXT.md
 
 ## 4. Evaluation
 
-- [ ] 4.1 Event and point-by-point metrics; verify `pytest tests/test_metrics.py` (no flags, flag everything)
-- [ ] 4.2 Three baselines; verify each runs end to end on 3 channels
-- [ ] 4.3 Synthetic drift and spike injection; verify `pytest tests/test_inject.py`
+- [x] 4.1 Event and point-by-point metrics; verify `pytest tests/test_metrics.py` (no flags, flag everything)
+- [x] 4.2 Three baselines; verify each runs end to end on 3 channels
+- [x] 4.3 Synthetic drift and spike injection; verify `pytest tests/test_inject.py`
 
 ## 5. Results
 
